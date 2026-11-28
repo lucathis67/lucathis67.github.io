@@ -6,10 +6,10 @@
 fr:
   locale: fr_FR
   language_name: Français
-  description: "Photographe de mariages et de couples à Strasbourg et partout en Alsace."
+  description: "Photographe de couples et de mariages à Strasbourg et partout en Alsace."
   og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Orangerie."
   # Sous-titre de l’en-tête (H1 de l’accueil).
-  subtitle: Photographe de mariages & couples à Strasbourg
+  subtitle: Photographe de couples & mariages à Strasbourg
   nav_label: Navigation principale
   # Premier lien de chaque page, visible seulement au clavier.
   skip_link: Aller au contenu
@@ -19,15 +19,15 @@ fr:
   menu_close: Fermer le menu
   menu_dialog: Menu de navigation
   menu_mobile_nav: Navigation mobile
-  footer_text: "Photographe de mariages et de couples.<br>À Strasbourg et partout en Alsace."
+  footer_text: "Photographe de couples et de mariages.<br>À Strasbourg et partout en Alsace."
   footer_contact: Restons en contact
   legal_notice: Mentions légales
   legal_url: /mentions-legales.html
   contact_url: /contact.html
   invitation_eyebrow: Faisons connaissance
-  invitation_title: Et si nous parlions de votre projet photo ?
-  invitation_text: "Un mariage qui se prépare ou simplement l’envie de quelques belles photos pour vous-mêmes ou pour offrir ? Écrivez-moi un petit mot sur ce que vous imaginez, je serai ravi d’en discuter avec vous !"
-  invitation_button: Me contacter
+  invitation_title: Quelle histoire allons-nous raconter ?
+  invitation_text: "L'envie de belles photos à deux, pour vous-mêmes ou pour offrir, ou un mariage qui se prépare ? Écrivez-moi un petit mot sur ce que vous imaginez, je serai ravi d'en discuter avec vous !"
+  invitation_button: C'est par ici
   viewer_label: Photographies du reportage
   viewer_close: Fermer les photographies
   viewer_overview: Voir toutes les photographies du reportage
