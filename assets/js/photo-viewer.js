@@ -23,7 +23,6 @@ function initializePhotoViewer() {
   const stage = dialog.querySelector('.photo-viewer-stage');
   const paper = dialog.querySelector('.photo-viewer-paper');
   const displayed = dialog.querySelector('.photo-viewer-image');
-  const facing = dialog.querySelector('.photo-viewer-facing');
   const message = dialog.querySelector('.photo-viewer-message');
   const counter = dialog.querySelector('.photo-viewer-counter');
   const edition = dialog.querySelector('.photo-viewer-edition');
@@ -39,7 +38,6 @@ function initializePhotoViewer() {
   let request = 0;
   let loadingTimer;
   let dimensions;
-  let facingDimensions;
   let touchStart;
   let suppressClickUntil = 0;
   let transitions = [];
@@ -48,34 +46,6 @@ function initializePhotoViewer() {
   let closeTimer;
   const fadeDuration = 410;
   const slideDuration = 900;
-  // Options read from _photo-viewer.scss (27 November 2026): --viewer-turn
-  // turns the pages slowly, --viewer-spreads opens two portraits side by side
-  // on wide screens, --viewer-mat sets the mat around the print (a share of
-  // its longer side; 0 when the photograph is printed on the page itself).
-  const option = name => getComputedStyle(dialog).getPropertyValue(name).trim();
-  const turnPages = () => option('--viewer-turn') === '1';
-  // Two-page spreads: on a wide screen, two portraits that follow each other
-  // face each other, as in an open album. The pairs are made from the start
-  // of the story; a landscape or a lone portrait keeps a page to itself.
-  const wide = matchMedia('(min-width: 1200px) and (min-aspect-ratio: 5/4)');
-  const isPortrait = image => {
-    const width = Number(image.getAttribute('width')) || image.naturalWidth;
-    const height = Number(image.getAttribute('height')) || image.naturalHeight;
-    return width > 0 && height > width;
-  };
-  let spreads = [];
-  function makeSpreads() {
-    spreads = [];
-    const paired = option('--viewer-spreads') === '1' && wide.matches;
-    for (let position = 0; position < photographs.length;) {
-      const end = paired && position + 1 < photographs.length
-        && isPortrait(photographs[position]) && isPortrait(photographs[position + 1])
-        ? position + 1 : position;
-      for (let member = position; member <= end; member++) spreads[member] = { start: position, end };
-      position = end + 1;
-    }
-  }
-  makeSpreads();
   function clearTransition() {
     transitions.forEach(animation => animation.cancel());
     transitions = [];
@@ -84,60 +54,16 @@ function initializePhotoViewer() {
   }
   reducedMotion.addEventListener('change', clearTransition);
 
-  // Fine-art mat (27 November 2026): 6% of the print's longer side, equal on
-  // all four edges again since the photograph's number moved to the top band.
-  const matOption = () => {
-    const value = parseFloat(option('--viewer-mat'));
-    return Number.isFinite(value) ? value : 0.06;
-  };
-  let matRatio = 0.06;
-  const matBottomFactor = 1;
-  function fitSpread(availableWidth, availableHeight) {
-    // Both portraits at the same height, a mat around the pair and twice the
-    // mat between them, where the album folds.
-    const unit = 1000;
-    const left = dimensions.width / dimensions.height * unit;
-    const right = facingDimensions.width / facingDimensions.height * unit;
-    const mat = unit * matRatio;
-    const scale = Math.min(
-      availableWidth / (left + right + 4 * mat),
-      availableHeight / (unit + 2 * mat),
-      Math.min(dimensions.height, facingDimensions.height) / unit
-    );
-    if (scale <= 0) return;
-    const side = mat * scale;
-    displayed.style.width = `${left * scale}px`;
-    displayed.style.height = `${unit * scale}px`;
-    facing.style.width = `${right * scale}px`;
-    facing.style.height = `${unit * scale}px`;
-    paper.style.padding = `${side}px`;
-    paper.style.setProperty('--mat-side', `${side}px`);
-    paper.style.setProperty('--mat-bottom', `${side}px`);
-    paper.style.setProperty('--fold', `${side * 2 + left * scale}px`);
-  }
+  // The photograph printed on the page (27 November 2026): as large as the
+  // stage allows, never beyond its own size.
   function fitPrint() {
     if (!dialog.open || !dimensions) return;
-    matRatio = matOption();
     const { width: availableWidth, height: availableHeight } = stage.getBoundingClientRect();
-    if (facingDimensions) {
-      fitSpread(availableWidth, availableHeight);
-      return;
-    }
     const { width, height } = dimensions;
-    const mat = Math.max(width, height) * matRatio;
-    const scale = Math.min(
-      availableWidth / (width + 2 * mat),
-      availableHeight / (height + (1 + matBottomFactor) * mat),
-      1
-    );
+    const scale = Math.min(availableWidth / width, availableHeight / height, 1);
     if (scale <= 0) return;
-    const side = mat * scale;
-    const bottom = side * matBottomFactor;
     displayed.style.width = `${width * scale}px`;
     displayed.style.height = `${height * scale}px`;
-    paper.style.padding = `${side}px ${side}px ${bottom}px`;
-    paper.style.setProperty('--mat-side', `${side}px`);
-    paper.style.setProperty('--mat-bottom', `${bottom}px`);
   }
 
   // The number turns like the wheels of a mechanical counter (27 November
@@ -226,20 +152,17 @@ function initializePhotoViewer() {
     if (closing) return;
     clearTransition();
     const previousIndex = index;
-    index = spreads[(newIndex + photographs.length) % photographs.length].start;
+    index = (newIndex + photographs.length) % photographs.length;
     const current = photographs[index];
-    const partner = spreads[index].end !== index ? photographs[spreads[index].end] : undefined;
     const token = ++request;
     clearTimeout(loadingTimer);
     stage.setAttribute('aria-busy', 'true');
     const canTransition = direction && !paper.hidden && !reducedMotion.matches;
     message.hidden = true;
     const number = position => String(position + 1).padStart(2, '0');
-    counter.textContent = `${number(index)}${partner ? `–${number(index + 1)}` : ''} / ${number(photographs.length - 1)}`;
+    counter.textContent = `${number(index)} / ${number(photographs.length - 1)}`;
     setEdition(counter.textContent, direction || Math.sign(index - previousIndex));
-    counter.setAttribute('aria-label', partner
-      ? text('labelCounterSpread', 'Photographies {n} et {m} sur {total}', { n: index + 1, m: index + 2, total: photographs.length })
-      : text('labelCounter', 'Photographie {n} sur {total}', { n: index + 1, total: photographs.length }));
+    counter.setAttribute('aria-label', text('labelCounter', 'Photographie {n} sur {total}', { n: index + 1, total: photographs.length }));
     loadingTimer = setTimeout(() => {
       if (token !== request || !dialog.open) return;
       message.textContent = text('labelLoading', 'Chargement de la photographie…');
@@ -248,13 +171,8 @@ function initializePhotoViewer() {
 
     const image = new Image();
     image.src = sourceFor(current);
-    let facingImage;
-    if (partner) {
-      facingImage = new Image();
-      facingImage.src = sourceFor(partner);
-    }
     try {
-      await Promise.all([image.decode(), facingImage?.decode()]);
+      await image.decode();
       if (token !== request || !dialog.open) return;
       let stageBounds;
       if (canTransition && !reducedMotion.matches) {
@@ -270,46 +188,20 @@ function initializePhotoViewer() {
       dimensions = { width: image.naturalWidth, height: image.naturalHeight };
       displayed.src = image.src;
       displayed.alt = current.alt;
-      facingDimensions = facingImage ? { width: facingImage.naturalWidth, height: facingImage.naturalHeight } : undefined;
-      facing.hidden = !facingImage;
-      paper.classList.toggle('is-spread', Boolean(facingImage));
-      if (facingImage) {
-        facing.src = facingImage.src;
-        facing.alt = partner.alt;
-      } else {
-        facing.removeAttribute('src');
-        facing.style.width = facing.style.height = '';
-      }
       paper.hidden = false;
       fitPrint();
       if (outgoing) {
-        // Walking along the wall (27 November 2026): the old print slides away
+        // From one photograph to the next (27 November 2026): the old one slides away
         // and fades while the new one arrives from the other side, both at
-        // once, slowly. Skipped when less motion is wanted (see canTransition).
-        // In the album, a page turns (27 November 2026): a slow cross-fade
-        // with only a slight drift, the new page settling as the old one
-        // lifts away.
-        const turning = turnPages();
-        const distance = (turning ? Math.min(28, stageBounds.width * 0.02) : Math.min(120, stageBounds.width * 0.08)) * direction;
-        const options = turning
-          ? { duration: 1200, easing: 'cubic-bezier(0.35, 0, 0.25, 1)' }
-          : { duration: slideDuration, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' };
-        // The old page has mostly lifted before the new one appears, so the
-        // two photographs barely overlap.
+        // once. Skipped when less motion is wanted (see canTransition).
+        const distance = Math.min(120, stageBounds.width * 0.08) * direction;
+        const options = { duration: slideDuration, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' };
         transitions = [
-          outgoing.animate(turning ? [
-            { opacity: 1, transform: 'translateX(0)' },
-            { opacity: 0, transform: `translateX(${-distance * 0.6}px)`, offset: 0.6 },
-            { opacity: 0, transform: `translateX(${-distance}px)` }
-          ] : [
+          outgoing.animate([
             { opacity: 1, transform: 'translateX(0)' },
             { opacity: 0, transform: `translateX(${-distance}px)` }
           ], { ...options, fill: 'forwards' }),
-          paper.animate(turning ? [
-            { opacity: 0, transform: `translateX(${distance}px)` },
-            { opacity: 0, transform: `translateX(${distance * 0.7}px)`, offset: 0.3 },
-            { opacity: 1, transform: 'translateX(0)' }
-          ] : [
+          paper.animate([
             { opacity: 0, transform: `translateX(${distance}px)` },
             { opacity: 1, transform: 'translateX(0)' }
           ], options)
@@ -326,7 +218,6 @@ function initializePhotoViewer() {
       }
       warmNeighbour(1);
       warmNeighbour(-1);
-      if (spreads[index].end !== index) warmNeighbour(2);
     } catch {
       if (token !== request || !dialog.open) return;
       paper.hidden = true;
@@ -347,7 +238,6 @@ function initializePhotoViewer() {
     dimensions = undefined;
     paper.hidden = true;
     writeEdition('');
-    makeSpreads();
     closing = false;
     dialog.classList.remove('is-closing');
     dialog.classList.add('is-opening');
@@ -524,15 +414,9 @@ function initializePhotoViewer() {
     overview.setAttribute('aria-label', dialog.dataset.labelOverview);
   });
 
-  // One page (or one spread) at a time.
-  const following = () => spreads[index].end + 1;
-  wide.addEventListener('change', () => {
-    makeSpreads();
-    if (dialog.open && room.hidden && !closing) showPhotograph(index);
-  });
   close.addEventListener('click', closeViewer);
   previous.addEventListener('click', () => showPhotograph(index - 1, -1));
-  next.addEventListener('click', () => showPhotograph(following(), 1));
+  next.addEventListener('click', () => showPhotograph(index + 1, 1));
   previous.hidden = next.hidden = photographs.length < 2;
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
@@ -555,7 +439,7 @@ function initializePhotoViewer() {
       return;
     }
     if (!room.hidden) return;
-    const destinations = { ArrowLeft: index - 1, ArrowRight: following(), Home: 0, End: photographs.length - 1 };
+    const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: photographs.length - 1 };
     if (!(event.key in destinations)) return;
     event.preventDefault();
     showPhotograph(destinations[event.key], event.key === 'ArrowLeft' || event.key === 'Home' ? -1 : 1);
@@ -576,7 +460,7 @@ function initializePhotoViewer() {
     touchStart = undefined;
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     suppressClickUntil = performance.now() + 350;
-    showPhotograph(dx < 0 ? following() : index - 1, dx < 0 ? 1 : -1);
+    showPhotograph(dx < 0 ? index + 1 : index - 1, dx < 0 ? 1 : -1);
   });
 
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitPrint).observe(stage);

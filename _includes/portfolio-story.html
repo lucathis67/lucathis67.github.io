@@ -1,6 +1,6 @@
 {% comment %}
   One story of the portfolio, magazine style (27 November 2026): a large
-  photograph, then the kicker (category · place), the title and the standfirst
+  photograph, then the kicker (category · place, kicker.html), the title and the standfirst
   (`chapeau` in the front matter, or `accroche` when there is none).
   include.wide: true for a full-width story, otherwise half width.
   The WebP versions of the cover (name-800.webp, name-1600.webp…, next to the
@@ -21,7 +21,7 @@
       </a>
     {% endif %}
     <div class="portfolio-story-copy">
-      <p class="eyebrow kicker"><span class="kicker-category">{{ entry.category | escape }}</span>{% if entry.location %}<span class="kicker-separator" aria-hidden="true"> · </span>{{ entry.location | escape }}{% endif %}</p>
+      {% include kicker.html category=entry.category location=entry.location %}
       <h2 class="portfolio-title"><a href="{{ entry.url | relative_url }}">{{ entry.heading | default: entry.title | escape }}</a></h2>
       {% assign standfirst = entry.chapeau | default: entry.accroche %}
       {% if standfirst %}<p class="standfirst portfolio-accroche">{{ standfirst | escape }}</p>{% endif %}

@@ -1,0 +1,26 @@
+{% comment %}
+  Étiquette au-dessus d’un titre de reportage (accueil, portfolio, ouverture
+  d’un article) : catégorie, lieu, puis, en tête des articles seulement, le
+  mois et l’année de publication (`date` du front matter, 28 novembre 2026). Chaque partie, et chaque partie
+  du lieu séparée par « · » (« Strasbourg · Cathédrale Notre-Dame »), reste
+  d’un seul tenant : sur téléphone, la ligne ne se coupe qu’après un point
+  médian, jamais au milieu d’un nom de lieu.
+  Paramètres : category, location, date.
+{% endcomment %}
+{%- assign kicker_t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
+{%- assign kicker_parts = "" | split: "" -%}
+{%- if include.location -%}{%- assign kicker_parts = include.location | split: " · " -%}{%- endif -%}
+{%- if include.category or include.location or include.date -%}
+<p class="eyebrow kicker">
+  {%- if include.category -%}<span class="kicker-category">{{ include.category | escape }}</span>{%- endif -%}
+  {%- for part in kicker_parts -%}
+    {%- if include.category or forloop.index > 1 -%}<span class="kicker-separator" aria-hidden="true">&nbsp;·</span> {% endif -%}
+    <span class="kicker-part">{{ part | strip | escape }}</span>
+  {%- endfor -%}
+  {%- if include.date -%}
+    {%- if include.category or include.location -%}<span class="kicker-separator" aria-hidden="true">&nbsp;·</span> {% endif -%}
+    {%- assign kicker_month = include.date | date: "%-m" | minus: 1 -%}
+    <time class="kicker-date" datetime="{{ include.date | date: '%Y-%m' }}">{{ kicker_t.months[kicker_month] }} {{ include.date | date: "%Y" }}</time>
+  {%- endif -%}
+</p>
+{%- endif -%}

@@ -9,3 +9,19 @@
   </div>
   {% include navigation.html %}
 </header>
+{% comment %} Fixe l’en-tête dès qu’il est lu, avant le premier affichage : sans cela, Firefox montrait un instant l’en-tête encore dans le flux de la page (liens décalés de 24 px sur grand écran, titre plus bas sur l’accueil, liens en ligne sous le titre sur téléphone, avant l’arrivée du bouton de menu) avant que script.js ne le fixe (28 novembre 2026). script.js reprend ensuite la mesure, une fois les polices chargées. {% endcomment %}
+<script>(function () {
+  var header = document.querySelector(".site-header[data-masthead]");
+  if (!header) return;
+  var root = document.documentElement;
+  header.classList.add("is-measuring", "is-fixed", "has-mobile-menu");
+  var top = header.getBoundingClientRect().top;
+  var height = header.offsetHeight;
+  [".brand-title", ".brand-subtitle"].forEach(function (selector) {
+    var element = header.querySelector(selector);
+    if (element && !header.classList.contains("is-condensed")) height = Math.max(height, element.getBoundingClientRect().bottom - top);
+  });
+  root.style.setProperty("--masthead-height", Math.ceil(height) + "px");
+  void header.offsetHeight;
+  header.classList.remove("is-measuring");
+})();</script>

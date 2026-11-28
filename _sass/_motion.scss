@@ -23,7 +23,6 @@
 .story-image-link {
   overflow: hidden;
 }
-.archive-story h2 a:link, .archive-story h2 a:visited,
 .story-navigation-title {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -32,7 +31,6 @@
   transition: text-decoration-color 300ms ease;
 }
 @media (hover: hover) {
-  .archive-story:hover h2 a,
   .story-navigation-link:hover .story-navigation-title {
     color: var(--color-heading);
     text-decoration-color: var(--color-text);
@@ -75,7 +73,7 @@ a.text-link:hover span {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .archive-story h2 a, .story-navigation-title, a.text-link span {
+  .story-navigation-title, a.text-link span {
     transition: none;
   }
   a.text-link:hover span {

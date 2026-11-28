@@ -1,14 +1,14 @@
 # Lucas Mathis Art — Jekyll
 
-The existing design is now a local Jekyll theme: layouts, includes, CSS and JavaScript live in this repository. No theme gem, CMS or runtime server is required in production. Page and article bodies remain hand-authored HTML.
+The site's design is a local Jekyll theme: layouts, includes, CSS and JavaScript live in this repository. No theme gem, CMS or runtime server is required in production. Page and article bodies remain hand-authored HTML.
 
 ## Local setup
 
-Install a recent Ruby (the migration was verified with Ruby 4.0) and Bundler, then:
+Install a recent Ruby (verified locally with Ruby 4.0; GitHub Actions builds with Ruby 3.3) and Bundler, then:
 
 ```sh
 cd /Users/lucasmathis/lucathis67.github.io
-git switch migration/jekyll
+git switch dev
 bundle config set --local path vendor/bundle
 bundle install
 ```
@@ -43,15 +43,15 @@ Open http://127.0.0.1:4000/preview/.
 - `_data/navigation.yml`: menu labels and destinations; active-page styling is automatic.
 - `_layouts/default.html`: shared document shell.
 - `_layouts/page.html`, `article.html`, `profile.html`: page variants.
-- `_includes/`: metadata, header, navigation, footer, profile banner, homepage cards and optional image component.
+- `_includes/`: metadata and structured data (`head.html`, `schema.html`), header, navigation, footer, contact invitation, homepage and Portfolio cards, article navigation, photo viewer, ornament and optional image component.
 - `assets/css/styles.scss` and `_sass/`: styling, compiled by Jekyll into `/assets/css/styles.css`.
 - `assets/js/`: existing behaviour.
 - `index.html`: manually selected homepage cards and HTML introductions.
-- `a-propos.html`, `contact.html`, `mentions-legales.html`: metadata followed by editable HTML content.
+- `prestations.html`, `a-propos.html`, `contact.html`, `mentions-legales.html`: metadata followed by editable HTML content.
 - `articles/*.html`: metadata followed by editable HTML reportage content.
 - `portfolio.html`: an automatically generated index of pages using `layout: article`.
 
-The `title` field is the browser/search title; `heading` is the visible page heading. `permalink` controls the public URL. Existing URLs are retained. The fiançailles canonical now matches the actual ASCII filename.
+The `title` field is the browser/search title; `heading` is the visible page heading. `permalink` controls the public URL. Existing URLs are retained.
 
 ## Add an article
 
@@ -62,13 +62,23 @@ mkdir -p images/mon-reportage
 
 Update its metadata, image paths and HTML. Replace the placeholder images with actual files. Use a unique permalink matching the article filename. There is no date-based filename requirement: articles are ordinary HTML pages, not Jekyll posts.
 
+Front matter used by the existing articles (see `articles/mariage-cathedrale-strasbourg.html`):
+
+- `publication_order` (unique number, higher is more recent), `title`, `heading`, `description`, `permalink`;
+- `date` (YYYY-MM-DD, the date of its first commit; its month and year are shown at the top of the article) and, later, `last_modified_at`: used by the structured data and `sitemap.xml`;
+- `category`, `location`, `cover_image`, `cover_alt` and `accroche` (the one-sentence standfirst of the homepage and Portfolio cards);
+- optional: `og_title`, `og_description`, `og_image`, `og_type`;
+- optional « page d'album » opening (as on À propos): `opening_image`, `opening_alt`, `opening_width`, `opening_height`, `opening_portrait: true` for an upright photograph, and `chapeau` (the standfirst under the title). Without `opening_image`, the article opens on its title alone.
+
+The template lists all of them (the opening fields commented out). The month and year of `date` appear in the kicker at the top of the article (`_includes/kicker.html`; not on the homepage and Portfolio cards), and the newest article's month and year follow « À la une » on the homepage.
+
 Then make the WebP versions of the new photographs, from the root of the site:
 
 ```sh
 sh scripts/vignettes.sh
 ```
 
-It writes `photo-400.webp`, `photo-800.webp`, `photo-1600.webp` and `photo-2400.webp` (only the widths the original reaches, plus its own width when it falls in between) next to each JPEG of `images/`, and skips the ones that already exist. It needs `cwebp`, installed once with `brew install webp`. Keep writing ordinary `<img src="/images/…/photo.jpg">` tags: at build time, `_plugins/images-webp.rb` adds `srcset` (the WebP versions), `sizes` (deduced from the block: photo row, photo and text, homepage card…) The JPEG stays in `src` as a fallback and in Open Graph images, and the photo viewer opens it at full size (no second compression of the large print). An image that already has a `srcset`, or its own `sizes`, keeps it.
+It writes, at quality 80 or more (never less), `photo-400.webp`, `photo-800.webp`, `photo-1600.webp` and `photo-2400.webp` (only the widths the original reaches, plus its own width when it falls in between) next to each JPEG of `images/`, and skips the ones that already exist. It needs `cwebp`, installed once with `brew install webp`. Keep writing ordinary `<img src="/images/…/photo.jpg">` tags: at build time, `_plugins/images-webp.rb` adds `srcset` (the WebP versions), `sizes` (deduced from the block: photo row, photo and text, homepage card…). The JPEG stays in `src` as a fallback and in Open Graph images, and the photo viewer opens it at full size (no second compression of the large print). An image that already has a `srcset`, or its own `sizes`, keeps it.
 
 Write image rows and text blocks directly in HTML, including your own attributes. For repeated image markup, the optional helper is:
 
@@ -83,7 +93,7 @@ It supports `class`, `sizes` and `srcset`; srcset URLs are supplied literally, s
 <a href="{{ '/contact.html' | relative_url }}">Me contacter</a>
 ```
 
-The article appears automatically on `/articles.html`. To feature it on the homepage, copy an existing `capture` + `article-card.html` include in `index.html` and update its fields and HTML summary. Selection and ordering remain manual.
+The article appears automatically on the Portfolio (`/portfolio.html`). To feature it on the homepage, copy an existing `capture` + `article-card.html` include in `index.html` and update its fields and HTML summary. Selection and ordering remain manual.
 
 ## Add a standard page
 
@@ -98,17 +108,18 @@ permalink: /ma-page.html
 ---
 ```
 
-Write its body in HTML below the closing `---`. Add an entry in `_data/navigation.yml` if it belongs in the main menu. For the About/Contact presentation, copy an existing profile page, including its `main_class`, `hero_image` and profile panel HTML.
+Write its body in HTML below the closing `---`. Add an entry in `_data/navigation.yml` if it belongs in the main menu. For the About/Contact presentations, see `a-propos.html` (album page, `_sass/_album.scss`) and `contact.html` (front page grid, `_sass/_profile.scss`); both use the `profile` layout and their own `main_class`.
 
 ## GitHub Pages
 
-The included workflow builds pull requests and pushes to `migration/jekyll` and `main`, and deploys **only pushes to main**. Nothing is published by local builds or by pushing the migration branch.
+The site is published by GitHub Actions (`.github/workflows/pages.yml`, Pages source: GitHub Actions). The workflow builds pushes to `main` and pull requests **to `main`**, and deploys **only pushes to `main`**: whatever reaches `main` is online. A pull request to `dev` triggers no build, so build locally to check it. The workflow still lists the old `migration/jekyll` branch among its push triggers; that branch no longer exists, so the entry has no effect. Nothing is published by local builds.
 
-When ready to publish the migration, select **Settings → Pages → Build and deployment → Source → GitHub Actions** in the repository, then merge into `main`. Do not publish the repository source as plain HTML: Jekyll must generate `_site` first. `CNAME` and the configured custom domain are retained. Check that your existing GitHub custom-domain and DNS settings remain correct.
+Usual flow: work on `dev` (or an `article/…` branch), then a pull request from `dev` to `main`. `CNAME` keeps the custom domain `www.lucathis.art`. Do not publish the repository source as plain HTML: Jekyll must generate `_site` first.
 
 ## Routine commands
 
 ```sh
+git switch dev
 git switch -c article/mon-reportage
 bundle exec jekyll serve --livereload
 # After editing and checking:
@@ -131,15 +142,20 @@ Edit `assets/css/styles.scss` only to change the stylesheet's module order. Jeky
 | `_sass/_tokens.scss` | Shared colours, border, fonts, spacing scale, content width and mobile gutter |
 | `_sass/_breakpoints.scss` | Shared responsive mixins: `mobile`, `tablet-and-below`, `tablet-only` |
 | `_sass/_base.scss` | Document flow, typography, links and footer |
-| `_sass/_header.scss` | Branding and normal/homepage headers |
+| `_sass/_header.scss` | Brand title, subtitle and the header's grid |
 | `_sass/_navigation.scss` | Desktop menu and inline navigation fallback |
-| `_sass/_editorial.scss` | Homepage cards, article text and photograph arrangements |
-| `_sass/_profile.scss` | About/Contact hero, panel and portrait |
+| `_sass/_editorial.scss` | Homepage front page, story cards, article text and photograph arrangements |
+| `_sass/_article-navigation.scss` | Previous and next stories at the end of an article |
+| `_sass/_portfolio.scss` | Portfolio, as a magazine contents page |
+| `_sass/_album.scss` | « Page d'album »: À propos and article openings, chapters and photo plates |
+| `_sass/_profile.scss` | Contact page (front page grid, side card) |
+| `_sass/_services.scss` | Prestations page (offers, inclusions, steps, FAQ) |
+| `_sass/_landing.scss` | Homepage lede, services row and About excerpt |
 | `_sass/_mobile-menu.scss` | Mobile dialog (paper and ink, linen bottom strip, rise from the bottom, current-page arrow), controls and keyboard focus |
 | `_sass/_closing.scss` | Shared closing invitation, primary action and footer |
 | `_sass/_linen.scss` | The linen-bound page mixin (`linen.page($edge)`), see « Linen » below |
 | `_sass/_photo-viewer.scss` | Photograph viewer (album page) |
-| `_sass/_masthead.scss` | Fixed, shrinking header and its double rule |
+| `_sass/_masthead.scss` | Fixed header (shrinking on wide screens) and its double rule |
 | `_sass/_type-mobile.scss` | Type scale on phones (sizes from `_tokens.scss`) |
 | `_sass/_title-fonts.scss` | Title faces: EB Garamond for titles, Cormorant Garamond for the brand name and page titles |
 | `_sass/_motion.scss` | Animation keyframes and content animation |
@@ -148,9 +164,9 @@ Edit `assets/css/styles.scss` only to change the stylesheet's module order. Jeky
 
 - Keep selectors flat. Existing HTML class names remain supported, so articles can still be composed manually.
 - Keep responsive overrides beside the component they change, using the shared mixins rather than copying breakpoint numbers.
-- The layout is desktop-first: tablet-and-below applies through 1400px, mobile through 800px, and tablet-only from 801px through 1400px. Keep the 800px boundary aligned with `assets/js/script.js`.
-- Use `var(--color-...)`, `var(--border-default)` and `var(--space-...)` for shared design decisions. The spacing scale is 5, 10, 15, 20, 24, 30, 32, 40 and 48px. The mobile gutter is 24px and the reading width is capped at 680px. Type sizes, image ratios and component-specific geometry remain explicit rather than borrowing spacing values.
-- The root font size stays at 16px across breakpoints. Reading text uses rem; headings adapt with clamp(). Review all three layouts when changing typography.
+- The layout is desktop-first: tablet-and-below applies through 1400px, mobile through 800px, and tablet-only from 801px through 1400px. Keep the 800px boundary aligned with `assets/js/photo-viewer.js`, and the 1200px menu boundary (`$nav-hamburger-max`) with `NAV_HAMBURGER_QUERY` in `assets/js/script.js`.
+- Use `var(--color-...)`, `var(--border-default)` and `var(--space-...)` for shared design decisions. The spacing scale is 5, 10, 24, 30, 32, 40 and 48px, plus the vertical rhythm (`--space-section`, `--space-block`…). The mobile gutter is 24px and the reading width is capped at 600px. The linen colour is `--color-linen`. Type sizes, image ratios and component-specific geometry remain explicit rather than borrowing spacing values.
+- The root font size stays at 17px (106.25%) across breakpoints. Reading text uses rem; headings adapt with clamp(). Review all three layouts when changing typography.
 - The `photo-row` class provides equal-width images. `photo-row-vh` and `photo-row-hv` use portrait/landscape flex weights to align their heights on desktop; all variants stack on mobile.
 - Header/navigation selectors and JavaScript state classes (`has-mobile-menu`, `article-warm`, `is-closing`, `pointer-open`, `menu-open`) are part of the existing behaviour. Keep those contracts when extending components.
 - Preserve focus indicators, the no-JavaScript navigation fallback and reduced-motion rules.
@@ -175,20 +191,18 @@ Add its module to `assets/css/styles.scss` with `@use`. Component modules follow
 
 ## Current pages and design
 
-- `index.html`: homepage with the shared header, a page introduction (the H1 « Photographe de mariages et de couples en Alsace » and a short lede), the newspaper-style front page (« À la une ») with manually selected articles, the services row, an About excerpt and the shared contact section.
-- `portfolio.html`: automatically generated Portfolio (« Au fil des rencontres »), newest `publication_order` first, with category filters and batches of 12.
+- `index.html`: homepage with the shared header, the header's subtitle as its H1 (« Photographe de mariages & couples à Strasbourg », `subtitle` in `_data/translations.yml`), a short lede, the newspaper-style front page (« À la une ») with manually selected articles, the services row, an About excerpt and the shared contact section.
+- `portfolio.html`: automatically generated Portfolio (« Au fil des rencontres »), newest `publication_order` first, laid out as a magazine contents page (one full-width story, then a pair), without filters.
 - `articles.html` and `archives.html`: redirects to `/#a-la-une` and `/portfolio.html`, kept for old links.
 - `prestations.html`: hand-authored services page; About and Contact share the profile layout.
 
 `_sass/_landing.scss` styles homepage content; `_sass/_header.scss` styles the shared masthead. The former Glide carousel was removed on 25 November 2026 and remains available in the git history.
 
-Navigation labels and destinations come from `_data/navigation.yml`. Every page shares one fixed header: brand title centred, Accueil, Portfolio and Prestations on its left, À propos and Contact on its right; above 1200 px the links line up with the edges of the central content column. Its bottom line is a double fine rule. It slims down once the page title has scrolled past (`_sass/_masthead.scss`). Up to 1200 px the links give way to the shared dialog menu. The shared contact invitation is `_includes/contact-invitation.html`.
+Navigation labels and destinations come from `_data/navigation.yml`. Every page shares one fixed header: brand title centred, Accueil, Portfolio and Prestations on its left, À propos and Contact on its right; above 1200 px the links line up with the edges of the central content column. Its bottom line is a double fine rule. On the homepage it opens large and slims down as soon as the page scrolls; up to 1200 px it keeps its height and only the subtitle fades (`_sass/_masthead.scss`). Up to 1200 px the links give way to the shared dialog menu. The shared contact invitation is `_includes/contact-invitation.html`.
 
 The active design uses warm ivory, brown charcoal text and the shared paper texture, with light linen as its signature accent (see « Linen » below). Shared colours, typography, spacing and texture size live in `_sass/_tokens.scss`; saved palette comparisons remain in `_design/palettes.json` as references only.
 
 For new articles, set a unique numeric `publication_order` in front matter. The Portfolio updates automatically; the homepage front page selection remains manual. `heading` supplies the article title in its page, homepage card and Portfolio entry. `category`, `location`, `cover_image` and `cover_alt` provide supporting metadata. Image includes and the article template remain available for future content.
-
-The archive retains the `theme` URL parameter, progressive batches and a complete list without JavaScript. Its implementation lives in `_sass/_archive.scss` and `assets/js/archive.js`.
 
 ## Fine-art photograph viewer
 
@@ -198,9 +212,9 @@ The native modal dialog makes the background inert. Tab and Shift+Tab remain wit
 
 - `_includes/photo-viewer.html`: shared dialog and controls.
 - `assets/js/photo-viewer.js`: album collection, loading, keyboard/touch handling and responsive print sizing.
-- `_sass/_photo-viewer.scss`: the album page (and, kept behind `$viewer-album`, the former dark gallery).
+- `_sass/_photo-viewer.scss`: the album page.
 
-Images remain uncropped. Since 27 November 2026 the viewer is an album page: the whole window is the site's paper inside a thin, even, plain linen edge, the photograph is printed on the page with generous margins and no mat, and every control, the title and the photograph's number (bottom right, still visible when the controls fade at rest) are printed in rich ink. On the wall, the story's title is set apart by the editorial double rule and the prints scroll beneath the white top band. Setting `$viewer-album: false` at the end of `_sass/_photo-viewer.scss` brings back the dark gallery with its matted prints (`matRatio` / `--viewer-mat`); earlier versions are saved in `_sauvegardes/`.
+Images remain uncropped. Since 27 November 2026 the viewer is an album page: the whole window is the site's paper inside a thin, even, plain linen edge, the photograph is printed on the page with generous margins and no mat, and every control, the title and the photograph's number (bottom right, still visible when the controls fade at rest) are printed in rich ink. On the wall, the story's title is set apart by the editorial double rule and the prints scroll beneath the white top band. The former dark gallery (wood wall, matted prints), the earlier linen versions and the unused options (two-page spreads, slow page turn, mat) were removed on 28 November 2026 and remain in the git history.
 
 The viewer opens the original JPEG at full size (the page itself shows the WebP versions) and preloads the neighbouring photographs, so that moving from one to the next is immediate.
 
@@ -216,9 +230,7 @@ Optional manual HTML attributes:
 
 The viewer opens at every width. Up to **800px** (aligned with `_sass/_breakpoints.scss`), it shows a lighter phone version: the same album page with a thinner linen edge, a swipe to move between photographs, no arrows and no wall overview. Narrowing the window while the wall is shown returns to the current photograph. The independent mobile navigation breakpoint remains unchanged.
 
-The white mat has a very faint, seamless paper grain from `assets/textures/fine-art-paper.svg`. It is applied only as the paper container’s background; the image has its own solid white backing, with no texture overlay, blend mode or colour filter. The texture is generated locally with SVG noise and adds no external requests or dependencies. Its intensity can be adjusted through the SVG’s component-transfer values.
-
-The print boundaries are slightly softened: a subpixel white halo on the paper edge, and a 0.85px opacity feather around the photograph. The image centre remains sharp, with no blur filter and no modification to the source file. Adjust `--print-edge-feather` in `_sass/_photo-viewer.scss` to tune the photograph boundary. Browsers without intersecting CSS masks keep a normal image edge.
+The page is the site's own paper: a very faint, seamless grain from `assets/textures/fine-art-paper.svg` (generated locally with SVG noise, no external requests; its intensity can be adjusted through the SVG's component-transfer values). The photograph sits on it as it is, with a plain white backing, no mat, no shadow, no texture overlay or filter. Moving from one photograph to the next slides the old one away while the new one arrives; there is no movement when reduced motion is requested.
 
 ## Linen
 
@@ -234,7 +246,7 @@ The site was bilingual from 26 to 27 November 2026, then returned to French only
 
 ## Search and sharing metadata
 
-`_includes/head.html` emits canonical URLs, descriptions, Open Graph and Twitter cards for every page. Titles and descriptions use page front matter, with site defaults as a fallback. Sharing images are chosen in this order: `og_image`, `cover_image`, `hero_image`, then the site's default image. Article layouts automatically use `og:type=article`; other pages use `website`. Existing `og_title`, `og_description`, `og_type` and `og_image_alt` overrides remain supported. Supply an accurate `og_image_alt` when selecting a custom sharing photograph.
+`_includes/head.html` emits canonical URLs, descriptions, Open Graph and Twitter cards for every page. Titles and descriptions use page front matter, with site defaults as a fallback. Sharing images are chosen in this order: `og_image`, `cover_image`, then the site's default image. Article layouts automatically use `og:type=article`; other pages use `website`. Existing `og_title`, `og_description`, `og_type` and `og_image_alt` overrides remain supported. Supply an accurate `og_image_alt` when selecting a custom sharing photograph.
 
 `sitemap.xml` automatically includes pages with layouts except those marked `noindex`; `robots.txt` points to it. Keep the legal page's `noindex` metadata rather than blocking crawling, so search engines can read that directive. Canonicals use `site.url` and `site.baseurl`. Verify production URLs with `JEKYLL_ENV=production bundle exec jekyll build`; local preview builds may use localhost URLs.
 

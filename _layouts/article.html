@@ -13,7 +13,7 @@ layout: default
   <header class="reportage-opening {% if page.opening_portrait %}album-opening{% else %}reportage-opening-wide{% endif %}">
     <img class="{% if page.opening_portrait %}album-portrait{% else %}reportage-opening-image{% endif %}" src="{{ page.opening_image | relative_url }}" alt="{{ page.opening_alt | escape }}" width="{{ page.opening_width }}" height="{{ page.opening_height }}" loading="eager" fetchpriority="high">
     <div class="reportage-opening-text">
-      {% if page.category or page.location %}<p class="eyebrow kicker">{% if page.category %}<span class="kicker-category">{{ page.category | escape }}</span>{% endif %}{% if page.category and page.location %}<span class="kicker-separator" aria-hidden="true"> · </span>{% endif %}{{ page.location | escape }}</p>{% endif %}
+      {% include kicker.html category=page.category location=page.location date=page.date %}
       <h1 class="page-title">{{ page.heading | default: page.title | escape }}</h1>
       {% if page.chapeau %}<p class="standfirst">{{ page.chapeau | escape }}</p>{% endif %}
     </div>

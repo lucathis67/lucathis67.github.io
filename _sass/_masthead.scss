@@ -1,14 +1,16 @@
 @use "breakpoints" as bp;
 
-// Site header, on every page. script.js adds `is-fixed`: the header is then
-// fixed across the whole width of the window. On the homepage, the brand title
-// is first set large across its bottom line, and as soon as the page scrolls,
-// `is-condensed` shrinks the header to a thinner version of itself. Other
-// pages carry `is-condensed` from the start (see _includes/header.html). The
-// page keeps a space the height of the full header (`--masthead-height`,
-// measured by script.js), so nothing below moves, and anchors stop below the
-// thin header (`--masthead-thin-height`). Without JavaScript, the header stays
-// at the top of the page.
+// Site header, on every page. `is-fixed` (set by the small script in
+// _includes/header.html, then by script.js) fixes it across the whole width
+// of the window. On the homepage, the brand title is first set large across
+// its bottom line, and as soon as the page scrolls, `is-condensed` shrinks the
+// header to a thinner version of itself (on wide screens only; on smaller
+// ones, the header keeps its height and only the subtitle fades). Other pages
+// carry `is-condensed` from the start. The page keeps a space the height of
+// the full header (`--masthead-height`, measured by script.js), so nothing
+// below moves, and anchors stop below the thin header
+// (`--masthead-thin-height`). Without JavaScript, the header stays at the top
+// of the page.
 
 html {
   scroll-padding-top: calc(var(--masthead-thin-height, 0px) + var(--space-5));
@@ -89,7 +91,9 @@ html {
     transition: none;
   }
 }
-.site-header[data-masthead].is-fixed + main {
+// `~` and not `+`: the small script that fixes the header sits between it and
+// main (_includes/header.html).
+.site-header[data-masthead].is-fixed ~ main {
   margin-top: var(--masthead-height, 0px);
 }
 .site-header[data-masthead] .site-brand {
@@ -105,7 +109,6 @@ html {
   display: block;
   transition:
     font-size var(--masthead-duration) var(--masthead-ease),
-    font-weight var(--masthead-duration) var(--masthead-ease),
     margin var(--masthead-duration) var(--masthead-ease);
 }
 .site-header[data-masthead].is-fixed .brand-title {
@@ -148,7 +151,6 @@ html {
 }
 .site-header[data-masthead].is-condensed .brand-title {
   margin-bottom: 0;
-  font-weight: 500;
 }
 // Room above and below the links, so that the underline of the current page
 // stays clear of the header's bottom edge.
@@ -163,8 +165,11 @@ html {
 
 // Smaller screens (menu button): the brand title, on the left, keeps its size
 // and place. On the homepage, the subtitle sits below the line, which runs from
-// edge to edge, aligned left; when the page scrolls, it fades away and the
-// header gets thinner. Other pages show the thin version.
+// edge to edge, aligned left; when the page scrolls, it stays in place and
+// fades away gradually, in step with the scrolling (script.js,
+// initializeSubtitleFade: `has-subtitle-fade` and --masthead-fade). The header
+// keeps the same height (28 November 2026): shrinking it as the page scrolled
+// flickered on the iPhone. Other pages show the thin version.
 @include bp.nav-hamburger {
   .site-header[data-masthead].is-fixed,
   .site-header[data-masthead].is-condensed {
@@ -182,19 +187,22 @@ html {
   // left, and fades away upwards as the page scrolls, as on wide screens
   // (27 November 2026).
   .site-header[data-masthead].is-fixed .brand-subtitle {
-    top: calc(100% + var(--masthead-subtitle-gap, 16px));
+    top: calc(100% + 16px);
     left: 0;
     max-width: calc(100vw - 2 * var(--space-5));
     text-align: left;
     transform: none;
   }
   .site-header[data-masthead].is-condensed .brand-subtitle {
-    transform: translateY(-8px);
+    transform: none;
   }
-  .site-header[data-masthead].is-condensed .brand-title {
-    font-weight: 500;
+  // Only the opacity follows the scrolling, which needs no new layout.
+  .site-header[data-masthead].has-subtitle-fade .brand-subtitle {
+    opacity: calc(1 - var(--masthead-fade, 0));
+    transition: none;
   }
-  .site-header[data-masthead].is-condensed .site-brand {
+  // Thin version, on the other pages only.
+  .site-header[data-masthead][data-masthead-static] .site-brand {
     padding-block: 20px;
   }
 }

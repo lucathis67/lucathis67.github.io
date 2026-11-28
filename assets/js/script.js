@@ -1,9 +1,26 @@
+// Keep aligned with $nav-hamburger-max in _sass/_breakpoints.scss.
+const NAV_HAMBURGER_QUERY = "(max-width: 1200px)";
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+// Runs `update` at most once per frame while the page scrolls.
+function onScrollFrame(update) {
+  let scheduled = false;
+  window.addEventListener("scroll", () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      update();
+    });
+  }, { passive: true });
+}
+
 function initializeSite() {
   const year = new Date().getFullYear();
   const copyright = document.getElementById("copyright");
   if (copyright) copyright.textContent = `© Lucas Mathis Art ${year}`;
 
-  // Alternate portfolio story backgrounds in reading order on mobile.
+  // Alternate the homepage story backgrounds in reading order on mobile.
   document.querySelectorAll(".main-container-row .story-card").forEach((article, index) => {
     article.classList.toggle("article-warm", index % 2 === 1);
   });
@@ -85,7 +102,7 @@ function initializeSite() {
   const closeMenu = () => {
     if (!dialog.open || closing) return;
     closing = true;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finishClose();
+    if (matchMedia(REDUCED_MOTION_QUERY).matches) return finishClose();
     dialog.classList.add("is-closing");
     closeTimer = setTimeout(finishClose, 450);
   };
@@ -124,7 +141,7 @@ function initializeSite() {
   mobileNav.addEventListener("click", event => {
     const link = event.target.closest("a");
     if (!link) return;
-    const leaveSlowly = !matchMedia("(prefers-reduced-motion: reduce)").matches
+    const leaveSlowly = !matchMedia(REDUCED_MOTION_QUERY).matches
       && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       && event.button === 0
       && !link.target
@@ -141,14 +158,15 @@ function initializeSite() {
       finishClose();
     }
   });
-  matchMedia("(max-width: 1200px)").addEventListener("change", event => {
+  matchMedia(NAV_HAMBURGER_QUERY).addEventListener("change", event => {
     if (!event.matches && dialog.open) finishClose();
   });
 }
 
 // Site header: fixed at the top of the window. On the homepage, the brand
 // title first hangs across its bottom line and, as soon as the page scrolls,
-// the header shrinks to a thinner version; other pages keep the thin version.
+// the header shrinks to a thinner version (wide screens only, see
+// _masthead.scss); other pages keep the thin version.
 // The page keeps a space the height of the full header, hanging title
 // included (--masthead-height), so nothing moves when it shrinks.
 function initializeMasthead() {
@@ -163,10 +181,8 @@ function initializeMasthead() {
   // do not make the header switch back and forth.
   const condenseAfter = 8;
   const expandBefore = 2;
-  let scheduled = false;
 
   const update = () => {
-    scheduled = false;
     if (isStatic) return;
     const condensed = header.classList.contains("is-condensed");
     if (!condensed && window.scrollY > condenseAfter) header.classList.add("is-condensed");
@@ -197,12 +213,6 @@ function initializeMasthead() {
     header.classList.remove("is-measuring");
     update();
   };
-  const schedule = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(update);
-  };
-
   header.classList.add("is-fixed");
   if (isStatic) {
     const measureStatic = () => {
@@ -217,10 +227,36 @@ function initializeMasthead() {
     return;
   }
   measure();
-  window.addEventListener("scroll", schedule, { passive: true });
+  onScrollFrame(update);
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   document.fonts?.ready.then(measure);
+}
+
+// Homepage subtitle on smaller screens (menu button, 28 November 2026,
+// _masthead.scss): it stays in place and fades away over the first pixels of
+// scrolling, instead of disappearing all at once; it is gone before the
+// italic text below comes up to it. Only its opacity changes on each frame
+// (--masthead-fade), which needs no new layout. Not on wide screens, nor when
+// reduced motion is requested (the subtitle then simply fades out).
+function initializeSubtitleFade() {
+  const header = document.querySelector(".site-header[data-masthead]");
+  if (!header?.querySelector(".brand-subtitle") || header.hasAttribute("data-masthead-static")) return;
+  const narrow = matchMedia(NAV_HAMBURGER_QUERY);
+  const reduced = matchMedia(REDUCED_MOTION_QUERY);
+  const fadeDistance = 36;
+  const update = () => {
+    const fade = Math.min(1, Math.max(0, window.scrollY) / fadeDistance);
+    header.style.setProperty("--masthead-fade", fade.toFixed(3));
+  };
+  const toggle = () => {
+    header.classList.toggle("has-subtitle-fade", narrow.matches && !reduced.matches);
+    update();
+  };
+  onScrollFrame(update);
+  narrow.addEventListener("change", toggle);
+  reduced.addEventListener("change", toggle);
+  toggle();
 }
 
 // Double rule under the header (28 November 2026, _masthead.scss):
@@ -231,19 +267,13 @@ function initializeHeaderRule() {
   const header = document.querySelector(".site-header[data-masthead]");
   if (!header) return;
   const marker = document.querySelector(".home-une .home-introduction");
-  let scheduled = false;
   const update = () => {
-    scheduled = false;
     const merged = marker
       ? marker.getBoundingClientRect().top <= header.getBoundingClientRect().bottom
       : window.scrollY > 8;
     header.classList.toggle("is-rule-merged", merged);
   };
-  window.addEventListener("scroll", () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(update);
-  }, { passive: true });
+  onScrollFrame(update);
   window.addEventListener("resize", update);
   update();
 }
@@ -253,17 +283,11 @@ function initializeHeaderRule() {
 // end never flashes paper-white under it (_base.scss, `is-near-end`).
 function initializeOverscroll() {
   const root = document.documentElement;
-  let scheduled = false;
   const update = () => {
-    scheduled = false;
     const end = root.scrollHeight - window.innerHeight;
     root.classList.toggle("is-near-end", end > 0 && window.scrollY > end / 2);
   };
-  window.addEventListener("scroll", () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(update);
-  }, { passive: true });
+  onScrollFrame(update);
   window.addEventListener("resize", update);
   update();
 }
@@ -287,6 +311,7 @@ function initialize() {
   initializeFocusRings();
   initializeSite();
   initializeMasthead();
+  initializeSubtitleFade();
   initializeHeaderRule();
   initializeOverscroll();
 }
