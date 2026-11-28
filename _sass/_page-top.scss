@@ -1,0 +1,91 @@
+@use "breakpoints" as bp;
+
+// Page tops on phones (28 November 2026, Lucas's decision, first drawn on the
+// homepage): a Source Sans label (not on the homepage, whose title is the
+// header's subtitle), the H1 centred in Cormorant Garamond, the italic
+// lede, then the two editorial rules. Portfolio, Prestations, À propos and
+// Contact; tablets and wide screens keep their own layouts. Loaded after
+// _type-mobile.scss, which sets the sizes.
+
+// The text under the H1, in italics on every page and at every width
+// (28 November 2026, Lucas's decision): one rule, that of the standfirst
+// (_base.scss), in the heading colour; --type-lead on phones.
+.home-lede,
+.page-introduction > p:not(.eyebrow),
+.contact-head .standfirst,
+.album-opening:not(.reportage-opening) .standfirst {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 450;
+  line-height: 1.45;
+  letter-spacing: 0.025em;
+  color: var(--color-heading);
+  text-wrap: pretty;
+}
+
+// The label above the H1 (Portfolio, Prestations, Contact; À propos has its
+// own), at every width since 28 November 2026.
+.eyebrow.page-top-eyebrow {
+  margin: 0 0 12px;
+}
+
+// The two rules under the lede exist on phones only.
+.page-top-mark {
+  display: none;
+}
+
+@include bp.mobile {
+  // The two rules (album-mark), closer to the lede than between chapters.
+  .page-top-mark {
+    display: flex;
+    margin: 32px 0 var(--space-section-inner);
+  }
+  .album-opening-text .eyebrow {
+    margin: 0 0 12px;
+  }
+
+  .home-lede,
+  .page-introduction > p:not(.eyebrow),
+  .contact-head .standfirst,
+  .album-opening:not(.reportage-opening) .standfirst {
+    font-size: var(--type-lead);
+  }
+
+  // Portfolio and Prestations.
+  .page-introduction {
+    margin: 32px auto 0;
+  }
+
+  // À propos: the title block comes before the portrait; the two rules that
+  // follow the opening on wider screens give way to those under the lede.
+  .album-opening:not(.reportage-opening) {
+    padding-top: 32px;
+    margin-bottom: var(--space-section-inner);
+  }
+  .album-opening:not(.reportage-opening) .album-opening-text {
+    order: -1;
+  }
+  .album-opening:not(.reportage-opening) .page-top-mark {
+    margin-bottom: 0;
+  }
+  .album-opening:not(.reportage-opening) + .album-mark {
+    display: none;
+  }
+
+  // Contact.
+  .contact-head {
+    padding-top: 32px;
+    text-align: center;
+  }
+  .contact-head .page-title {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .contact-head .page-top-mark {
+    margin-bottom: var(--space-section-inner);
+  }
+  .contact-card {
+    margin-top: 0;
+  }
+}

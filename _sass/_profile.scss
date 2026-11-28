@@ -16,19 +16,6 @@
 
 // ---------------------------------------------------------------- Contact
 
-// A label row under the header, as "À la une" on the homepage.
-.page-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  margin: 0 var(--gutter-mobile);
-  padding-block: 16px;
-}
-.page-label .eyebrow {
-  margin: 0;
-}
-
 .contact-layout {
   display: flex;
   flex-direction: column;
@@ -174,10 +161,6 @@
 }
 
 @include bp.above-mobile {
-  .page-label {
-    margin: 32px 0 0;
-    border-top: var(--border-default);
-  }
   .contact-layout {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -190,7 +173,7 @@
   }
   .contact-head {
     grid-row: 1;
-    padding-top: 24px;
+    padding-top: 32px;
   }
   .contact-head .page-title {
     font-size: clamp(2.6rem, 4vw, 3.6rem);

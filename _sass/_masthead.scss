@@ -86,6 +86,15 @@ html {
 .site-header[data-masthead].is-rule-merged::after {
   --rule-shift: 0px;
 }
+// On mobile the rule stays single (28 November 2026, Lucas's decision): the
+// double one looked fussy at that size, and there is no "À la une" rule for it
+// to close into anyway.
+@include bp.mobile {
+  .site-header[data-masthead].is-fixed::after {
+    --rule-shift: 0px;
+    transition: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .site-header[data-masthead].is-fixed::after {
     transition: none;
@@ -164,12 +173,11 @@ html {
 }
 
 // Smaller screens (menu button): the brand title, on the left, keeps its size
-// and place. On the homepage, the subtitle sits below the line, which runs from
-// edge to edge, aligned left; when the page scrolls, it stays in place and
-// fades away gradually, in step with the scrolling (script.js,
-// initializeSubtitleFade: `has-subtitle-fade` and --masthead-fade). The header
-// keeps the same height (28 November 2026): shrinking it as the page scrolled
-// flickered on the iPhone. Other pages show the thin version.
+// and place, and the header keeps the same height (28 November 2026):
+// shrinking it as the page scrolled flickered on the iPhone. There is no
+// subtitle: on the homepage, the H1 is an ordinary title at the top of the
+// page (index.html, .home-title in _landing.scss), which scrolls with it.
+// Other pages show the thin version.
 @include bp.nav-hamburger {
   .site-header[data-masthead].is-fixed,
   .site-header[data-masthead].is-condensed {
@@ -183,23 +191,8 @@ html {
   .site-header[data-masthead].is-fixed .brand-title {
     margin-bottom: 0;
   }
-  // The subtitle sits below the line, aligned with the brand title on the
-  // left, and fades away upwards as the page scrolls, as on wide screens
-  // (27 November 2026).
-  .site-header[data-masthead].is-fixed .brand-subtitle {
-    top: calc(100% + 16px);
-    left: 0;
-    max-width: calc(100vw - 2 * var(--space-5));
-    text-align: left;
-    transform: none;
-  }
-  .site-header[data-masthead].is-condensed .brand-subtitle {
-    transform: none;
-  }
-  // Only the opacity follows the scrolling, which needs no new layout.
-  .site-header[data-masthead].has-subtitle-fade .brand-subtitle {
-    opacity: calc(1 - var(--masthead-fade, 0));
-    transition: none;
+  .site-header[data-masthead] .brand-subtitle {
+    display: none;
   }
   // Thin version, on the other pages only.
   .site-header[data-masthead][data-masthead-static] .site-brand {

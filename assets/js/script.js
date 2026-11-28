@@ -233,32 +233,6 @@ function initializeMasthead() {
   document.fonts?.ready.then(measure);
 }
 
-// Homepage subtitle on smaller screens (menu button, 28 November 2026,
-// _masthead.scss): it stays in place and fades away over the first pixels of
-// scrolling, instead of disappearing all at once; it is gone before the
-// italic text below comes up to it. Only its opacity changes on each frame
-// (--masthead-fade), which needs no new layout. Not on wide screens, nor when
-// reduced motion is requested (the subtitle then simply fades out).
-function initializeSubtitleFade() {
-  const header = document.querySelector(".site-header[data-masthead]");
-  if (!header?.querySelector(".brand-subtitle") || header.hasAttribute("data-masthead-static")) return;
-  const narrow = matchMedia(NAV_HAMBURGER_QUERY);
-  const reduced = matchMedia(REDUCED_MOTION_QUERY);
-  const fadeDistance = 36;
-  const update = () => {
-    const fade = Math.min(1, Math.max(0, window.scrollY) / fadeDistance);
-    header.style.setProperty("--masthead-fade", fade.toFixed(3));
-  };
-  const toggle = () => {
-    header.classList.toggle("has-subtitle-fade", narrow.matches && !reduced.matches);
-    update();
-  };
-  onScrollFrame(update);
-  narrow.addEventListener("change", toggle);
-  reduced.addEventListener("change", toggle);
-  toggle();
-}
-
 // Double rule under the header (28 November 2026, _masthead.scss):
 // it closes into a single rule once the first rule of the page has slid
 // beneath the header — on the homepage, the one above the front page; on the
@@ -311,7 +285,6 @@ function initialize() {
   initializeFocusRings();
   initializeSite();
   initializeMasthead();
-  initializeSubtitleFade();
   initializeHeaderRule();
   initializeOverscroll();
 }
