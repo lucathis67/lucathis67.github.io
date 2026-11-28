@@ -12,7 +12,7 @@
     var(--paper-texture) repeat,
     linear-gradient(var(--color-background), var(--color-background)),
     url("../textures/album-linen.webp") repeat,
-    #e6decf;
+    var(--color-linen);
   background-size: var(--paper-texture-size), auto, 512px, auto;
   background-clip: padding-box, padding-box, border-box, border-box;
   background-origin: padding-box, padding-box, border-box, border-box;

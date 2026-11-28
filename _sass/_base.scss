@@ -12,7 +12,7 @@ html {
   background-size: var(--paper-texture-size), auto;
 }
 html.is-near-end {
-  background-color: #e6decf;
+  background-color: var(--color-linen);
 }
 body {
   background: transparent;
@@ -51,7 +51,7 @@ p, li, address, figcaption, blockquote {
   font-variant-numeric: oldstyle-nums proportional-nums;
 }
 .eyebrow, .text-link, .button-link, .service-price, .service-overview-price,
-.service-included-title, .archive-more, .archive-category, .footer-bottom,
+.service-included-title, .footer-bottom,
 .footer-contact, .a-completer, .brand-subtitle {
   font-variant-numeric: normal;
 }
@@ -134,6 +134,17 @@ address {
   padding-inline: 0;
   color: var(--color-heading);
   font-weight: 600;
+}
+// Each part of the kicker stays whole (a place such as « Cathédrale
+// Notre-Dame », the month of publication): on a narrow screen, the line only
+// breaks after a separator (_includes/kicker.html, 28 November 2026).
+.kicker .kicker-category,
+.kicker .kicker-part,
+.kicker .kicker-date {
+  white-space: nowrap;
+}
+.kicker .kicker-part {
+  padding-inline: 0;
 }
 .standfirst {
   font-family: var(--font-body);

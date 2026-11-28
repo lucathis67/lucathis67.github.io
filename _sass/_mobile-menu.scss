@@ -225,7 +225,7 @@ html.menu-open {
   gap: var(--space-2);
   margin: 0 calc(var(--space-5) * -1) calc(var(--space-7) * -1);
   padding: var(--space-5) var(--space-5) calc(var(--space-7) + env(safe-area-inset-bottom, 0px)) calc(var(--space-5) + var(--menu-column));
-  background: url("../textures/album-linen.webp") repeat center top / 512px, #e6decf;
+  background: url("../textures/album-linen.webp") repeat center top / 512px, var(--color-linen);
 }
 .mobile-menu-colophon a {
   display: inline-flex;
@@ -281,6 +281,31 @@ html.menu-open {
 @keyframes menu-current-arrow {
   from { opacity: 0; transform: translateX(-0.6em); }
 }
+// The menu button turns into the close button (28 November 2026): the
+// close button sits exactly where the menu button was, so its two lines
+// start from the menu button's (17 and 26 px from the top, the cross being
+// drawn at 22 px), come together, then turn into the cross; on closing, the
+// reverse, and the menu button is back in place when the menu has gone.
+@keyframes menu-close-first-in {
+  0% { transform: translateY(-5px); }
+  45% { transform: none; }
+  100% { transform: rotate(45deg); }
+}
+@keyframes menu-close-last-in {
+  0% { transform: translateY(4px); }
+  45% { transform: none; }
+  100% { transform: rotate(-45deg); }
+}
+@keyframes menu-close-first-out {
+  0% { transform: rotate(45deg); }
+  55% { transform: none; }
+  100% { transform: translateY(-5px); }
+}
+@keyframes menu-close-last-out {
+  0% { transform: rotate(-45deg); }
+  55% { transform: none; }
+  100% { transform: translateY(4px); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   // The dialog itself stays still and clear; the paper is drawn twice: once
@@ -320,6 +345,18 @@ html.menu-open {
   }
   .mobile-menu.is-closing .mobile-menu-colophon {
     animation: menu-strip-fall 300ms $ease-away 130ms both;
+  }
+  .mobile-menu[open] .menu-close span:first-child {
+    animation: menu-close-first-in 440ms $ease-in-place both;
+  }
+  .mobile-menu[open] .menu-close span:last-child {
+    animation: menu-close-last-in 440ms $ease-in-place both;
+  }
+  .mobile-menu.is-closing .menu-close span:first-child {
+    animation: menu-close-first-out 400ms ease-in-out both;
+  }
+  .mobile-menu.is-closing .menu-close span:last-child {
+    animation: menu-close-last-out 400ms ease-in-out both;
   }
 
   // Order from the bottom up (the links sit in two lists).

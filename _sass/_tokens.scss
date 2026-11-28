@@ -2,15 +2,14 @@
 
 // Site-wide design values. Fixed px spacing preserves the existing rhythm as
 // headings and layouts adapt between desktop, tablet and mobile.
-// Active palette: near-white ivory, deep warm charcoal and an earthy menu
-// background (lightened and deepened on 26 November 2026).
-// Saved variants and the preference for ivory live in _design/palettes.json.
+// Active palette: near-white ivory and deep warm charcoal (lightened and
+// deepened on 26 November 2026). Saved variants and the preference for ivory
+// live in _design/palettes.json.
 :root {
   --text-size: 1.125rem;
   --text-size-small: 1rem;
   --text-leading: 1.8;
   --font-body: "EB Garamond", "EB Garamond fallback", Georgia, serif;
-  --font-serif: "EB Garamond", "EB Garamond fallback", Georgia, serif;
   --font-sans: "Source Sans 3", "Source Sans 3 fallback", Arial, sans-serif;
   // Titles in EB Garamond, set a little smaller and lighter (_title-fonts.scss);
   // the brand name and the page titles (H1) in Cormorant Garamond
@@ -27,11 +26,10 @@
   --color-heading: #29231f;
   --color-text: #4d443c;
   --color-border: #e2dcd3;
-  // Photo viewer: a dark mahogany gallery wall, covered in linen
-  // (27 November 2026, was #211d1a; texture in _photo-viewer.scss).
-  // Almost black, under the wall's wood texture (27 November 2026, late
-  // evening; was #0f0d0b, #1d1916, #29231f, and mahogany #231713 before).
-  --color-viewer-backdrop: #080706;
+  // Linen (27 November 2026): the colour under the linen texture
+  // (assets/textures/album-linen.webp), also shown alone where Safari
+  // stretches the page past its bottom end.
+  --color-linen: #e6decf;
   // Ink: the mobile menu's text, a deep warm charcoal (it was the menu's
   // background until 28 November 2026, when the menu turned to paper).
   --color-ink: #211d1a;
@@ -87,10 +85,6 @@
     --type-title-3: 1.55rem;
     --type-title-2: 1.775rem;
     --type-title-1: 2.125rem;
-  }
-}
-@include bp.mobile {
-  :root {
     --space-section: 48px;
     --space-section-inner: 40px;
     --space-block: 40px;

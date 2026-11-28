@@ -1,5 +1,5 @@
 {% assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] %}
-<dialog class="photo-viewer" id="photo-viewer" aria-label="{{ t.viewer_label | escape }}" data-label-counter="{{ t.viewer_counter | escape }}" data-label-counter-spread="{{ t.viewer_counter_spread | escape }}" data-label-enlarge="{{ t.viewer_enlarge | escape }}" data-label-loading="{{ t.viewer_loading | escape }}" data-label-error="{{ t.viewer_error | escape }}">
+<dialog class="photo-viewer" id="photo-viewer" aria-label="{{ t.viewer_label | escape }}" data-label-counter="{{ t.viewer_counter | escape }}" data-label-enlarge="{{ t.viewer_enlarge | escape }}" data-label-loading="{{ t.viewer_loading | escape }}" data-label-error="{{ t.viewer_error | escape }}">
   <div class="photo-viewer-toolbar">
     {% comment %} Vue d’ensemble : le titre du reportage dans le bandeau du haut, la signature dans celui du bas (27 novembre 2026). {% endcomment %}
     <p class="photo-viewer-title photo-viewer-room-text">{{ page.heading | default: page.title | escape }}</p>
@@ -20,8 +20,6 @@
   <div class="photo-viewer-stage" aria-busy="false">
     <div class="photo-viewer-paper" hidden>
       <img class="photo-viewer-image" alt="" decoding="async">
-      {% comment %} Page de droite d’une double page, sur grand écran (27 novembre 2026). {% endcomment %}
-      <img class="photo-viewer-image photo-viewer-facing" alt="" decoding="async" hidden>
     </div>
     <p class="photo-viewer-message" role="status" hidden>{{ t.viewer_loading | escape }}</p>
   </div>

@@ -40,13 +40,9 @@ fr:
   viewer_error: Cette photographie ne peut pas être affichée. Vous pouvez passer à la suivante.
   # {n} et {total} sont remplacés par le numéro de la photo et leur nombre.
   viewer_counter: "Photographie {n} sur {total}"
-  # Double page de l’album : {n} et {m} sont les numéros des deux photos.
-  viewer_counter_spread: "Photographies {n} et {m} sur {total}"
   viewer_enlarge: "Agrandir la photographie {n} sur {total}"
-  # Compteurs du portfolio : {n} est remplacé par un nombre.
-  archive_one: "{n} article"
-  archive_many: "{n} articles"
-  archive_of: "{n} sur {total}"
+  # Mois, pour les dates des étiquettes et de « À la une » (kicker.html, index.html).
+  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
   # Fin d’article : reportages précédent et suivant.
   story_nav_label: Autres reportages
   story_previous: Reportage précédent
