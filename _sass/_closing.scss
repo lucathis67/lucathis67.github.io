@@ -97,7 +97,7 @@ a.button-link:hover {
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
-  background: url("../textures/album-linen.webp") repeat center top / 512px, var(--color-linen);
+  background: var(--linen-texture) repeat center top / 512px, var(--color-linen);
 }
 // Underlined like the other links, with a taller tap area.
 .footer-bottom a {

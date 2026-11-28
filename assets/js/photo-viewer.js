@@ -320,18 +320,10 @@ function initializePhotoViewer() {
     thumbnail.alt = '';
     thumbnail.loading = 'lazy';
     thumbnail.decoding = 'async';
-    // The prints are large on the wall: the browser picks, from the article's
-    // own WebP versions, the one that suits their size on screen (at most
-    // 360px high, see _photo-viewer.scss).
     const ratio = image.getAttribute('width') && image.getAttribute('height')
       ? image.getAttribute('width') / image.getAttribute('height')
       : 1.5;
     thumbnail.dataset.ratio = ratio;
-    if (image.srcset) {
-      thumbnail.srcset = image.srcset;
-      thumbnail.sizes = `${Math.round(360 * ratio)}px`;
-    }
-    thumbnail.src = image.currentSrc || image.src;
     if (image.getAttribute('width') && image.getAttribute('height')) {
       thumbnail.style.aspectRatio = `${image.getAttribute('width')} / ${image.getAttribute('height')}`;
     }
@@ -348,6 +340,32 @@ function initializePhotoViewer() {
   // from small to as tall as the room allows. Once released, each print asks
   // the browser for the WebP version that suits its new size.
   const thumbnails = frames.map(frame => frame.querySelector('img'));
+  // The prints are hung only when the wall is first shown (28 November 2026):
+  // until then the wall holds empty frames, so that opening an article or the
+  // viewer downloads nothing for it (and phones, which have no wall, never
+  // do). The prints are large on the wall: the browser picks, from the
+  // article's own WebP versions, the one that suits their size on screen (at
+  // most 360px high, see _photo-viewer.scss). Meanwhile, the version the
+  // article already shows is laid under each print, so that no frame opens
+  // blank.
+  let printsHung = false;
+  function hangPrints() {
+    if (printsHung) return;
+    printsHung = true;
+    thumbnails.forEach((thumbnail, position) => {
+      const image = photographs[position];
+      const shown = image.currentSrc || image.src;
+      if (image.complete && image.currentSrc) {
+        thumbnail.style.backgroundImage = `url("${shown}")`;
+        thumbnail.style.backgroundSize = 'cover';
+      }
+      if (image.srcset) {
+        thumbnail.sizes = `${Math.round(360 * thumbnail.dataset.ratio)}px`;
+        thumbnail.srcset = image.srcset;
+      }
+      thumbnail.src = shown;
+    });
+  }
   function fitSizer() {
     const roomHeight = room.clientHeight;
     if (!roomHeight) return;
@@ -372,6 +390,7 @@ function initializePhotoViewer() {
       if (position === index) frame.setAttribute('aria-current', 'true');
       else frame.removeAttribute('aria-current');
     });
+    hangPrints();
     dialog.classList.add('is-room');
     stage.hidden = true;
     room.hidden = false;
