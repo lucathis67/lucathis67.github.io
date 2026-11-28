@@ -191,7 +191,7 @@ Add its module to `assets/css/styles.scss` with `@use`. Component modules follow
 
 ## Current pages and design
 
-- `index.html`: homepage with the shared header, its H1 (« Photographe de mariages & couples à Strasbourg », `subtitle` in `_data/translations.yml`; shown by the header's subtitle above 800 px), a short lede, the newspaper-style front page (« À la une ») with manually selected articles, the services row, an About excerpt and the shared contact section.
+- `index.html`: homepage with the shared header, its H1 (« Photographe de couples & mariages à Strasbourg », `subtitle` in `_data/translations.yml`; shown by the header's subtitle above 800 px), a short lede, the newspaper-style front page (« À la une ») with manually selected articles, the services row, an About excerpt and the shared contact section.
 - `portfolio.html`: automatically generated Portfolio (« Au fil des rencontres »), newest `publication_order` first, laid out as a magazine contents page (one full-width story, then a pair), without filters.
 - `articles.html` and `archives.html`: redirects to `/#a-la-une` and `/portfolio.html`, kept for old links.
 - `prestations.html`: hand-authored services page; About and Contact share the profile layout.
