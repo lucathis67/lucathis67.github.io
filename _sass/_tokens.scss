@@ -30,6 +30,10 @@
   // (assets/textures/album-linen.webp), also shown alone where Safari
   // stretches the page past its bottom end.
   --color-linen: #e6decf;
+  // The linen texture itself (28 November 2026): AVIF (about 70 KB) where the
+  // browser can choose by type, WebP (about 110 KB) otherwise; the first version
+  // weighed 272 KB. Both are 1024px tiles shown at 512px.
+  --linen-texture: url("../textures/album-linen.webp");
   // Ink: the mobile menu's text, a deep warm charcoal (it was the menu's
   // background until 28 November 2026, when the menu turned to paper).
   --color-ink: #211d1a;
@@ -69,6 +73,12 @@
 
   // Every rem-based size follows this root size (106.25% = 17px by default).
   font-size: 106.25%;
+}
+
+@supports (background-image: image-set(url("../textures/album-linen.avif") type("image/avif"))) {
+  :root {
+    --linen-texture: image-set(url("../textures/album-linen.avif") type("image/avif"), url("../textures/album-linen.webp") type("image/webp"));
+  }
 }
 // Type scale on phones (28 November 2026): six steps, each about 1.15 to
 // 1.2 times the one below, applied in _type-mobile.scss. Body 18px, lead

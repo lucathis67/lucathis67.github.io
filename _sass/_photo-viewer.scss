@@ -56,7 +56,7 @@ html.photo-viewer-open {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--page-top) minmax(0, 1fr) var(--page-bottom);
-  background: url("../textures/album-linen.webp") repeat, var(--color-linen);
+  background: var(--linen-texture) repeat, var(--color-linen);
   background-size: 512px, auto;
 }
 // Fully opaque: the viewer is a separate room, nothing of the article shows

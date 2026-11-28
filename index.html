@@ -8,12 +8,16 @@ main_class: landing-page
 og_image: "/images/mariage-cathedrale/mariage-cathedrale-336.jpg"
 og_image_alt: "Les invités devant l’entrée de la chapelle de la cathédrale de Strasbourg."
 ---
+{%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
+{%- comment -%} H1 de l’accueil (28 novembre 2026) : sur téléphone et tablette (jusqu’à 1200 px), un titre ordinaire en haut de la page, qui défile avec elle ; sur ordinateur, masqué à l’écran, son texte étant affiché par le sous-titre de l’en-tête (_includes/header.html). {%- endcomment %}
+<h1 class="page-title home-title">{{ t.subtitle | escape }}</h1>
 <p class="home-lede">Entre intention artistique et narration journalistique, découvrez mon approche du récit photographique en parcourant les derniers reportages de mon portfolio.</p>
+{%- comment -%} Les deux filets éditoriaux, sur téléphone seulement (28 novembre 2026, _page-top.scss). {%- endcomment %}
+<div class="album-mark page-top-mark">{% include ornament.html type="filets" %}</div>
 
 <section class="home-une" id="a-la-une" aria-labelledby="home-une-title">
   <div class="home-introduction">
     {%- comment -%} Le mois et l’année du reportage le plus récent (`date` le plus tardif des articles), comme la date d’un numéro de journal (28 novembre 2026). {%- endcomment -%}
-    {%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
     {%- assign une_latest = site.pages | where: 'layout', 'article' | where_exp: 'item', 'item.date' | sort: 'date' | last -%}
     {%- assign une_month = une_latest.date | date: "%-m" | minus: 1 %}
     <h2 class="eyebrow une-title" id="home-une-title">À la une{% if une_latest %}<span class="kicker-separator" aria-hidden="true">&nbsp;·</span> <time class="une-date" datetime="{{ une_latest.date | date: '%Y-%m' }}">{{ t.months[une_month] }} {{ une_latest.date | date: "%Y" }}</time>{% endif %}</h2>
@@ -101,6 +105,7 @@ og_image_alt: "Les invités devant l’entrée de la chapelle de la cathédrale 
 <section class="landing-about" aria-labelledby="landing-about-title">
   <img src="{{ '/images/infos/infos-1-261.jpg' | relative_url }}" alt="Portrait de Lucas Mathis." width="800" height="1200" loading="lazy">
   <div>
+    <p class="eyebrow">À propos</p>
     <h2 class="section-title" id="landing-about-title">Bonjour, moi c’est Lucas !</h2>
     <p>Je suis photographe de mariages et de couples installé près de Strasbourg, en Alsace. J’aime photographier la diversité de l'expression des liens entre les personnes : mettre en lumière une façon unique de se regarder, de s'écouter, de se toucher.</p>
     <p>Avant un mariage ou une séance, je prends le temps de faire connaissance avec vous. Pendant un reportage, je suis attentif aux moments attendus comme à ceux qui surviennent sans prévenir, avec l’envie de composer une histoire dans laquelle vous puissiez vous reconnaître.</p>

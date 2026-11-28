@@ -15,6 +15,8 @@
   display: block;
 }
 .landing-about .section-title { margin-top: 0; }
+// Its label, as above the services row (28 November 2026).
+.landing-about .eyebrow { margin: 0 0 8px; }
 @include bp.mobile {
   .landing-about {
     grid-template-columns: minmax(0, 1fr);
@@ -50,6 +52,55 @@
 }
 .home-une .home-introduction .eyebrow {
   margin: 0;
+}
+// The homepage's H1 (28 November 2026): on wide screens, its words are shown
+// by the header's subtitle, so it stays for screen readers only; on phones
+// and tablets (menu button, up to 1200 px), where the header has no
+// subtitle, it is an ordinary page title above the lede, centred in
+// Cormorant Garamond, scrolling with the page.
+.home-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@include bp.nav-hamburger {
+  .home-title {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: none;
+    margin: 36px auto 0;
+    padding-inline: var(--gutter-mobile);
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }}
+// The lede on phones: the two editorial rules follow it (_page-top.scss).
+@include bp.mobile {
+  .home-lede {
+    padding-bottom: 0;
+  }
+}
+// On mobile, the row "À la une · month year / Tous les reportages" is left
+// out (28 November 2026, Lucas's decision): it crowded the first screen. The
+// heading stays in the page for screen readers (it names the section), and
+// "Portfolio" in the menu leads to every story.
+@include bp.mobile {
+  .home-une .home-introduction {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    padding: 0;
+    border: 0;
+  }
 }
 .home-services {
   padding: var(--space-section-inner) var(--gutter-mobile) 0;
@@ -94,4 +145,12 @@
     text-align: center;
   }
 
+}
+
+// Tablets: the lede sits as close to the H1 as on phones (after the wide
+// screens' padding above).
+@include bp.nav-hamburger {
+  .home-lede {
+    padding-top: 40px;
+  }
 }
