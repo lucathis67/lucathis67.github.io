@@ -19,7 +19,11 @@
 {%- assign default_image = site.og_image | absolute_url -%}
 {%- comment -%} Nom de la page dans le fil d’Ariane : celui du menu s’il y figure. {%- endcomment -%}
 {%- assign crumb = page.heading | default: page.title -%}
-{%- for item in site.data.navigation[page.lang] -%}{%- if item.url == page.url -%}{%- assign crumb = item.title -%}{%- endif -%}{%- endfor -%}
+{%- assign menu = site.data.navigation[page.lang] | default: site.data.navigation[site.lang] -%}
+{%- for item in menu -%}{%- if item.url == page.url -%}{%- assign crumb = item.title -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} Langue de la page (fr-FR, en-GB) et premier maillon du fil d’Ariane (accueil de la langue), d’après le menu. {%- endcomment -%}
+{%- assign page_language = t.locale | replace: '_', '-' -%}
+{%- assign crumb_home = menu.first -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,7 +87,7 @@
       "image": {{ page.cover_image | default: page.og_image | default: site.og_image | absolute_url | jsonify }},
       "url": {{ page_url | jsonify }},
       "mainEntityOfPage": {{ page_url | jsonify }},
-      "inLanguage": "fr-FR",
+      "inLanguage": {{ page_language | jsonify }},
       {%- if page.category %}
       "articleSection": {{ page.category | jsonify }},
       {%- endif %}
@@ -97,13 +101,13 @@
       "publisher": { "@id": {{ business_id | jsonify }} }
     }
     {%- endif %}
-    {%- unless page.url == '/' or page.robots contains 'noindex' %},
+    {%- unless page.ref == 'accueil' or page.robots contains 'noindex' %},
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": {{ home | jsonify }} },
+        { "@type": "ListItem", "position": 1, "name": {{ crumb_home.title | jsonify }}, "item": {{ crumb_home.url | absolute_url | jsonify }} },
         {%- if page.layout == 'article' %}
-        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": {{ '/portfolio.html' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": {{ t.portfolio_url | absolute_url | jsonify }} },
         { "@type": "ListItem", "position": 3, "name": {{ page_name | jsonify }}, "item": {{ page_url | jsonify }} }
         {%- else %}
         { "@type": "ListItem", "position": 2, "name": {{ crumb | jsonify }}, "item": {{ page_url | jsonify }} }

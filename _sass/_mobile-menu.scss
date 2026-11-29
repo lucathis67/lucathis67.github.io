@@ -245,6 +245,22 @@ html.menu-open {
 .mobile-menu-colophon a:hover {
   opacity: 1;
 }
+// The FR / EN switcher, last in the strip, in the same letters as its links.
+.mobile-menu-colophon .language-switch {
+  min-height: 32px;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  color: var(--color-ink);
+}
+.mobile-menu-colophon .language-switch a {
+  min-height: 0;
+}
+.mobile-menu-colophon .language-switch-current {
+  font-weight: 600;
+  color: var(--color-ink);
+}
 
 // Motion. The menu rises like a page from the bottom of the screen and stops
 // under the brand title's row, which never moves. Its elements slide into

@@ -240,9 +240,17 @@ Light linen (`assets/textures/album-linen.webp`, « Rough Linen » from Poly Hav
 - In use: the photograph viewer, the contact invitation, the bottom strip of the footer (full window width, no rule above it) and the bottom strip of the mobile menu (e-mail and Instagram).
 - Tried and set aside: a linen band under the header (replaced by the double rule), a linen frame around the price row of Prestations and a linen frame around the whole mobile menu.
 
-## English version (removed)
+## English version
 
-The site was bilingual from 26 to 27 November 2026, then returned to French only: maintaining two languages was not worth the time for now. The English pages (`en/`), the FR / EN switcher (`_includes/language-switch.html`), the `hreflang` alternates and the English interface strings were removed; the last bilingual version is in commit `481e3bc` on the `traduction` branch, and a copy with the reviewed British English is kept outside the repository. The neutral plumbing stays, so the language can be brought back: `lang` defaults in `_config.yml`, `ref` in each page's front matter, and the interface strings in `_data/translations.yml` and the menu in `_data/navigation.yml`, both still keyed by language (`fr`).
+The site was bilingual from 26 to 27 November 2026, French only until 28 November 2026, then bilingual again (British English, `en_GB`), brought up to date with the French content of that day.
+
+- English pages live in `en/` with English file names (`/en/services.html`, `/en/articles/strasbourg-cathedral-wedding.html`…). The `defaults` in `_config.yml` give them `lang: en`; everything else is `lang: fr`.
+- Each English page carries the same `ref` as its French version. The FR / EN switcher (`_includes/language-switch.html`) uses it to link to the other language, as do the `hreflang` alternates in `_includes/head.html` and `sitemap.xml` (French is `x-default`).
+- The switcher closes the right-hand list of the header (after the Contact button); below 1200px, `script.js` moves it into the linen strip of the mobile menu.
+- Interface strings and the menu are keyed by language in `_data/translations.yml` and `_data/navigation.yml`: keep the same keys in both languages.
+- Lists of stories (homepage date, portfolio, end-of-article navigation) only show pages of the current language.
+- When a French text changes, update its English version. A new article needs an English twin in `en/articles/` with the same `ref`, `date`, `publication_order` and album fields (`opening_image`…).
+- The English legal notice is a translation for information; the French page is the reference text.
 
 ## Search and sharing metadata
 
