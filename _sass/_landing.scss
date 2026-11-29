@@ -15,8 +15,20 @@
   display: block;
 }
 .landing-about .section-title { margin-top: 0; }
-// Its label, as above the services row (28 November 2026).
+// Its label, as above the services row (28 November 2026). It comes first in
+// the HTML so that, on phones, it sits above the portrait and announces the
+// new section (29 November 2026); on larger screens, the grid puts it back
+// above the title, the text staying centred against the portrait.
 .landing-about .eyebrow { margin: 0 0 8px; }
+@include bp.above-mobile {
+  .landing-about {
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: 0;
+  }
+  .landing-about > img { grid-column: 1; grid-row: 1 / -1; }
+  .landing-about > .landing-about-eyebrow { grid-column: 2; grid-row: 2; }
+  .landing-about > div { grid-column: 2; grid-row: 3; }
+}
 @include bp.mobile {
   .landing-about {
     grid-template-columns: minmax(0, 1fr);
@@ -24,6 +36,11 @@
     padding: var(--space-section-inner) var(--gutter-mobile);
   }
   .landing-about > img { max-width: 320px; margin-inline: auto; }
+  // Centred above the portrait, like the services label above its row.
+  .landing-about > .landing-about-eyebrow {
+    margin: 0 0 -8px;
+    text-align: center;
+  }
 }
 
 // Homepage opening, written mobile first: the fixed header, whose subtitle is
@@ -122,6 +139,13 @@
 }
 .landing-page .landing-about {
   margin-top: var(--space-section);
+}
+// On phones, a little more air between the services row and the About block,
+// so that the change of section reads at a glance (29 November 2026).
+@include bp.mobile {
+  .landing-page .landing-about {
+    margin-top: calc(var(--space-section) * 1.5);
+  }
 }
 @include bp.above-mobile {
   .home-lede {

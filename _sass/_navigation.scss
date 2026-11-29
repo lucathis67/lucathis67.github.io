@@ -152,3 +152,18 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+// A short vertical rule between the Contact button and the switcher (29
+// November 2026), in the colour of the site's rules; the list's gap spaces it
+// evenly on both sides. Header only: the mobile menu has no rule.
+.site-header .nav-language {
+  display: flex;
+  align-items: center;
+}
+.site-header .nav-language::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  margin-right: 28px;
+  background: var(--color-border);
+}
+
