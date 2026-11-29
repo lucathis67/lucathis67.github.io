@@ -1,0 +1,28 @@
+---
+layout: default
+ref: portfolio
+title: "Portfolio | Lucas Mathis Art"
+description: "Weddings and walks for two: browse the stories and photo essays of Lucas Mathis Art in Strasbourg and across Alsace."
+permalink: /en/portfolio.html
+---
+{% assign articles = site.pages | where: 'layout', 'article' | where: 'lang', page.lang | sort: 'publication_order' | reverse %}
+{% comment %} English portfolio: same layout as portfolio.html (see the comments there). {% endcomment %}
+<div class="portfolio">
+  <div class="page-introduction">
+    <p class="eyebrow page-top-eyebrow">Portfolio</p>
+    <h1 class="page-title">Encounters along the way</h1>
+    <p>Weddings, walks for two, moments of life that sparkle. Explore the stories and places that run through my work as a photographer.</p>
+  </div>
+  <div class="album-mark page-top-mark">{% include ornament.html type="filets" %}</div>
+
+  <ol class="portfolio-list">
+    {% for article in articles %}
+      {% assign position = forloop.index0 | modulo: 3 %}
+      {% assign wide = false %}
+      {% if position == 0 %}{% assign wide = true %}{% endif %}
+      {% if position == 1 and forloop.last %}{% assign wide = true %}{% endif %}
+      {% include portfolio-story.html article=article wide=wide eager=forloop.first %}
+    {% endfor %}
+  </ol>
+</div>
+{% include contact-invitation.html %}

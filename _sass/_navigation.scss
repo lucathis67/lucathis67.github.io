@@ -112,3 +112,43 @@
     padding-bottom: 8px;
   }
 }
+
+// FR / EN switcher (back on 28 November 2026), after the Contact button at the
+// end of the header's right-hand list. Quieter than the links: small capitals
+// in Source Sans, the current language in the heading colour. Below 1200px,
+// script.js moves it into the linen strip of the mobile menu.
+.language-switch {
+  display: flex;
+  white-space: nowrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--color-text);
+}
+.language-switch abbr {
+  text-decoration: none;
+}
+.language-switch-current {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.nav-container .language-switch a:link,
+.nav-container .language-switch a:visited,
+.nav-container .language-switch a:active {
+  display: inline;
+  padding: 12px 0;
+  font-size: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  color: var(--color-text);
+}
+.nav-container .language-switch a:hover {
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

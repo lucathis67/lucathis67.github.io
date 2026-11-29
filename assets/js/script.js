@@ -52,11 +52,15 @@ function initializeSite() {
   const mobileNav = navigation.cloneNode(true);
   mobileNav.setAttribute("aria-label", label("menuMobileNav", "Navigation mobile"));
   mobileNav.querySelectorAll(".current").forEach(link => link.setAttribute("aria-current", "page"));
+  // The FR / EN switcher leaves the list of links for the linen strip below.
+  const languageItem = mobileNav.querySelector(".nav-language");
+  const languageSwitch = languageItem?.querySelector(".language-switch");
+  languageItem?.remove();
   dialog.append(mobileNav);
   // Colophon at the foot of the menu (27 November 2026): e-mail and
-  // Instagram, as in the site footer.
+  // Instagram, as in the site footer, then the FR / EN switcher.
   const { menuEmail: email, menuInstagramUrl: instagramUrl, menuInstagramHandle: instagramHandle } = header.dataset;
-  if (email || instagramUrl) {
+  if (email || instagramUrl || languageSwitch) {
     const colophon = document.createElement("div");
     colophon.className = "mobile-menu-colophon";
     if (email) {
@@ -84,6 +88,7 @@ function initializeSite() {
       }
       colophon.append(instagram);
     }
+    if (languageSwitch) colophon.append(languageSwitch);
     dialog.append(colophon);
   }
   document.body.append(dialog);

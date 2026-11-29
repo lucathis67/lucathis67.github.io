@@ -315,7 +315,7 @@ function initializePhotoViewer() {
     const frame = document.createElement('button');
     frame.type = 'button';
     frame.className = 'photo-viewer-frame';
-    frame.setAttribute('aria-label', text('labelCounter', 'Photographie {n} sur {total}', { n: position + 1, total: photographs.length }) + (image.alt ? ` : ${image.alt}` : ''));
+    frame.setAttribute('aria-label', text('labelCounter', 'Photographie {n} sur {total}', { n: position + 1, total: photographs.length }) + (image.alt ? `${document.documentElement.lang.startsWith('fr') ? ' : ' : ': '}${image.alt}` : ''));
     const thumbnail = document.createElement('img');
     thumbnail.alt = '';
     thumbnail.loading = 'lazy';

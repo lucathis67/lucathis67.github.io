@@ -45,3 +45,10 @@ defaults:
       path: ""
     values:
       lang: fr
+  # Version anglaise (rétablie le 28 novembre 2026) : tout ce qui est rangé
+  # dans en/ est en anglais. Chaque page anglaise porte le même `ref` que sa
+  # version française, pour le sélecteur FR / EN et les liens hreflang.
+  - scope:
+      path: "en"
+    values:
+      lang: en
