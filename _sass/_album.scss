@@ -78,6 +78,9 @@
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
+.photo-row.album-plate-portraits img {
+  aspect-ratio: 2 / 3;
+}
 .album-plate-wide img {
   display: block;
 }
