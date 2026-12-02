@@ -97,12 +97,6 @@
     clip-path: none;
     white-space: normal;
   }}
-// The lede on phones: the two editorial rules follow it (_page-top.scss).
-@include bp.mobile {
-  .home-lede {
-    padding-bottom: 0;
-  }
-}
 // On mobile, the row "À la une · month year / Tous les reportages" is left
 // out (28 November 2026, Lucas's decision): it crowded the first screen. The
 // heading stays in the page for screen readers (it names the section), and
@@ -149,7 +143,7 @@
 }
 @include bp.above-mobile {
   .home-lede {
-    padding: 56px 24px;
+    padding: 52px 24px 60px;
     font-size: 1.15rem;
   }
   .home-une .main-container-row {
@@ -171,10 +165,24 @@
 
 }
 
-// Tablets: the lede sits as close to the H1 as on phones (after the wide
-// screens' padding above).
+// The lede's padding is uneven on purpose (2 December 2026): with equal
+// padding it looked low, because the space above it also holds the leading
+// under the title (or the header's subtitle) and above its own letters, while
+// the rule or the "À la une" line below has none. These values centre the
+// lede by eye, between the title's baseline and the next line, measured
+// halfway between the top of its ascenders and that of its lowercase letters.
+// Wide screens: above (52px / 60px). Tablets: the lede sits as close to the H1
+// as on phones. Phones: the two editorial rules follow it (_page-top.scss),
+// at the same place as before.
 @include bp.nav-hamburger {
   .home-lede {
-    padding-top: 40px;
+    padding-top: 43px;
+    padding-bottom: 53px;
+  }
+}
+@include bp.mobile {
+  .home-lede {
+    padding-top: 32px;
+    padding-bottom: 8px;
   }
 }
