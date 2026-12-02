@@ -4,15 +4,49 @@
 // the articles. An opening plate (photograph, label, title, standfirst),
 // the two editorial rules, chapters in the narrow reading column with a
 // roman numeral, photo plates between them. Written mobile first.
+//
+// One set of rules for both (2 December 2026): À propos and the articles
+// share the opening text, the chapter numbers and titles, the rules and the
+// plates. Only what really differs is written apart:
+// - the opening: À propos (and an article with opening_portrait: true) has
+//   a portrait beside the text (.album-opening); the other articles a
+//   landscape photograph above it (.reportage-opening-wide);
+// - the chapters: written by hand on À propos (.album-chapter, with an
+//   .album-chapter-number label), counted by CSS in the articles
+//   (.article-text-bloc in .reportage-album, _layouts/article.html).
 
-// ---------------------------------------------------------------- À propos
+// ---------------------------------------------------------------- Opening
 
+// Shared: the label, the title and the standfirst, centred on phones.
+.album-opening,
+.reportage-opening {
+  text-align: center;
+}
+.album-opening .eyebrow,
+.reportage-opening .eyebrow {
+  margin: 0 0 12px;
+}
+.album-opening .page-title,
+.reportage-opening .page-title {
+  max-width: none;
+  margin: 0 0 20px;
+  padding: 0;
+  text-align: inherit;
+}
+.album-opening .standfirst,
+.reportage-opening .standfirst {
+  max-width: 36em;
+  margin: 0 auto;
+  color: var(--color-heading);
+}
+
+// Portrait opening (À propos): the photograph, then the text on phones;
+// the photograph on the left (5/12), the text on the right, on wider screens.
 .album-opening {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
   padding: var(--space-5) var(--gutter-mobile) 0;
-  text-align: center;
 }
 .album-portrait {
   display: block;
@@ -22,19 +56,22 @@
   object-fit: cover;
   object-position: center 30%;
 }
-.album-opening-text .eyebrow {
-  margin: 0 0 12px;
+
+// Landscape opening (the articles): the photograph across the whole column,
+// then the label and the title on the left, the standfirst on the right, in
+// two equal columns (a 5/7 split broke the longer titles over three lines).
+// On phones, the photograph runs edge to edge and the text is centred below
+// it, as on À propos.
+.reportage-opening-wide {
+  padding-top: var(--space-5);
 }
-.album-opening .page-title {
-  max-width: none;
-  text-align: inherit;
-  margin: 0 0 20px;
-  padding: 0;
+.reportage-opening-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
-.album-opening .standfirst {
-  max-width: 36em;
-  margin: 0 auto;
-  color: var(--color-heading);
+.reportage-opening-wide .reportage-opening-text {
+  padding: var(--space-5) var(--gutter-mobile) 0;
 }
 
 // The two rules (_includes/ornament.html), as at the end of an article.
@@ -49,6 +86,11 @@
   width: min(120px, 40vw);
   height: auto;
 }
+.reportage-opening + .album-mark {
+  margin-bottom: 0;
+}
+
+// ---------------------------------------------------------------- Chapters
 
 .album-chapter {
   box-sizing: border-box;
@@ -56,17 +98,49 @@
   margin: 0 auto;
   padding-inline: var(--gutter-mobile);
 }
-.album-chapter-number {
-  margin: 0 0 8px;
-  text-align: center;
-}
-.album-chapter .section-title {
-  margin: 0 0 var(--space-heading-after);
-  text-align: center;
-}
 .album-chapter p:last-child {
   margin-bottom: 0;
 }
+
+// In the articles, each text block that opens with a title is a chapter.
+// Practical advice (.article-practical, such as how to book the cathedral)
+// stays out of the story and is not numbered (Lucas, 28 November 2026).
+$article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):has(> .section-title:first-child)";
+
+.reportage-album {
+  counter-reset: album-chapter;
+}
+#{$article-chapter} {
+  counter-increment: album-chapter;
+}
+
+// The roman numeral above the title: an eyebrow on À propos, where it is
+// followed by the name of the chapter; generated in the articles, with the
+// eyebrow's type (_base.scss).
+.album-chapter-number,
+#{$article-chapter}::before {
+  display: block;
+  margin: 0 0 8px;
+  text-align: center;
+}
+#{$article-chapter}::before {
+  content: counter(album-chapter, upper-roman);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+// The chapter title, centred.
+.album-chapter .section-title,
+.reportage-album .article-text-bloc > .section-title:first-child {
+  margin: 0 0 var(--space-heading-after);
+  text-align: center;
+}
+
+// ---------------------------------------------------------------- Plates
 
 // Photo plates between the chapters: a pair (as in the articles), then one
 // wide photograph with its caption.
@@ -99,7 +173,10 @@
   white-space: nowrap;
 }
 
+// ---------------------------------------------------------------- Wider screens
+
 @include bp.above-mobile {
+  // Portrait opening.
   .album-opening {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -118,81 +195,11 @@
   .album-opening .page-title {
     font-size: clamp(2.6rem, 4vw, 3.6rem);
   }
-  .album-chapter {
-    padding-inline: 0;
+  .album-opening .standfirst {
+    margin: 0;
   }
-  .album-plate-wide figcaption {
-    padding-inline: 0;
-  }
-}
 
-
-// ---------------------------------------------------------------- Articles
-
-// Landscape opening: the photograph across the whole column, then the label
-// and the title on the left, the standfirst on the right, in two equal
-// columns (a 5/7 split broke the longer titles over three lines). On phones, the photograph runs edge to edge
-// and the text is centred below it, as on À propos.
-.reportage-opening-wide {
-  padding-top: var(--space-5);
-}
-.reportage-opening-image {
-  display: block;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.reportage-opening-text {
-  text-align: center;
-}
-.reportage-opening-wide .reportage-opening-text {
-  padding: var(--space-5) var(--gutter-mobile) 0;
-}
-.reportage-opening .eyebrow {
-  margin: 0 0 12px;
-}
-.reportage-opening .page-title {
-  max-width: none;
-  margin: 0 0 20px;
-  padding: 0;
-  text-align: inherit;
-}
-.reportage-opening .standfirst {
-  max-width: 36em;
-  margin: 0 auto;
-  color: var(--color-heading);
-}
-.reportage-opening + .album-mark {
-  margin-bottom: 0;
-}
-
-// Chapters: each text block that opens with a title gets its roman numeral
-// above it, and the title is centred, as on À propos. Practical advice
-// (.article-practical, such as how to book the cathedral) stays out of the
-// story and is not numbered (Lucas, 28 November 2026).
-.reportage-album {
-  counter-reset: album-chapter;
-}
-.reportage-album .article-text-bloc:not(.article-practical):has(> .section-title:first-child) {
-  counter-increment: album-chapter;
-}
-.reportage-album .article-text-bloc:not(.article-practical):has(> .section-title:first-child)::before {
-  content: counter(album-chapter, upper-roman);
-  display: block;
-  margin: 0 0 8px;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  line-height: 1.7;
-  text-align: center;
-  color: var(--color-text);
-}
-.reportage-album .article-text-bloc > .section-title:first-child {
-  margin-bottom: var(--space-heading-after);
-  text-align: center;
-}
-
-@include bp.above-mobile {
+  // Landscape opening.
   .reportage-opening-wide {
     padding-top: 40px;
   }
@@ -216,13 +223,11 @@
     margin: 0;
     padding-bottom: 0.3em;
   }
-  .album-opening .reportage-opening-text {
-    text-align: left;
+
+  .album-chapter {
+    padding-inline: 0;
   }
-  .album-opening.reportage-opening .standfirst {
-    margin: 0;
-  }
-  .album-opening.reportage-opening .page-title {
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
+  .album-plate-wide figcaption {
+    padding-inline: 0;
   }
 }
