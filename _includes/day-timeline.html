@@ -1,0 +1,26 @@
+{%- comment -%}
+  « Le fil de la journée » (3 décembre 2026, piste B) : les formules de mariage
+  lues sur le déroulé de la journée. Chaque formule est une barre qui couvre
+  les moments de la journée qu'elle comprend. Données : _data/offres.yml.
+  Paramètre : compact=true pour la rangée de l'accueil (sans les
+  descriptions ni la mention de la séance incluse).
+  La barre est décorative (aria-hidden) ; la phrase `covers` dit la même
+  chose en texte (visible sur la page Prestations, réservée aux lecteurs
+  d'écran sur l'accueil).
+{%- endcomment -%}
+{%- assign o = site.data.offres[page.lang] | default: site.data.offres.fr -%}
+<div class="day-timeline{% if include.compact %} day-timeline-compact{% endif %}">
+  <div class="day-axis" aria-hidden="true">
+    {%- for moment in o.moments %}<span>{{ moment }}</span>{% endfor -%}
+  </div>
+  <ol class="day-collections">
+    {%- for c in o.collections %}
+    <li class="day-collection{% if c.partial %} is-partial{% endif %}" style="--from: {{ c.from }}; --to: {{ c.to | plus: 1 }};">
+      <p class="day-collection-name">{{ c.name }}<small>{{ c.hours }}{% if c.included and include.compact != true %} · {{ c.included }}{% endif %}</small></p>
+      <p class="day-collection-covers{% if include.compact %} visually-hidden{% endif %}">{{ c.covers }}</p>
+      <span class="day-track" aria-hidden="true"><span class="day-bar"></span></span>
+      <p class="day-collection-price">{{ c.price }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+</div>

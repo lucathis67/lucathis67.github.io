@@ -3,131 +3,232 @@
 // Prestations page, written mobile first: base rules target phones,
 // bp.above-mobile adds the tablet and desktop layouts.
 
-// Quick overview of the three offers, linking to each section.
-.service-overview {
-  margin: 0 var(--gutter-mobile) 8px;
-}
-.service-overview ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--border-default);
-}
-.service-overview li {
-  border-bottom: var(--border-default);
-}
-.service-overview a:link, .service-overview a:visited, .service-overview a:active {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 14px 0;
-  border: 0;
-}
-.service-overview-name {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 500;
-  color: var(--color-heading);
-}
-.service-overview-price {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text);
-  white-space: nowrap;
-}
+// Prestations « Le fil de la journée » (3 December 2026, direction B of the
+// offer audit, chosen by Lucas): the page reads as an album in two chapters,
+// like À propos. Each chapter pairs a vertical photograph with its text, so
+// the photograph is as tall as the text and leaves no empty paper around it;
+// the wedding collections are read on the course of the day
+// (_includes/day-timeline.html, data in _data/offres.yml).
 
-// One section per offer: photograph, then text.
-.service-section {
+// ---------------------------------------------------------------- Chapters
+
+// Phones: the photograph edge to edge, then the text.
+.service-chapter {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  padding: var(--space-section-inner) 0;
-  border-top: var(--border-default);
+  row-gap: var(--space-5);
   scroll-margin-top: 16px;
 }
-.service-section:first-of-type {
-  border-top: 0;
+.service-chapter + .service-day,
+.service-plate + .service-chapter {
+  margin-top: 0;
 }
-// On phones, a link to an offer lands with its photograph right against the
-// header's rule (28 November 2026): the page's scroll padding and the
-// section's top padding are taken back (the photograph slips just under the
-// rule, so no sliver of paper shows between them).
-@include bp.mobile {
-  .service-section {
-    scroll-margin-top: calc(-1 * var(--space-5) - var(--space-section-inner));
-  }
-}
-.service-photograph {
+.service-portrait {
   display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 640px;
+  object-fit: cover;
+  object-position: center 30%;
 }
-.service-description {
+.service-chapter-text {
+  min-width: 0;
   padding-inline: var(--gutter-mobile);
 }
-.service-description .section-title {
-  margin-top: 0;
-  margin-bottom: 8px;
+.service-chapter-number {
+  margin: 0 0 8px;
 }
-.service-price {
-  margin: 0 0 1.2em;
+.service-chapter .section-title {
+  margin: 0 0 var(--space-heading-after);
+}
+.service-from {
+  margin: 1.4em 0 0;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.1em;
+  line-height: 1.7;
   text-transform: uppercase;
   color: var(--color-heading);
 }
-.service-price-note {
-  margin: -0.6em 0 1.4em;
-  font-size: var(--text-size-small);
-  font-style: italic;
+// The two uses of a session: engagement and couple.
+.service-uses {
+  margin-top: 24px;
 }
-.service-price .a-completer {
-  display: block;
-  font-size: 0.85rem;
-  width: fit-content;
-  margin-top: 10px;
+.service-uses > div {
+  padding: 18px 0;
+  border-top: var(--border-default);
+  scroll-margin-top: 96px;
+}
+.service-uses > div:last-child {
+  border-bottom: var(--border-default);
+}
+.service-uses h3 {
+  margin: 0 0 6px;
+  font-size: var(--type-title-4, 1.35rem);
+  line-height: 1.25;
+}
+.service-uses p {
+  margin: 0 0 12px;
 }
 
-.service-included {
-  margin: 28px 0;
+// ---------------------------------------------------------------- The day
+
+.service-day {
+  padding: var(--space-section) var(--gutter-mobile) 0;
+  text-align: center;
+}
+.service-day > .eyebrow {
+  margin: 0 0 8px;
+}
+.service-day > .section-title {
+  margin: 0 0 var(--space-heading-after);
+}
+.service-day-notes {
+  margin-top: 18px;
+  text-align: left;
+}
+.service-day-notes p {
+  margin: 0 0 6px;
+  font-size: var(--text-size-small);
+}
+.service-day-notes p:first-child {
+  font-style: italic;
+  color: var(--color-heading);
+}
+
+// What every collection includes, as short facts.
+.service-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px var(--grid-gutter);
+  margin: 28px 0 0;
   padding: 20px 0;
   border-block: var(--border-default);
+  text-align: left;
 }
-.service-included-title {
-  margin: 0 0 10px;
+.service-facts div {
+  min-width: 0;
+}
+.service-facts dt {
+  margin: 0 0 2px;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.13em;
-  line-height: 1.7;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
   text-transform: uppercase;
-  color: var(--color-text);
+  color: var(--color-heading);
 }
-.service-included ul {
+.service-facts dd {
+  margin: 0;
+  font-size: var(--text-size-small);
+  line-height: 1.5;
+}
+
+// The plate between the two chapters (classes from _album.scss).
+.service-plate {
+  margin: var(--space-section) 0;
+}
+
+// ---------------------------------------------------------------- Timeline
+
+// Phones: each collection on two lines (name and price, then its bar over
+// the four moments, named once above, in small capitals).
+.day-timeline {
+  text-align: left;
+}
+.day-axis,
+.day-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 3px;
+}
+.day-axis {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-heading);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--color-linen-ink);
+}
+.day-collections {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.service-included li {
-  position: relative;
-  padding: 4px 0 4px 1.1em;
-  font-family: var(--font-body);
-  font-size: var(--text-size);
-  line-height: 1.6;
+.day-collection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: var(--border-default);
 }
-.service-included li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.95em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-border);
+.day-collection p {
+  margin: 0;
+}
+.day-collection-name {
+  font-family: var(--font-display);
+  font-size: var(--type-title-4, 1.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-heading);
+}
+.day-collection-name small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-linen-ink);
+}
+.day-collection .day-collection-covers {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  font-size: var(--text-size-small);
+  line-height: 1.5;
+}
+.day-collection-price {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-brand);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+.day-track {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+}
+.day-bar {
+  grid-column: var(--from) / var(--to);
+  height: 8px;
+  background: var(--color-heading);
+}
+// "The day" covers only the start of the evening: its bar fades out over
+// the last moment.
+.day-collection.is-partial .day-bar {
+  background: linear-gradient(to right, var(--color-heading) 82%, transparent);
+}
+// The middle collection is set off by a band of warm paper.
+.day-collection:nth-child(2) {
+  margin-inline: calc(-1 * var(--gutter-mobile));
+  padding-inline: var(--gutter-mobile);
+  background: var(--color-background-warm);
+}
+
+// Homepage version: names, hours and prices only.
+.day-timeline-compact .day-collection-name small {
+  margin-top: 2px;
 }
 
 // The contact button leads, filled; the reportage follows as an outlined
@@ -265,56 +366,111 @@ a.button-link.button-link-quiet:hover {
 }
 
 @include bp.above-mobile {
-  // On the shared grid (_tokens.scss): three blocks of four columns, the
-  // dividing rules in the middle of the gutters.
-  .service-overview {
-    margin: 8px auto 24px;
-  }
-  .service-overview ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  // Chapters on the shared grid, as the opening of À propos: the photograph
+  // over five columns, the text from the seventh (the reverse chapter
+  // mirrors it). The photograph stretches to the height of the text.
+  .service-chapter {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gutter);
-    border-bottom: var(--border-default);
+    grid-template-rows: minmax(480px, auto);
+    align-items: stretch;
+    padding-top: 40px;
   }
-  .service-overview li {
-    position: relative;
-    border-bottom: 0;
+  // The photograph takes no height of its own (height: 0) and fills the row,
+  // whose height is that of the text, 480px at least.
+  .service-portrait {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+    height: 0;
+    min-height: 100%;
+    aspect-ratio: auto;
   }
-  .service-overview li + li::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--grid-gutter) / -2);
-    border-left: var(--border-default);
-  }
-  .service-overview a:link, .service-overview a:visited, .service-overview a:active {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 18px 12px;
-    text-align: center;
-  }
-  .service-overview a:hover .service-overview-name {
-    color: var(--color-text);
-  }
-
-  .service-section {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--grid-gutter);
-    padding: var(--space-section-inner) 0;
-  }
-  .service-description {
+  .service-chapter-text {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    align-self: center;
+    max-width: 520px;
     padding-inline: 0;
   }
-  .service-section-reverse .service-photograph {
-    grid-column: 2;
-    grid-row: 1;
+  .service-chapter-reverse .service-portrait {
+    grid-column: 8 / -1;
   }
-  .service-section-reverse .service-description {
+  .service-chapter-reverse .service-chapter-text {
+    grid-column: 1 / span 6;
+  }
+  .service-chapter-reverse {
+    padding-top: 0;
+  }
+
+  .service-day {
+    padding-inline: 0;
+  }
+  .service-day-notes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+  }
+  .service-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .service-plate {
+    margin: var(--space-section) 0;
+  }
+
+  // Timeline: name, then the four moments, then the price, on one line.
+  .day-axis,
+  .day-collection {
+    grid-template-columns: 220px repeat(4, minmax(0, 1fr)) 130px;
+    column-gap: 0;
+  }
+  .day-axis {
+    padding-bottom: 10px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: center;
+    color: var(--color-heading);
+  }
+  .day-axis span:first-child {
+    grid-column: 2;
+  }
+  .day-collection {
+    align-items: center;
+    padding: 18px 0;
+  }
+  .day-collection-name {
     grid-column: 1;
     grid-row: 1;
+  }
+  .day-collection-covers {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 220px;
+  }
+  .day-track {
+    grid-column: 2 / 6;
+    grid-row: 1;
+    margin: 0;
+    column-gap: 0;
+  }
+  .day-collection-price {
+    grid-column: 6;
+    text-align: right;
+  }
+  .day-collection:nth-child(2) {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .day-timeline-compact .day-axis,
+  .day-timeline-compact .day-collection {
+    grid-template-columns: 170px repeat(4, minmax(0, 1fr)) 100px;
+  }
+  .day-timeline-compact .day-collection-price {
+    font-size: 1.55rem;
   }
   .service-actions {
     flex-direction: row;
