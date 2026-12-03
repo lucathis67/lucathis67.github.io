@@ -61,7 +61,7 @@ html:has(.home-cover) {
 }
 .home-cover-photo figcaption a:link,
 .home-cover-photo figcaption a:visited {
-  color: var(--color-text);
+  color: var(--color-linen-ink);
   text-decoration: none;
   border: 0;
 }
@@ -191,9 +191,36 @@ html:has(.home-cover) {
     font-size: 1.45rem;
   }
 }
+// On phones, the three cards form a strip that scrolls sideways under the
+// finger (3 December 2026, Lucas's request, after direction B of the audit):
+// each card takes about three quarters of the screen, so that the next one
+// shows at the edge and invites the gesture; each stops in place.
 @include bp.mobile {
+  .home-une .une-cards {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter-mobile);
+    padding: 0 var(--gutter-mobile) 8px;
+    scrollbar-width: none;
+  }
+  .home-une .une-cards::-webkit-scrollbar {
+    display: none;
+  }
   .home-une .une-cards .story-card {
-    padding-bottom: 40px;
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+  }
+  .home-une .une-cards .story-copy {
+    padding: 18px 0 0;
+  }
+  .home-une .une-cards .story-copy .eyebrow {
+    margin-bottom: 8px;
+  }
+  .home-une .une-cards .article-title {
+    font-size: var(--type-title-4);
   }
 }
 

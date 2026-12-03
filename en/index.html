@@ -38,7 +38,7 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
         <p>Through Laure and Nicolas’s photographs, I show how a couple session can fit into the day, giving you time together and a memory to keep.</p>
       {% endcapture %}
       {% assign article = site.pages | where: 'url', '/en/articles/laure-and-nicolas-wedding.html' | first %}
-      {% include article-card.html
+      {% include article-card.html compact=true
         image="/images/mariage-laure-et-nicolas/laure-nicolas-14.jpg"
         alt="Laure and Nicolas, leaning on a stone balustrade, look at each other."
         width=800 height=1200
@@ -53,7 +53,7 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
         <p>Behind my camera, I saw this ceremony from a unique vantage point. The rhythm of the traditional Catholic liturgy, the priest’s gestures, the colours and the light of the Cathedral gave some scenes the look of great paintings from the classical era.</p>
       {% endcapture %}
       {% assign article = site.pages | where: 'url', '/en/articles/strasbourg-cathedral-wedding.html' | first %}
-      {% include article-card.html
+      {% include article-card.html compact=true
         image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
         alt="Laure and Nicolas hold an order of service together."
         width=800 height=1200 
@@ -67,7 +67,7 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
         <p>A walk for two… which I quietly joined, camera in hand. As the session went on, it moved away from traditional poses, making room for glances, tender gestures and the closeness they share.</p>
       {% endcapture %}
       {% assign article = site.pages | where: 'url', '/en/articles/orangerie-engagement-session.html' | first %}
-      {% include article-card.html
+      {% include article-card.html compact=true
         image="/images/fiancailles-orangerie/fiancailles-orangerie-6.jpg"
         alt="Julie, standing behind Adrien, wraps her arms around her fiancé’s neck."
         width=800 height=1200
