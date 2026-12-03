@@ -124,23 +124,34 @@
     display: none;
   }
 }
+// Services row (3 December 2026, direction B of the offer audit): a wedding
+// photograph, then the short version of the day timeline
+// (_includes/day-timeline.html compact=true) and the session price.
 .home-services {
   padding: var(--space-section-inner) var(--gutter-mobile) 0;
-  text-align: center;
+}
+.home-services-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 30%;
+  margin-bottom: var(--space-5);
+}
+.home-services-text {
+  min-width: 0;
 }
 .home-services .eyebrow {
   margin: 0 0 8px;
+  text-align: center;
 }
 .home-services .section-title {
   margin: 0 0 var(--space-heading-after);
+  text-align: center;
 }
-.home-services .service-overview {
-  margin: 0 0 24px;
-}
-.home-services .service-overview a:link,
-.home-services .service-overview a:visited,
-.home-services .service-overview a:active {
-  text-align: left;
+.home-services-sessions {
+  margin: 16px 0 20px;
+  font-size: var(--text-size-small);
 }
 .landing-page .landing-about {
   margin-top: var(--space-section);
@@ -175,15 +186,26 @@
     padding: var(--space-section-inner) 0 0;
     border-top: var(--border-default);
   }
-  .home-services .service-overview {
-    margin: 0 auto 28px;
+  // On the shared grid: the photograph over four columns, the text from the
+  // fifth, as the About block above it.
+  .home-services {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: center;
   }
-  .home-services .service-overview a:link,
-  .home-services .service-overview a:visited,
-  .home-services .service-overview a:active {
-    text-align: center;
+  .home-services-photo {
+    grid-column: 1 / span 4;
+    aspect-ratio: 4 / 5;
+    margin: 0;
   }
-
+  .home-services-text {
+    grid-column: 6 / -1;
+  }
+  .home-services .eyebrow,
+  .home-services .section-title {
+    text-align: left;
+  }
 }
 
 // The lede's padding is uneven on purpose (2 December 2026): with equal
