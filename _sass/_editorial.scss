@@ -10,9 +10,6 @@
 .home-introduction p, .home-introduction h1 {
   margin: 0;
 }
-.home-introduction .text-link {
-  font-size: 0.75rem;
-}
 
 .main-container-row {
   display: grid;
@@ -111,7 +108,7 @@
 }
 .reportage-heading .page-title {
   max-width: 36ch;
-  font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+  font-size: var(--type-page-title);
   margin: 0 auto;
   padding: 0;
 }
@@ -187,9 +184,6 @@
     padding: 16px var(--gutter-mobile);
     gap: 12px;
   }
-  .home-introduction .eyebrow {
-    letter-spacing: 0.1em;
-  }
   .main-container-row {
     display: block;
   }
@@ -218,9 +212,6 @@
   }
   .reportage-heading {
     padding: var(--space-section-inner) var(--gutter-mobile);
-  }
-  .reportage-heading .page-title {
-    font-size: clamp(1.8rem, 7vw, 2.15rem);
   }
   .article-text-bloc {
     margin: var(--space-block) auto;

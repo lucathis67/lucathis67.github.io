@@ -17,7 +17,7 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
   image_width=2400 image_height=1350
   image_mobile="/images/mariage-laure-et-nicolas/laure-nicolas-15.jpg"
   caption="Laure et Nicolas, le jour de leur mariage, à Strasbourg"
-  lede="Des histoires d'amour photographiées avec une approche discrète & bienveillante."
+  lede="Des histoires d'amour photographiées avec une approche discrète et bienveillante."
   cta="Écrire à Lucas"
   more="Lire leur histoire"
   more_url="/articles/mariage-laure-et-nicolas.html"
@@ -71,22 +71,20 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
   <img src="{{ '/images/infos/infos-1-261.jpg' | relative_url }}" alt="Portrait de Lucas Mathis." width="800" height="1200" loading="lazy">
   <div>
     <h2 class="section-title" id="landing-about-title">Bonjour, moi c’est Lucas !</h2>
-    <p>Je suis photographe de couples et de mariages installé près de Strasbourg, en Alsace. J’aime photographier les liens entre les personnes qui s'aiment : mettre en lumière une façon unique de se regarder, de s'écouter, de se toucher.</p>
+    <p>Installé près de Strasbourg, je suis photographe de couples et de mariages partout en Alsace. J’aime photographier les liens entre les personnes qui s'aiment : mettre en lumière une façon unique de se regarder, de s'écouter, de se toucher.</p>
     <p>Avant un mariage ou une séance, je prends le temps de faire connaissance avec vous. Pendant un reportage, je suis attentif aux moments attendus et à ceux qui surviennent sans prévenir. Je photographie comme si j'écrivais une histoire, avec l'envie que vous puissiez vous y reconnaître.</p>
     <a class="text-link" href="{{ '/a-propos.html' | relative_url }}">En savoir un peu plus sur moi <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <section class="home-services" aria-labelledby="home-services-title">
-  <p class="eyebrow">Prestations</p>
-  <h2 class="section-title" id="home-services-title">Des photographies pour les moments qui comptent</h2>
-  <nav class="service-overview" aria-label="Les trois prestations">
-    <ul>
-      <li><a href="{{ '/prestations.html#mariage' | relative_url }}"><span class="service-overview-name">Reportage de mariage</span> <span class="service-overview-price">à partir de 950&nbsp;€</span></a></li>
-      <li><a href="{{ '/prestations.html#fiancailles' | relative_url }}"><span class="service-overview-name">Séance de fiançailles</span> <span class="service-overview-price">à partir de 150&nbsp;€</span></a></li>
-      <li><a href="{{ '/prestations.html#couple' | relative_url }}"><span class="service-overview-name">Séance de couple</span> <span class="service-overview-price">à partir de 150&nbsp;€</span></a></li>
-    </ul>
-  </nav>
-  <a class="text-link" href="{{ '/prestations.html' | relative_url }}">Ce qui est inclus et comment ça se passe <span aria-hidden="true">→</span></a>
+  <img class="home-services-photo" src="{{ '/images/mariage-cathedrale/mariage-cathedrale-352.jpg' | relative_url }}" alt="Laure et Nicolas se tiennent debout en recueillement devant les prie-Dieu." width="800" height="1200" loading="lazy">
+  <div class="home-services-text">
+    <p class="eyebrow">Prestations</p>
+    <h2 class="section-title" id="home-services-title">Choisissez jusqu’où je vous accompagne</h2>
+    {% include day-timeline.html compact=true %}
+    <p class="home-services-sessions">Séances de fiançailles et de couple : {{ site.data.offres.fr.session_price | replace: " ", "&nbsp;" }}</p>
+    <a class="text-link" href="{{ '/prestations.html' | relative_url }}">Voir les formules et les tarifs <span aria-hidden="true">→</span></a>
+  </div>
 </section>
 {% include contact-invitation.html %}

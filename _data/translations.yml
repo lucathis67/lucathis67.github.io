@@ -30,9 +30,9 @@ fr:
   legal_url: /mentions-legales.html
   contact_url: /contact.html
   invitation_eyebrow: Faisons connaissance
-  invitation_title: Quelle histoire allons-nous raconter ?
-  invitation_text: "L'envie de belles photos à deux, pour vous-mêmes ou pour offrir, ou un mariage qui se prépare ? Écrivez-moi un petit mot sur ce que vous imaginez, je serai ravi d'en discuter avec vous !"
-  invitation_button: C'est par ici
+  invitation_title: Quelle histoire <span class="nowrap">allons-nous</span> raconter ?
+  invitation_text: "L'envie de belles photos à deux, pour <span class=\"nowrap\">vous-mêmes</span> ou pour offrir, ou un mariage qui se prépare ? Écrivez-moi un petit mot sur ce que vous imaginez, je serai ravi d'en discuter avec vous !"
+  invitation_button: Écrire à Lucas
   viewer_label: Photographies du reportage
   viewer_close: Fermer les photographies
   viewer_overview: Voir toutes les photographies du reportage
@@ -78,7 +78,7 @@ en:
   invitation_eyebrow: Let’s get to know each other
   invitation_title: What story shall we tell?
   invitation_text: "Thinking of some beautiful photos of the two of you, for yourselves or as a gift, or planning a wedding? Drop me a line about what you have in mind, I’d love to talk it over with you!"
-  invitation_button: This way
+  invitation_button: Write to Lucas
   viewer_label: Photographs from the story
   viewer_close: Close the photographs
   viewer_overview: See all the photographs from the story
