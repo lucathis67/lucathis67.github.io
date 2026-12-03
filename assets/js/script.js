@@ -238,24 +238,18 @@ function initializeMasthead() {
   document.fonts?.ready.then(measure);
 }
 
-// Double rule under the header (28 November 2026, _masthead.scss):
-// it closes into a single rule once the first rule of the page has slid
-// beneath the header — on the homepage, the one above the front page; on the
-// other pages, as soon as the page scrolls. `is-rule-merged` on the header.
+// The header's rule on the homepage cover (_masthead.scss, _cover.scss).
 function initializeHeaderRule() {
-  const header = document.querySelector(".site-header[data-masthead]");
+  const header = document.querySelector(".site-header[data-masthead].has-cover");
   if (!header) return;
-  const marker = document.querySelector(".home-une .home-introduction");
-  // Homepage cover (direction A, 3 December 2026): while the page rests at
-  // the top, the cover's linen edge marks the bottom of the header, which
-  // then draws no rule of its own (`is-at-cover`, _cover.scss).
-  const cover = header.classList.contains("has-cover") ? document.querySelector(".home-cover") : null;
+  // Homepage cover (direction A, 3 December 2026): the cover's linen edge
+  // marks the bottom of the header, which draws no rule of its own
+  // (`is-at-cover`, _cover.scss) until the cover photograph has scrolled
+  // past it.
+  const photo = document.querySelector(".home-cover-photo");
+  if (!photo) return;
   const update = () => {
-    if (cover) header.classList.toggle("is-at-cover", cover.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1);
-    const merged = marker
-      ? marker.getBoundingClientRect().top <= header.getBoundingClientRect().bottom
-      : window.scrollY > 8;
-    header.classList.toggle("is-rule-merged", merged);
+    header.classList.toggle("is-at-cover", photo.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
   };
   onScrollFrame(update);
   window.addEventListener("resize", update);
