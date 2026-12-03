@@ -253,9 +253,9 @@ a.button-link.button-link-quiet:hover {
 }
 
 // How it works: four numbered steps.
+// No rule above: it ran right under the sessions button (removed 3 Dec 2026, Lucas).
 .service-steps {
-  padding: var(--space-section-inner) var(--gutter-mobile);
-  border-top: var(--border-default);
+  padding: var(--space-section) var(--gutter-mobile) var(--space-section-inner);
 }
 .service-steps .section-title {
   margin-top: 0;
@@ -481,7 +481,7 @@ a.button-link.button-link-quiet:hover {
   }
 
   .service-steps {
-    padding: var(--space-section-inner) 0;
+    padding: var(--space-section) 0 var(--space-section-inner);
   }
   .service-steps .section-title {
     margin-bottom: var(--space-heading-after);
