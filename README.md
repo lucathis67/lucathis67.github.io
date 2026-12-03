@@ -137,7 +137,7 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
 - `caption`: the small italic caption at the bottom right of the photograph, plain text (hidden on phones). An optional `caption_url` would turn it into a link.
 - `lede`, `cta`, `more`, `more_url`: the introduction and the two links. `more` (« Lire leur histoire ») leads to the story the cover photograph comes from: change `more_url` whenever you change the cover photograph. The H1 is not set here: it is `subtitle` in `_data/translations.yml`. The « Écrire à Lucas » button leads to the Contact page.
 
-**Portfolio** (the row below the cover) shows three stories, chosen and ordered by hand. Each card is one `article-card.html` include in `<div class="une-cards">`:
+**Portfolio** (the row below the cover) shows, by hand, the three stories that follow the cover's, most recent first: the cover shows the latest story, so it is never repeated in a card. Each card is one `article-card.html` include in `<div class="une-cards">`:
 
 ```liquid
 {% assign article = site.pages | where: 'url', '/articles/mariage-laure-et-nicolas.html' | first %}
@@ -157,7 +157,7 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
 - On phones, the three cards become a strip that scrolls sideways, under the centred « Portfolio » label, with « Voir tous les reportages → » below it (`<p class="une-more">`, phones only; computers have « Tous les reportages → » beside the label).
 - The month and year after « Portfolio » (computers and tablets) are automatic: those of the most recent story (`date`).
 
-To feature a new story: replace the URL, the photograph and its `alt` in one card, then put the cards in the order you want. Do the same in `en/index.html` with the English URL and `alt`. The Portfolio needs nothing: it lists every story on its own.
+To feature a new story: it goes in the cover (photograph, caption, `more_url`), the story that was in the cover becomes the first card, and the last card drops off. Each card's URL, photograph and `alt` change together. Do the same in `en/index.html` with the English URL and `alt`. The Portfolio needs nothing: it lists every story on its own.
 
 **The About excerpt and the services row** are plain HTML further down in `index.html`. The prices in the services row are written there and on `prestations.html`: change both.
 
