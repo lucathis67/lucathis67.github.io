@@ -1,6 +1,6 @@
 {%- comment -%}
 Couverture de l’accueil (piste A, 3 décembre 2026, _sass/_cover.scss) : le premier écran est la couverture d’un album, une seule photo imprimée sur le papier et bordée de lin, puis le H1, le texte d’introduction et l’invitation à écrire. Sur téléphone (jusqu’à 800 px), une photo verticale prend le relais.
-Paramètres : image et image_alt (photo horizontale, ordinateur et tablette), image_width, image_height ; image_mobile (photo verticale, JPEG dont les versions -400.webp et -800.webp existent) ; caption et caption_url (légende, lien vers le reportage) ; lede ; cta et more (textes des deux liens).
+Paramètres : image et image_alt (photo horizontale, ordinateur et tablette), image_width, image_height ; image_mobile (photo verticale, JPEG dont les versions -400.webp et -800.webp existent) ; caption et caption_url (légende, lien vers le reportage) ; lede ; cta et more (textes des deux liens) ; more_url (destination du second, le Portfolio).
 {%- endcomment -%}
 {%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
 {%- assign mobile_base = include.image_mobile | remove: '.jpg' -%}
@@ -19,7 +19,7 @@ Paramètres : image et image_alt (photo horizontale, ordinateur et tablette), im
       <p class="home-lede">{{ include.lede }}</p>
       <div class="home-cover-actions">
         <a class="button-link" href="{{ t.contact_url | relative_url }}">{{ include.cta | escape }}</a>
-        <a class="text-link" href="#a-la-une">{{ include.more | escape }} <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="{{ include.more_url | relative_url }}">{{ include.more | escape }} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>

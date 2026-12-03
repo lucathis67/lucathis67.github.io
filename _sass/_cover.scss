@@ -59,6 +59,9 @@ html:has(.home-cover) {
   font-style: italic;
   line-height: 1.35;
 }
+// The caption is a discreet link (3 December 2026, Lucas's choice): at rest
+// a plain caption; on hover, it only takes the heading colour, gently, as
+// the cards' titles do. No underline, no arrow.
 .home-cover-photo figcaption a:link,
 .home-cover-photo figcaption a:visited {
   color: var(--color-linen-ink);
@@ -67,9 +70,12 @@ html:has(.home-cover) {
 }
 .home-cover-photo figcaption a:hover {
   color: var(--color-heading);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-cover-photo figcaption a:link,
+  .home-cover-photo figcaption a:visited {
+    transition: color 200ms ease;
+  }
 }
 .home-cover-text {
   display: grid;

@@ -151,6 +151,16 @@
   .landing-page .landing-about {
     margin-top: calc(var(--space-section) * 1.5);
   }
+  // The same change of section between About and the services row, and a
+  // little more air before the linen invitation (3 December 2026, Lucas's
+  // request): each block reads as its own once the page runs on.
+  .landing-page .home-services {
+    margin-top: calc(var(--space-section) * 1.5);
+    border-top: var(--border-default);
+  }
+  .landing-page .home-services + .contact-invitation {
+    margin-top: calc(var(--space-section) * 1.5);
+  }
 }
 @include bp.above-mobile {
   .home-lede {
