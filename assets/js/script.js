@@ -288,8 +288,54 @@ function initializeFocusRings() {
   }, { capture: true });
 }
 
+// The FAQ of Prestations (3 December 2026, Lucas's request): each answer
+// unfolds and folds back gently instead of appearing at once, quick enough
+// never to keep the reader waiting. The height of the <details> is animated
+// between that of its question alone and its full height; the answer fades
+// in as it opens. Without JavaScript, or with reduced motion, the native
+// behaviour stays. A second click during the motion turns it back from
+// where it is.
+function initializeFaq() {
+  const items = document.querySelectorAll(".service-faq details");
+  items.forEach(details => {
+    const summary = details.querySelector("summary");
+    if (!summary) return;
+    let animation = null;
+    summary.addEventListener("click", event => {
+      if (matchMedia(REDUCED_MOTION_QUERY).matches || !details.animate) return;
+      event.preventDefault();
+      const closing = details.open && !details.classList.contains("is-closing");
+      const startHeight = details.getBoundingClientRect().height;
+      if (animation) animation.cancel();
+      details.style.overflow = "hidden";
+      if (closing) {
+        details.classList.add("is-closing");
+      } else {
+        details.classList.remove("is-closing");
+        details.open = true;
+      }
+      const endHeight = closing ? summary.getBoundingClientRect().height + 1 : details.scrollHeight + 1;
+      animation = details.animate(
+        { height: [`${startHeight}px`, `${endHeight}px`] },
+        { duration: closing ? 220 : 280, easing: closing ? "cubic-bezier(.4, 0, .6, 1)" : "cubic-bezier(.22, .75, .2, 1)" }
+      );
+      const answer = details.querySelector("summary ~ *");
+      if (answer && !closing) {
+        answer.animate({ opacity: [0, 1] }, { duration: 280, easing: "ease-out" });
+      }
+      animation.onfinish = () => {
+        if (closing) details.open = false;
+        details.classList.remove("is-closing");
+        details.style.overflow = "";
+        animation = null;
+      };
+    });
+  });
+}
+
 function initialize() {
   initializeFocusRings();
+  initializeFaq();
   initializeSite();
   initializeMasthead();
   initializeHeaderRule();

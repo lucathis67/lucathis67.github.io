@@ -236,6 +236,10 @@ a.button-link.button-link-quiet:hover {
 .service-faq details[open] summary::after {
   content: "−";
 }
+// While an answer folds back (script.js), the sign already shows "+".
+.service-faq details.is-closing summary::after {
+  content: "+";
+}
 .service-faq summary:focus-visible {
   outline: 2px solid var(--color-heading);
   outline-offset: 4px;

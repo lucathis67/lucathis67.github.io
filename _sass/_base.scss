@@ -11,6 +11,13 @@ html {
   background-image: var(--paper-texture), linear-gradient(var(--color-background), var(--color-background));
   background-size: var(--paper-texture-size), auto;
 }
+// No grey flash when a link or button is tapped on a phone (3 December
+// 2026, Lucas's decision): every control already answers on its own (the
+// page changes, the menu rises, the answer unfolds). Inherited by every
+// element; the keyboard focus rings stay.
+html {
+  -webkit-tap-highlight-color: transparent;
+}
 html.is-near-end {
   background-color: var(--color-linen);
 }
