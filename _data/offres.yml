@@ -31,7 +31,7 @@ fr:
     - name: Le roman
       hours: environ 12 h
       included: séance de fiançailles offerte, album en lin inclus
-      price: "2 000 €"
+      price: "2 200 €"
       from: 1
       to: 4
       covers: Toute votre histoire, jusqu’à la soirée dansante, et un album relié en lin pour la tenir entre vos mains.
@@ -58,7 +58,7 @@ en:
     - name: The novel
       hours: about 12 h
       included: free engagement session, linen album included
-      price: "€2,000"
+      price: "€2,200"
       from: 1
       to: 4
       covers: Your whole story, right through to the dancing, with a linen-bound album to hold it in your hands.
