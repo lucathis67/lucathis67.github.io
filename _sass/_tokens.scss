@@ -30,10 +30,11 @@
   // (assets/textures/album-linen.webp), also shown alone where Safari
   // stretches the page past its bottom end.
   --color-linen: #e6decf;
-  // Secondary colour (3 December 2026, essai): the warm grey of the redesign
-  // audit, contrast 4.05:1 on the paper. For secondary words only, the
-  // places in the kickers and the cover's caption.
-  --color-linen-ink: #857a6e;
+  // Secondary colour (3 December 2026): the warm grey of the redesign audit,
+  // a shade darker (contrast 4.74:1 on the paper). For secondary words only:
+  // the places and separators of the kickers, the date beside « À la une »,
+  // the cover's caption and the other language in the header's switcher.
+  --color-linen-ink: #7a6f63;
   // The linen texture itself (28 November 2026): AVIF (about 70 KB) where the
   // browser can choose by type, WebP (about 110 KB) otherwise; the first version
   // weighed 272 KB. Both are 1024px tiles shown at 512px.

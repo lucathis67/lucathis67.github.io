@@ -145,6 +145,11 @@ address {
 }
 .kicker .kicker-part {
   padding-inline: 0;
+}
+.kicker .kicker-part,
+.kicker .kicker-separator,
+.une-title .kicker-separator,
+.une-title .une-date {
   color: var(--color-linen-ink);
 }
 .standfirst {
