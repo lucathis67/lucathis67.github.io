@@ -24,9 +24,11 @@ business:
     - { type: City, name: Saverne }
     - { type: AdministrativeArea, name: Bas-Rhin }
     - { type: AdministrativeArea, name: Alsace }
-  # Tarifs confirmés par Lucas (voir CLAUDE.md, §8).
+  # Tarifs confirmés par Lucas (voir CLAUDE.md, §8) ; les mêmes que _data/offres.yml.
   offers:
-    - { name: Reportage de mariage, price: 950, url: /prestations.html }
+    - { name: "Reportage de mariage : La cérémonie", price: 1100, url: /prestations.html }
+    - { name: "Reportage de mariage : La journée", price: 1500, url: /prestations.html }
+    - { name: "Reportage de mariage : Le récit complet", price: 1700, url: /prestations.html }
     - { name: Séance de fiançailles, price: 150, url: /prestations.html }
     - { name: Séance de couple, price: 150, url: /prestations.html }
 exclude:

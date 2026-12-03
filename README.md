@@ -159,7 +159,9 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
 
 To feature a new story: it goes in the cover (photograph, caption, `more_url`), the story that was in the cover becomes the first card, and the last card drops off. Each card's URL, photograph and `alt` change together. Do the same in `en/index.html` with the English URL and `alt`. The Portfolio needs nothing: it lists every story on its own.
 
-**The About excerpt and the services row** are plain HTML further down in `index.html`. The prices in the services row are written there and on `prestations.html`: change both.
+**The About excerpt and the services row** are plain HTML further down in `index.html`. The services row shows a wedding photograph and the short version of the day timeline (`{% include day-timeline.html compact=true %}`).
+
+**Prices** live in one place, `_data/offres.yml` (French and English): the wedding collections (name, hours, price, the moments of the day each one covers) and the session price. Prestations, the homepage services row and their English versions read them from there. When a price changes, change it there and in `business.offers` of `_config.yml` (structured data), and in the meta descriptions of `prestations.html` and `en/services.html`.
 
 ### Articles
 
@@ -268,7 +270,7 @@ Write its body in HTML below the closing `---`, add its English twin in `en/` wi
 | `_sass/_album.scss` | Album pages: openings, chapters, photo plates (À propos and articles) |
 | `_sass/_article-navigation.scss` | Previous and next stories |
 | `_sass/_portfolio.scss` | Portfolio |
-| `_sass/_services.scss` | Prestations (offers, steps, FAQ) |
+| `_sass/_services.scss` | Prestations (chapters, day timeline, steps, FAQ) |
 | `_sass/_profile.scss` | Contact |
 | `_sass/_page-top.scss` | Page tops on phones, italic introductions |
 | `_sass/_closing.scss` | Contact invitation and footer |
