@@ -51,6 +51,10 @@
   text-transform: uppercase;
   color: var(--color-heading);
 }
+// Details after the session price, in the secondary colour (Lucas, 3 Dec 2026).
+.service-from-details {
+  color: var(--color-linen-ink);
+}
 // The two uses of a session: engagement and couple.
 .service-uses {
   margin-top: 24px;
@@ -59,9 +63,6 @@
   padding: 18px 0;
   border-top: var(--border-default);
   scroll-margin-top: 96px;
-}
-.service-uses > div:last-child {
-  border-bottom: var(--border-default);
 }
 .service-uses h3 {
   margin: 0 0 6px;
