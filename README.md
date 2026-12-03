@@ -115,7 +115,7 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
 
 ### Homepage
 
-`index.html` (and `en/index.html`, with the same structure) has `home_cover: true` in its front matter: the header stays thin and draws its rule only once the cover has scrolled away. The page is, in order: the cover, « À la une », the About excerpt, the services row and the contact invitation.
+`index.html` (and `en/index.html`, with the same structure) has `home_cover: true` in its front matter: the header stays thin and draws its rule only once the cover has scrolled away. The page is, in order: the cover, the « Portfolio » row of three stories, the About excerpt, the services row and the contact invitation.
 
 **The cover** is set by the `home-cover.html` include at the top of the file:
 
@@ -125,20 +125,19 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
   image_alt="…" image_width=2400 image_height=1350
   image_mobile="/images/mariage-laure-et-nicolas/laure-nicolas-15.jpg"
   caption="Laure et Nicolas, le jour de leur mariage, à Strasbourg"
-  caption_url="/articles/mariage-laure-et-nicolas.html"
   lede="Des histoires d'amour photographiées avec une approche discrète & bienveillante."
   cta="Écrire à Lucas"
-  more="Voir les reportages"
-  more_url="/portfolio.html"
+  more="Lire leur histoire"
+  more_url="/articles/mariage-laure-et-nicolas.html"
 %}
 ```
 
 - `image`: a landscape photograph, at least 2400 px wide, shown on tablets and computers. Its framing adapts to the screen (the whole cover fits the first screen on landscape screens), so keep the faces away from the edges.
 - `image_mobile`: an upright photograph for phones. Its `-400.webp` and `-800.webp` versions must exist (run `scripts/vignettes.sh`).
-- `caption` and `caption_url`: the small italic caption at the bottom right of the photograph, a link to the story it comes from (hidden on phones).
-- `lede`, `cta`, `more`, `more_url`: the introduction and the two links. The H1 is not set here: it is `subtitle` in `_data/translations.yml`. The « Écrire à Lucas » button leads to the Contact page.
+- `caption`: the small italic caption at the bottom right of the photograph, plain text (hidden on phones). An optional `caption_url` would turn it into a link.
+- `lede`, `cta`, `more`, `more_url`: the introduction and the two links. `more` (« Lire leur histoire ») leads to the story the cover photograph comes from: change `more_url` whenever you change the cover photograph. The H1 is not set here: it is `subtitle` in `_data/translations.yml`. The « Écrire à Lucas » button leads to the Contact page.
 
-**À la une** shows three stories, chosen and ordered by hand. Each card is one `article-card.html` include in `<div class="une-cards">`:
+**Portfolio** (the row below the cover) shows three stories, chosen and ordered by hand. Each card is one `article-card.html` include in `<div class="une-cards">`:
 
 ```liquid
 {% assign article = site.pages | where: 'url', '/articles/mariage-laure-et-nicolas.html' | first %}
@@ -155,8 +154,8 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
 - The `assign` line reads the story's category, place and title from its own front matter: only the URL changes from one card to the next.
 - `image` is an upright photograph, cropped to 4:5 on the card; it can differ from the story's cover.
 - `compact=true` shows only the photograph, the kicker and the title (the title is the link). Without it, the card also shows `standfirst` (or `body`) and a link labelled `label`: those parameters, and the `capture card_body` blocks, are still in the file but are ignored by the compact cards.
-- On phones, the three cards become a strip that scrolls sideways.
-- The month and year after « À la une » are automatic: those of the most recent story (`date`).
+- On phones, the three cards become a strip that scrolls sideways, under the centred « Portfolio » label, with « Voir tous les reportages → » below it (`<p class="une-more">`, phones only; computers have « Tous les reportages → » beside the label).
+- The month and year after « Portfolio » (computers and tablets) are automatic: those of the most recent story (`date`).
 
 To feature a new story: replace the URL, the photograph and its `alt` in one card, then put the cards in the order you want. Do the same in `en/index.html` with the English URL and `alt`. The Portfolio needs nothing: it lists every story on its own.
 
@@ -186,7 +185,7 @@ It writes `-400`, `-800`, `-1600` and `-2400.webp` next to each JPEG (only the w
 | Field | Use |
 | --- | --- |
 | `publication_order` | A unique number, higher than every other story: the Portfolio and the end-of-story links follow it |
-| `date` | `YYYY-MM-DD`, the day it goes online. Its month and year appear in the kicker, and after « À la une ». Add `last_modified_at:` after a substantial change |
+| `date` | `YYYY-MM-DD`, the day it goes online. Its month and year appear in the kicker, and after « Portfolio » on the homepage. Add `last_modified_at:` after a substantial change |
 | `ref` | A short identifier shared with the English version |
 | `title`, `heading`, `description`, `permalink` | Search title (`… \| Lucas Mathis Art`), visible title, meta description, URL (`/articles/mon-reportage.html`) |
 | `category`, `location` | Kicker: « Mariage », « Strasbourg · Cathédrale Notre-Dame » (each part separated by « · » stays on one line) |
@@ -264,7 +263,7 @@ Write its body in HTML below the closing `---`, add its English twin in `en/` wi
 | `_sass/_base.scss` | Document, paper, typography, links, kickers, page introductions |
 | `_sass/_header.scss`, `_sass/_masthead.scss` | Header layout; fixed header and its rule |
 | `_sass/_navigation.scss`, `_sass/_mobile-menu.scss` | Desktop links and language switcher; mobile menu |
-| `_sass/_cover.scss` | Homepage cover and « À la une » cards |
+| `_sass/_cover.scss` | Homepage cover and « Portfolio » cards |
 | `_sass/_landing.scss` | Homepage About excerpt and services row |
 | `_sass/_editorial.scss` | Story cards, article text and photo rows |
 | `_sass/_album.scss` | Album pages: openings, chapters, photo plates (À propos and articles) |
