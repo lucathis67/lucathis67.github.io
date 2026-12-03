@@ -27,14 +27,14 @@ fr:
       from: 1
       to: 4
       partial: true
-      covers: Votre journée racontée des préparatifs jusqu’au dîner, avec une séance de fiançailles avant le jour J. La formule que je conseille au plus grand nombre.
+      covers: "Votre journée racontée des préparatifs jusqu’à l’ouverture du bal : tous les moments clés, avec une séance de fiançailles avant le jour J. La formule que je conseille au plus grand nombre."
     - name: Le roman
       hours: environ 12 h
       included: séance de fiançailles offerte, album en lin inclus
       price: "2 000 €"
       from: 1
       to: 4
-      covers: Toute votre histoire, des préparatifs jusqu’à la pièce montée et l’ouverture du bal, et un album relié en lin pour la tenir entre vos mains.
+      covers: Toute votre histoire, jusque tard dans la soirée dansante, et un album relié en lin pour la tenir entre vos mains.
 en:
   moments: [Getting ready, Ceremony, Drinks reception, Evening]
   moments_label: Moments of the day
@@ -54,11 +54,11 @@ en:
       from: 1
       to: 4
       partial: true
-      covers: Your day told from getting ready to dinner, with an engagement session before the big day. The collection I recommend to most couples.
+      covers: "Your day told from getting ready to the first dance: every key moment, with an engagement session before the big day. The collection I recommend to most couples."
     - name: The novel
       hours: about 12 h
       included: free engagement session, linen album included
       price: "€2,000"
       from: 1
       to: 4
-      covers: Your whole story, from getting ready to the cutting of the cake and the first dance, with a linen-bound album to hold it in your hands.
+      covers: Your whole story, until late into the dancing, with a linen-bound album to hold it in your hands.
