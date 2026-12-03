@@ -286,6 +286,10 @@ html.menu-open {
   from { transform: none; }
   to { transform: translateY(calc(100dvh - var(--menu-heading-height, 82px))); }
 }
+@keyframes menu-rule-in {
+  0%, 92% { box-shadow: 0 1px 0 transparent; }
+  100% { box-shadow: 0 1px 0 var(--color-border); }
+}
 @keyframes menu-item-in {
   from { opacity: 0; transform: translateX(28px); }
   to { opacity: 1; transform: none; }
@@ -361,6 +365,17 @@ html.menu-open {
   }
   .mobile-menu.is-closing .mobile-menu-colophon {
     animation: menu-strip-fall 300ms $ease-away 130ms both;
+  }
+  // Over the homepage cover, where the header shows no rule, the menu's rule
+  // only appears once the rising page has reached the title's row, and goes
+  // as soon as it starts to fall (3 December 2026): otherwise it showed
+  // above the cover's linen for a moment.
+  .mobile-menu.is-at-cover[open] .mobile-menu-heading {
+    animation: menu-rule-in 560ms linear both;
+  }
+  .mobile-menu.is-at-cover.is-closing .mobile-menu-heading {
+    animation: none;
+    box-shadow: 0 1px 0 transparent;
   }
   .mobile-menu[open] .menu-close span:first-child {
     animation: menu-close-first-in 440ms $ease-in-place both;

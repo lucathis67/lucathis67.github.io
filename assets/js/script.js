@@ -119,6 +119,9 @@ function initializeSite() {
     // Unrounded, so that the menu's rule falls exactly on the header's.
     dialog.style.setProperty("--menu-heading-height", `${header.getBoundingClientRect().height}px`);
     dialog.classList.toggle("is-full", !header.classList.contains("is-condensed"));
+    // On the homepage cover, the header has no rule yet (`is-at-cover`): the
+    // menu's own rule waits for its page to arrive (_mobile-menu.scss).
+    dialog.classList.toggle("is-at-cover", header.classList.contains("is-at-cover"));
     const brandTitle = header.querySelector(".brand-title");
     if (brandTitle) {
       dialog.style.setProperty("--menu-brand-size", getComputedStyle(brandTitle).fontSize);
@@ -238,19 +241,18 @@ function initializeMasthead() {
   document.fonts?.ready.then(measure);
 }
 
-// Double rule under the header (28 November 2026, _masthead.scss):
-// it closes into a single rule once the first rule of the page has slid
-// beneath the header — on the homepage, the one above the front page; on the
-// other pages, as soon as the page scrolls. `is-rule-merged` on the header.
+// The header's rule on the homepage cover (_masthead.scss, _cover.scss).
 function initializeHeaderRule() {
-  const header = document.querySelector(".site-header[data-masthead]");
+  const header = document.querySelector(".site-header[data-masthead].has-cover");
   if (!header) return;
-  const marker = document.querySelector(".home-une .home-introduction");
+  // Homepage cover (direction A, 3 December 2026): the cover's linen edge
+  // marks the bottom of the header, which draws no rule of its own
+  // (`is-at-cover`, _cover.scss) until the whole cover, its lower linen
+  // edge included, has scrolled past it (Lucas's request, 3 December 2026).
+  const cover = document.querySelector(".home-cover");
+  if (!cover) return;
   const update = () => {
-    const merged = marker
-      ? marker.getBoundingClientRect().top <= header.getBoundingClientRect().bottom
-      : window.scrollY > 8;
-    header.classList.toggle("is-rule-merged", merged);
+    header.classList.toggle("is-at-cover", cover.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
   };
   onScrollFrame(update);
   window.addEventListener("resize", update);
@@ -286,8 +288,54 @@ function initializeFocusRings() {
   }, { capture: true });
 }
 
+// The FAQ of Prestations (3 December 2026, Lucas's request): each answer
+// unfolds and folds back gently instead of appearing at once, quick enough
+// never to keep the reader waiting. The height of the <details> is animated
+// between that of its question alone and its full height; the answer fades
+// in as it opens. Without JavaScript, or with reduced motion, the native
+// behaviour stays. A second click during the motion turns it back from
+// where it is.
+function initializeFaq() {
+  const items = document.querySelectorAll(".service-faq details");
+  items.forEach(details => {
+    const summary = details.querySelector("summary");
+    if (!summary) return;
+    let animation = null;
+    summary.addEventListener("click", event => {
+      if (matchMedia(REDUCED_MOTION_QUERY).matches || !details.animate) return;
+      event.preventDefault();
+      const closing = details.open && !details.classList.contains("is-closing");
+      const startHeight = details.getBoundingClientRect().height;
+      if (animation) animation.cancel();
+      details.style.overflow = "hidden";
+      if (closing) {
+        details.classList.add("is-closing");
+      } else {
+        details.classList.remove("is-closing");
+        details.open = true;
+      }
+      const endHeight = closing ? summary.getBoundingClientRect().height + 1 : details.scrollHeight + 1;
+      animation = details.animate(
+        { height: [`${startHeight}px`, `${endHeight}px`] },
+        { duration: closing ? 220 : 280, easing: closing ? "cubic-bezier(.4, 0, .6, 1)" : "cubic-bezier(.22, .75, .2, 1)" }
+      );
+      const answer = details.querySelector("summary ~ *");
+      if (answer && !closing) {
+        answer.animate({ opacity: [0, 1] }, { duration: 280, easing: "ease-out" });
+      }
+      animation.onfinish = () => {
+        if (closing) details.open = false;
+        details.classList.remove("is-closing");
+        details.style.overflow = "";
+        animation = null;
+      };
+    });
+  });
+}
+
 function initialize() {
   initializeFocusRings();
+  initializeFaq();
   initializeSite();
   initializeMasthead();
   initializeHeaderRule();

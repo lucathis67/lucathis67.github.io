@@ -79,7 +79,7 @@ a.portfolio-image-link:active {
 @include bp.above-mobile {
   .portfolio-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-block) clamp(32px, 4vw, 56px);
+    gap: var(--space-block) var(--grid-gutter);
     padding-top: 40px;
     border-top: var(--border-default);
   }
