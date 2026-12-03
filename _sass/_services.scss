@@ -98,33 +98,17 @@
   color: var(--color-heading);
 }
 
-// What every collection includes, as short facts.
-.service-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px var(--grid-gutter);
-  margin: 28px 0 0;
-  padding: 20px 0;
-  border-block: var(--border-default);
-  text-align: left;
+// After the wedding: what every collection includes, told as a short paragraph
+// rather than a list of facts (Lucas, 3 Dec 2026).
+.service-after {
+  max-width: var(--reading-width);
+  margin: 40px auto 0;
 }
-.service-facts div {
-  min-width: 0;
+.service-after .eyebrow {
+  margin: 0 0 10px;
 }
-.service-facts dt {
-  margin: 0 0 2px;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  color: var(--color-heading);
-}
-.service-facts dd {
+.service-after p:last-child {
   margin: 0;
-  font-size: var(--text-size-small);
-  line-height: 1.5;
 }
 
 // The plate between the two chapters (classes from _album.scss).
@@ -411,9 +395,6 @@ a.button-link.button-link-quiet:hover {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 6px 24px;
-  }
-  .service-facts {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .service-plate {
     margin: var(--space-section) 0;
