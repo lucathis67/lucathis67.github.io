@@ -32,49 +32,34 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
   </div>
   {%- comment -%} Les trois derniers reportages, en photo verticale (piste A, 3 décembre 2026, _sass/_cover.scss). {%- endcomment %}
   <div class="une-cards">
-      {% capture card_body %}
-        <p>On their wedding day, between the ceremony and the celebration, Laure and Nicolas took a moment for a few couple photos in Strasbourg. I went along with them for this short session. A few steps together, glances exchanged, tender gestures: a pause in a big day spent surrounded by their loved ones.</p>
-        <p>When you are planning your wedding, you imagine the reunions and the joy of bringing together the people you love. You sometimes think less about the time you will have to simply be the two of you.</p>
-        <p>Through Laure and Nicolas’s photographs, I show how a couple session can fit into the day, giving you time together and a memory to keep.</p>
-      {% endcapture %}
       {% assign article = site.pages | where: 'url', '/en/articles/laure-and-nicolas-wedding.html' | first %}
       {% include article-card.html compact=true
         image="/images/mariage-laure-et-nicolas/laure-nicolas-14.jpg"
         alt="Laure and Nicolas, leaning on a stone balustrade, look at each other."
         width=800 height=1200
-        category=article.category location=article.location standfirst=article.chapeau
+        category=article.category location=article.location
         title=article.heading
         url="/en/articles/laure-and-nicolas-wedding.html"
-        label="Read the story" body=card_body
       %}
 
-      {% capture card_body %}
-        <p>Strasbourg’s Notre-Dame Cathedral, the historic jewel of the Alsatian capital, is familiar to anyone who has visited the city. It is also a living place of worship, woven into the parish life of the people who live here. Majestic and solemn, the Cathedral is a splendid setting in which to celebrate a sacrament as beautiful and as meaningful as marriage.</p>
-        <p>Behind my camera, I saw this ceremony from a unique vantage point. The rhythm of the traditional Catholic liturgy, the priest’s gestures, the colours and the light of the Cathedral gave some scenes the look of great paintings from the classical era.</p>
-      {% endcapture %}
       {% assign article = site.pages | where: 'url', '/en/articles/strasbourg-cathedral-wedding.html' | first %}
       {% include article-card.html compact=true
         image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
         alt="Laure and Nicolas hold an order of service together."
         width=800 height=1200 
-        category=article.category location=article.location standfirst=article.chapeau
+        category=article.category location=article.location
         title=article.heading
         url="/en/articles/strasbourg-cathedral-wedding.html"
-        label="Read about the ceremony" body=card_body
       %}
 
-      {% capture card_body %}<p>A few months before their wedding, Julie and Adrien met up in the Parc de l’Orangerie in Strasbourg for an engagement session. It was the height of autumn, and the trees in the park were showing off their most spectacular colours!</p>
-        <p>A walk for two… which I quietly joined, camera in hand. As the session went on, it moved away from traditional poses, making room for glances, tender gestures and the closeness they share.</p>
-      {% endcapture %}
       {% assign article = site.pages | where: 'url', '/en/articles/orangerie-engagement-session.html' | first %}
       {% include article-card.html compact=true
         image="/images/fiancailles-orangerie/fiancailles-orangerie-6.jpg"
         alt="Julie, standing behind Adrien, wraps her arms around her fiancé’s neck."
         width=800 height=1200
-        category=article.category location=article.location standfirst=article.chapeau
+        category=article.category location=article.location
         title=article.heading
         url="/en/articles/orangerie-engagement-session.html"
-        label="Read the story" body=card_body
       %}
   </div>
   <p class="une-more"><a class="text-link" href="{{ '/en/portfolio.html' | relative_url }}">See all the stories <span aria-hidden="true">→</span></a></p>
