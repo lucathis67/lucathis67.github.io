@@ -3,7 +3,7 @@
   lues sur le déroulé de la journée. Chaque formule est une barre qui couvre
   les moments de la journée qu'elle comprend. Données : _data/offres.yml.
   Paramètre : compact=true pour la rangée de l'accueil (sans les
-  descriptions ; ce que la formule inclut reste affiché, pour que l’écart de prix se comprenne ; `included` peut nommer plusieurs éléments séparés par une virgule, un par ligne).
+  descriptions ; ce que la formule inclut reste affiché, pour que l’écart de prix se comprenne ; `included` peut nommer plusieurs éléments séparés par une virgule, un par ligne ; « offerte » et « free » y sont omis pour tenir sur une ligne, Lucas, 3 décembre 2026).
   La barre est décorative (aria-hidden) ; la phrase `covers` dit la même
   chose en texte (visible sur la page Prestations, réservée aux lecteurs
   d'écran sur l'accueil).
@@ -16,7 +16,7 @@
   <ol class="day-collections">
     {%- for c in o.collections %}
     <li class="day-collection{% if c.partial %} is-partial{% endif %}" style="--from: {{ c.from }}; --to: {{ c.to | plus: 1 }};">
-      <p class="day-collection-name">{{ c.name }}<small>{{ c.hours }}</small>{% if c.included %}{% assign included = c.included | split: ", " %}{% for item in included %}<small>{{ item }}</small>{% endfor %}{% endif %}</p>
+      <p class="day-collection-name">{{ c.name }}<small>{{ c.hours }}</small>{% if c.included %}{% assign included = c.included | split: ", " %}{% for item in included %}{% if include.compact %}{% assign label = item | remove: " offerte" | remove: "free " %}{% else %}{% assign label = item %}{% endif %}<small>{{ label }}</small>{% endfor %}{% endif %}</p>
       <p class="day-collection-covers{% if include.compact %} visually-hidden{% endif %}">{{ c.covers }}</p>
       <span class="day-track" aria-hidden="true"><span class="day-bar"></span></span>
       <p class="day-collection-price">{{ c.price }}</p>
