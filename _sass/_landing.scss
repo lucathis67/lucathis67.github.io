@@ -8,7 +8,9 @@
   margin: 0 auto;
   // The content stays 960px wide, but the rule runs the full width, like the
   // other rules of the page.
-  padding: var(--space-section-inner) max(0px, (100% - 960px) / 2);
+  // No space below: the next row brings its own, so that every change of
+  // section on the page is the same (audit, 3 Dec 2026).
+  padding: var(--space-section-inner) max(0px, (100% - 960px) / 2) 0;
   border-top: var(--border-default);
 }
 .landing-about > img {
@@ -26,15 +28,16 @@
     row-gap: 0;
   }
   // On the shared grid (_tokens.scss): the portrait as wide as a story card
-  // (four columns), the text starting at the edge of the second card.
+  // (four columns), the text from the sixth column, like the services row
+  // below it, so that both texts share one left edge (audit, 3 Dec 2026).
   .landing-about {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gutter);
     padding-inline: 0;
   }
   .landing-about > img { grid-column: 1 / span 4; grid-row: 1 / -1; }
-  .landing-about > .landing-about-eyebrow { grid-column: 5 / span 7; grid-row: 2; }
-  .landing-about > div { grid-column: 5 / span 7; grid-row: 3; }
+  .landing-about > .landing-about-eyebrow { grid-column: 6 / span 7; grid-row: 2; }
+  .landing-about > div { grid-column: 6 / span 7; grid-row: 3; }
 }
 @include bp.desktop {
   .landing-about > .landing-about-eyebrow,
@@ -44,7 +47,7 @@
   .landing-about {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
-    padding: var(--space-section-inner) var(--gutter-mobile);
+    padding: var(--space-section-inner) var(--gutter-mobile) 0;
   }
   .landing-about > img { max-width: 320px; margin-inline: auto; }
   // Centred above the portrait, like the services label above its row.
@@ -124,23 +127,34 @@
     display: none;
   }
 }
+// Services row (3 December 2026, direction B of the offer audit): a wedding
+// photograph, then the short version of the day timeline
+// (_includes/day-timeline.html compact=true) and the session price.
 .home-services {
   padding: var(--space-section-inner) var(--gutter-mobile) 0;
-  text-align: center;
+}
+.home-services-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 30%;
+  margin-bottom: var(--space-5);
+}
+.home-services-text {
+  min-width: 0;
 }
 .home-services .eyebrow {
   margin: 0 0 8px;
+  text-align: center;
 }
 .home-services .section-title {
   margin: 0 0 var(--space-heading-after);
+  text-align: center;
 }
-.home-services .service-overview {
-  margin: 0 0 24px;
-}
-.home-services .service-overview a:link,
-.home-services .service-overview a:visited,
-.home-services .service-overview a:active {
-  text-align: left;
+.home-services-sessions {
+  margin: 16px 0 20px;
+  font-size: var(--text-size-small);
 }
 .landing-page .landing-about {
   margin-top: var(--space-section);
@@ -161,6 +175,25 @@
   .landing-page .home-services + .contact-invitation {
     margin-top: calc(var(--space-section) * 1.5);
   }
+  // The two rows open the same way (audit, 3 Dec 2026): the label above the
+  // photograph, then the title centred, then the text.
+  .home-services {
+    display: flex;
+    flex-direction: column;
+  }
+  .home-services-text {
+    display: contents;
+  }
+  .home-services .eyebrow {
+    order: -1;
+    margin-bottom: 20px;
+  }
+  .home-services > .home-services-text > .text-link {
+    align-self: flex-start;
+  }
+  .landing-about .section-title {
+    text-align: center;
+  }
 }
 @include bp.above-mobile {
   .home-lede {
@@ -175,15 +208,26 @@
     padding: var(--space-section-inner) 0 0;
     border-top: var(--border-default);
   }
-  .home-services .service-overview {
-    margin: 0 auto 28px;
+  // On the shared grid: the photograph over four columns, the text from the
+  // sixth, as the About block above it.
+  .home-services {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: center;
   }
-  .home-services .service-overview a:link,
-  .home-services .service-overview a:visited,
-  .home-services .service-overview a:active {
-    text-align: center;
+  .home-services-photo {
+    grid-column: 1 / span 4;
+    aspect-ratio: 4 / 5;
+    margin: 0;
   }
-
+  .home-services-text {
+    grid-column: 6 / -1;
+  }
+  .home-services .eyebrow,
+  .home-services .section-title {
+    text-align: left;
+  }
 }
 
 // The lede's padding is uneven on purpose (2 December 2026): with equal

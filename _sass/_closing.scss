@@ -38,6 +38,9 @@ a.button-link:link, a.button-link:visited, a.button-link:active {
   color: var(--color-background);
   font-family: var(--font-sans);
   font-size: 0.8rem;
+  // Same spacing everywhere: a button inside a paragraph inherited its
+  // letter-spacing (audit, 3 Dec 2026).
+  letter-spacing: normal;
   line-height: 1.5;
   text-align: center;
 }
@@ -83,6 +86,8 @@ a.button-link:hover {
   grid-column: 1 / -1;
   display: flex;
   justify-content: space-between;
+  // Copyright and legal notice on one baseline (audit, 3 Dec 2026).
+  align-items: baseline;
   gap: 24px;
   padding-block: 20px 24px;
   font-family: var(--font-sans);

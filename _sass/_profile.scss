@@ -118,36 +118,24 @@
 }
 
 // After the first message: three short steps, numbered as on Services.
-.contact-steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: contact-step;
-}
+// The same four steps as on Prestations (_includes/steps.html, styles in
+// _services.scss), in rows: the number on the left, title and text beside it.
 .contact-steps li {
-  counter-increment: contact-step;
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  column-gap: 18px;
+  padding: 18px 0;
   border-bottom: var(--border-default);
-  font-family: var(--font-body);
-  font-size: var(--text-size);
-  line-height: 1.5;
-  color: var(--color-heading);
 }
 .contact-steps li:last-child {
   border-bottom: 0;
 }
 .contact-steps li::before {
-  content: counter(contact-step, decimal-leading-zero);
-  flex: none;
-  width: 1.6em;
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-variant-numeric: lining-nums;
-  line-height: 1;
-  color: var(--color-border);
+  grid-row: 1 / span 2;
+}
+.contact-steps h3,
+.contact-steps p {
+  grid-column: 2;
 }
 
 @include bp.mobile {
@@ -178,9 +166,6 @@
   .contact-head {
     grid-row: 1;
     padding-top: 32px;
-  }
-  .contact-head .page-title {
-    font-size: clamp(2.6rem, 4vw, 3.6rem);
   }
   .contact-head .standfirst {
     max-width: var(--reading-width);

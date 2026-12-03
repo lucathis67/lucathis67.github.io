@@ -57,8 +57,8 @@ p {
 p, li, address, figcaption, blockquote {
   font-variant-numeric: oldstyle-nums proportional-nums;
 }
-.eyebrow, .text-link, .button-link, .service-price, .service-overview-price,
-.service-included-title, .footer-bottom,
+.eyebrow, .text-link, .button-link, .service-from,
+.day-axis, .day-collection-name small, .footer-bottom,
 .footer-contact, .a-completer, .language-switch, .brand-subtitle {
   font-variant-numeric: normal;
 }
@@ -109,7 +109,7 @@ address {
   text-align: center;
   // Slightly larger than with EB Garamond, to make up for the display face's
   // smaller letters (as for every heading below).
-  font-size: clamp(2.05rem, 3.35vw, 3.25rem);
+  font-size: var(--type-page-title);
   font-weight: 500;
   line-height: 1.08;
   text-wrap: balance;
@@ -150,6 +150,11 @@ address {
 .kicker .kicker-date {
   white-space: nowrap;
 }
+// A hyphenated word that must not break across lines (« allons-nous » in the
+// invitation, audit of 3 Dec 2026; the texts live in _data/translations.yml).
+.nowrap {
+  white-space: nowrap;
+}
 .kicker .kicker-part {
   padding-inline: 0;
 }
@@ -172,6 +177,10 @@ address {
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 500;
+  // Set here rather than inherited from the paragraph, so that a link alone
+  // (cover, Portfolio row) looks like the others (audit, 3 Dec 2026).
+  letter-spacing: 0.035em;
+  line-height: 1.8;
 }
 .text-link span {
   display: inline-block;
@@ -215,11 +224,13 @@ address {
   max-width: 26ch;
   margin: 0 auto 20px;
   padding: 0;
-  font-size: clamp(2rem, 3vw, 2.8rem);
   line-height: 1.1;
 }
 .page-introduction > p {
   margin: 0;
+}
+// The label keeps the colour of every other label (audit, 3 Dec 2026).
+.page-introduction > p:not(.eyebrow) {
   color: var(--color-heading);
 }
 // The introduction stays within the reading width (3 December 2026).
@@ -231,8 +242,5 @@ address {
   .page-introduction {
     margin: 28px auto;
     padding-inline: var(--gutter-mobile);
-  }
-  .page-introduction .page-title {
-    font-size: clamp(1.95rem, 7.2vw, 2.35rem);
   }
 }
