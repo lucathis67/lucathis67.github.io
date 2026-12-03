@@ -30,7 +30,7 @@ fr:
       covers: "Votre journée racontée des préparatifs jusqu’à l’ouverture du bal : tous les moments clés, avec une séance de fiançailles avant le jour J. La formule que je conseille au plus grand nombre."
     - name: Le roman
       hours: environ 12 h
-      included: séance de fiançailles offerte, album en lin inclus
+      included: séance de fiançailles offerte, album relié en lin
       price: "2 200 €"
       from: 1
       to: 4
@@ -57,7 +57,7 @@ en:
       covers: "Your day told from getting ready to the first dance: every key moment, with an engagement session before the big day. The collection I recommend to most couples."
     - name: The novel
       hours: about 12 h
-      included: free engagement session, linen album included
+      included: free engagement session, linen-bound album
       price: "€2,200"
       from: 1
       to: 4
