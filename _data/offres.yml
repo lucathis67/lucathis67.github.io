@@ -12,7 +12,7 @@ fr:
   moments: [Préparatifs, Cérémonie, Vin d’honneur, Soirée]
   moments_label: Moments de la journée
   wedding_from: "1 100 €"
-  session_price: "150 €"
+  session_price: "200 €"
   collections:
     - name: La nouvelle
       hours: environ 6 h
@@ -34,12 +34,12 @@ fr:
       price: "2 000 €"
       from: 1
       to: 4
-      covers: Toute votre histoire, jusque tard dans la soirée dansante, et un album relié en lin pour la tenir entre vos mains.
+      covers: Toute votre histoire, jusqu’à la soirée dansante, et un album relié en lin pour la tenir entre vos mains.
 en:
   moments: [Getting ready, Ceremony, Drinks reception, Evening]
   moments_label: Moments of the day
   wedding_from: "€1,100"
-  session_price: "€150"
+  session_price: "€200"
   collections:
     - name: The storiette
       hours: about 6 h
@@ -61,4 +61,4 @@ en:
       price: "€2,000"
       from: 1
       to: 4
-      covers: Your whole story, until late into the dancing, with a linen-bound album to hold it in your hands.
+      covers: Your whole story, right through to the dancing, with a linen-bound album to hold it in your hands.

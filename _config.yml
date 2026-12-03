@@ -17,7 +17,7 @@ business:
   founder: Lucas Mathis
   job_title: Photographe de couples et de mariages
   portrait: /images/infos/infos-1-261.jpg
-  price_range: À partir de 150 €
+  price_range: À partir de 200 €
   area_served:
     - { type: City, name: Strasbourg }
     - { type: City, name: Saverne }
@@ -28,8 +28,8 @@ business:
     - { name: "Reportage de mariage : La nouvelle", price: 1100, url: /prestations.html }
     - { name: "Reportage de mariage : Le récit", price: 1600, url: /prestations.html }
     - { name: "Reportage de mariage : Le roman", price: 2000, url: /prestations.html }
-    - { name: Séance de fiançailles, price: 150, url: /prestations.html }
-    - { name: Séance de couple, price: 150, url: /prestations.html }
+    - { name: Séance de fiançailles, price: 200, url: /prestations.html }
+    - { name: Séance de couple, price: 200, url: /prestations.html }
 exclude:
   - Gemfile
   - Gemfile.lock
