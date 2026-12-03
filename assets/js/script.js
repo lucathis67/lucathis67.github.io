@@ -119,6 +119,9 @@ function initializeSite() {
     // Unrounded, so that the menu's rule falls exactly on the header's.
     dialog.style.setProperty("--menu-heading-height", `${header.getBoundingClientRect().height}px`);
     dialog.classList.toggle("is-full", !header.classList.contains("is-condensed"));
+    // On the homepage cover, the header has no rule yet (`is-at-cover`): the
+    // menu's own rule waits for its page to arrive (_mobile-menu.scss).
+    dialog.classList.toggle("is-at-cover", header.classList.contains("is-at-cover"));
     const brandTitle = header.querySelector(".brand-title");
     if (brandTitle) {
       dialog.style.setProperty("--menu-brand-size", getComputedStyle(brandTitle).fontSize);
