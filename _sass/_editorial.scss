@@ -152,21 +152,19 @@
   aspect-ratio: 3 / 2;
   flex: 9 1 0;
 }
+// Text beside a photograph, each over half of the shared grid (_tokens.scss).
 .article-photo-text-bloc {
-  display: flex;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--grid-gutter);
   margin: var(--space-block) auto;
-}
-.article-photo-text-bloc > div, .article-photo-text-bloc > img {
-  flex: 1 1 0;
-  min-width: 0;
-  align-self: center;
 }
 .article-photo-text-bloc > div {
   padding: 24px;
 }
 .article-photo-text-bloc > img {
-  width: 0;
+  width: 100%;
 }
 
 // End-of-story mark (_includes/ornament.html): two fine rules, a short one
@@ -238,7 +236,7 @@
     width: 100%;
   }
   .article-photo-text-bloc {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     margin-block: var(--space-block);
   }

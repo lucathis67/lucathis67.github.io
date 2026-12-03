@@ -177,19 +177,23 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
 
 @include bp.above-mobile {
   // Portrait opening.
+  // On the shared grid (_tokens.scss): the portrait over five columns, the
+  // text from the seventh, on the line of the right-hand half of the page.
   .album-opening {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: center;
-    gap: 64px;
+    column-gap: var(--grid-gutter);
     padding: 40px 0 0;
     text-align: left;
   }
   .album-portrait {
+    grid-column: 1 / span 5;
     max-width: none;
     aspect-ratio: 2 / 3;
   }
   .album-opening-text {
+    grid-column: 7 / -1;
     max-width: 520px;
   }
   .album-opening .page-title {
@@ -206,7 +210,7 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
   .reportage-opening-wide .reportage-opening-text {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 64px;
+    column-gap: var(--grid-gutter);
     align-items: end;
     padding: 32px 0 0;
     text-align: left;

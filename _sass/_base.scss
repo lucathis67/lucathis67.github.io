@@ -209,6 +209,11 @@ address {
   margin: 0;
   color: var(--color-heading);
 }
+// The introduction stays within the reading width (3 December 2026).
+.page-introduction > p:not(.eyebrow) {
+  max-width: var(--reading-width);
+  margin-inline: auto;
+}
 @include bp.mobile {
   .page-introduction {
     margin: 28px auto;
