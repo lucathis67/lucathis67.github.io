@@ -189,6 +189,25 @@ html:has(.home-cover) {
   .home-une .une-cards .article-title {
     font-size: 1.7rem;
   }
+  // The three titles start on one line, even when a kicker runs onto two
+  // (« Jardins de la Neustadt »): each card takes three rows of the row's
+  // grid, photo, kicker and title (audit, 3 Dec 2026).
+  .home-une .une-cards {
+    grid-template-rows: auto auto auto;
+    row-gap: 0;
+  }
+  .home-une .une-cards .story-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .home-une .une-cards .story-copy {
+    display: contents;
+  }
+  .home-une .une-cards .story-copy .eyebrow {
+    align-self: end;
+    padding-top: 22px;
+  }
   .home-une .une-cards .standfirst {
     font-size: 1.1rem;
   }

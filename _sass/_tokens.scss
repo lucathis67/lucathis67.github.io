@@ -99,8 +99,14 @@
 // small titles (FAQ questions, offers, steps) 22px, cards 26px, sections
 // 30px, page titles 36px. Labels and buttons in Source Sans keep their own
 // sizes (12 to 14px).
+// One size for every page title (H1) but the homepage's (audit, 3 Dec 2026):
+// Portfolio, Prestations, About, Contact and the articles had five sizes.
+:root {
+  --type-page-title: clamp(2.3rem, 3.4vw, 3.2rem);
+}
 @include bp.mobile {
   :root {
+    --type-page-title: var(--type-title-1);
     --text-size: 1.0625rem;
     --text-leading: 1.65;
     --type-lead: 1.1875rem;
