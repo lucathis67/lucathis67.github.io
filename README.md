@@ -153,7 +153,7 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
 
 - The `assign` line reads the story's category, place and title from its own front matter: only the URL changes from one card to the next.
 - `image` is an upright photograph, cropped to 4:5 on the card; it can differ from the story's cover.
-- `compact=true` shows only the photograph, the kicker and the title (the title is the link). Without it, the card also shows `standfirst` (or `body`) and a link labelled `label`: those parameters, and the `capture card_body` blocks, are still in the file but are ignored by the compact cards.
+- `compact=true` shows only the photograph, the kicker and the title (the title is the link). Without it, the card can also show `standfirst` (or `body`) and a link labelled `label`; the homepage cards no longer pass them.
 - On phones, the three cards become a strip that scrolls sideways, under the centred « Portfolio » label, with « Voir tous les reportages → » below it (`<p class="une-more">`, phones only; computers have « Tous les reportages → » beside the label).
 - The month and year after « Portfolio » (computers and tablets) are automatic: those of the most recent story (`date`).
 
@@ -196,7 +196,7 @@ It writes `-400`, `-800`, `-1600` and `-2400.webp` next to each JPEG (only the w
 | `opening_portrait: true` | For an upright opening photograph: photograph on the left, text on the right, as on À propos |
 | `og_title`, `og_description`, `og_image`, `og_image_alt` | Optional sharing overrides |
 
-In the template, the opening fields are commented out: uncomment them. Without `opening_image`, the story opens on its title alone, with no numbered chapters.
+The template fills in the opening fields (landscape by default; uncomment `opening_portrait: true` for an upright photograph). Without `opening_image`, the story opens on its title alone, with no numbered chapters.
 
 **3. Write the body**
 
