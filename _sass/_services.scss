@@ -208,7 +208,12 @@
 .day-collection:nth-child(2) {
   margin-inline: calc(-1 * var(--gutter-mobile));
   padding-inline: var(--gutter-mobile);
+  border-top: var(--border-default);
   background: var(--color-background-warm);
+}
+// The rule above the band belongs to the band, so that it runs as wide (Lucas, 3 Dec 2026).
+.day-collection:nth-child(1) {
+  border-bottom: 0;
 }
 
 // Homepage version: names, hours and prices only.
