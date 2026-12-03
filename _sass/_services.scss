@@ -161,8 +161,9 @@
 }
 .day-collection-name {
   font-family: var(--font-display);
-  font-size: var(--type-title-4, 1.4rem);
-  font-weight: 500;
+  // Lighter, to match the finer rest of the site (Lucas, 3 Dec 2026).
+  font-size: 1.15rem;
+  font-weight: 400;
   line-height: 1.2;
   color: var(--color-heading);
 }
@@ -171,7 +172,7 @@
   margin-top: 3px;
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.13em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -187,7 +188,7 @@
   grid-column: 2;
   grid-row: 1;
   font-family: var(--font-brand);
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   font-weight: 500;
   line-height: 1;
   color: var(--color-heading);
@@ -199,7 +200,8 @@
 }
 .day-bar {
   grid-column: var(--from) / var(--to);
-  height: 8px;
+  // A thin line rather than a band (Lucas, 3 Dec 2026; 8px until then).
+  height: 3px;
   background: var(--color-heading);
 }
 // "The day" covers only the start of the evening: its bar fades out over
@@ -439,6 +441,7 @@
   .day-collection-name {
     grid-column: 1;
     grid-row: 1;
+    font-size: 1.3rem;
   }
   .day-collection-covers {
     grid-column: 1 / -1;
@@ -453,6 +456,7 @@
   }
   .day-collection-price {
     grid-column: 6;
+    font-size: 1.6rem;
     text-align: right;
   }
   .day-collection:nth-child(2) {
@@ -464,7 +468,7 @@
     grid-template-columns: 170px repeat(4, minmax(0, 1fr)) 100px;
   }
   .day-timeline-compact .day-collection-price {
-    font-size: 1.55rem;
+    font-size: 1.4rem;
   }
   .service-actions {
     flex-direction: row;
