@@ -190,8 +190,7 @@ It writes `-400`, `-800`, `-1600` and `-2400.webp` next to each JPEG (only the w
 | `title`, `heading`, `description`, `permalink` | Search title (`… \| Lucas Mathis Art`), visible title, meta description, URL (`/articles/mon-reportage.html`) |
 | `category`, `location` | Kicker: « Mariage », « Strasbourg · Cathédrale Notre-Dame » (each part separated by « · » stays on one line) |
 | `cover_image`, `cover_alt` | Portfolio photograph and default sharing image |
-| `accroche` | One sentence under the title in the Portfolio |
-| `chapeau` | The standfirst under the title, at the top of the story |
+| `chapeau` | The standfirst: under the title at the top of the story, and under the story's title in the Portfolio |
 | `opening_image`, `opening_alt`, `opening_width`, `opening_height` | The opening photograph. Landscape by default: across the whole column, the title and standfirst below it, side by side |
 | `opening_portrait: true` | For an upright opening photograph: photograph on the left, text on the right, as on À propos |
 | `og_title`, `og_description`, `og_image`, `og_image_alt` | Optional sharing overrides |
