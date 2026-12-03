@@ -37,6 +37,24 @@ bundle exec jekyll serve --baseurl /preview
 
 Open http://127.0.0.1:4000/preview/.
 
+### Preview on a phone
+
+The phone must be on the same Wi-Fi network as the Mac. Serve the site on the local network rather than on the Mac alone:
+
+```sh
+bundle exec jekyll serve --livereload --host 0.0.0.0
+```
+
+Find the Mac's address on the network (`en0` is the Wi-Fi on most Macs; try `en1` if nothing is printed):
+
+```sh
+ipconfig getifaddr en0
+```
+
+On the phone, open `http://<that address>:4000`, for example http://192.168.1.23:4000. Pages reload on their own after each change, as on the Mac. If macOS asks whether Ruby may accept incoming connections, allow it; if the page does not load, check the firewall in System Settings › Network › Firewall. The absolute addresses in the page's metadata (canonical link, Open Graph) point to `0.0.0.0` during this preview, which is harmless.
+
+To inspect the page on an iPhone from the Mac: on the iPhone, Settings › Apps › Safari › Advanced › Web Inspector; connect it to the Mac with a cable, then, in Safari on the Mac, Develop › (the iPhone's name) › the page. Safari's Develop menu is enabled in Safari › Settings › Advanced.
+
 ## Where to edit
 
 - `_config.yml`: domain, baseurl, contact details and shared text.
