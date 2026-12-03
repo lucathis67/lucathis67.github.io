@@ -30,6 +30,11 @@
   // (assets/textures/album-linen.webp), also shown alone where Safari
   // stretches the page past its bottom end.
   --color-linen: #e6decf;
+  // Secondary colour (3 December 2026): the warm grey of the redesign audit,
+  // a shade darker (contrast 4.74:1 on the paper). For secondary words only:
+  // the places and separators of the kickers, the date beside « À la une »,
+  // the cover's caption and the other language in the header's switcher.
+  --color-linen-ink: #7a6f63;
   // The linen texture itself (28 November 2026): AVIF (about 70 KB) where the
   // browser can choose by type, WebP (about 110 KB) otherwise; the first version
   // weighed 272 KB. Both are 1024px tiles shown at 512px.
@@ -46,6 +51,14 @@
   --button-transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
 
   --layout-max-width: 1200px;
+  // The shared grid (3 December 2026, Lucas's request): twelve columns across
+  // the central column, separated by this gutter (24px on tablets, see
+  // below). Blocks set side by side take whole columns, so that their edges
+  // line up from one block to the next: cards, services, the two halves of
+  // Prestations and of an article's opening, portraits, the contact card.
+  // Text columns stay within --reading-width; the photo rows of the articles
+  // keep their own proportions (diptychs, triptychs). Phones: one column.
+  --grid-gutter: 40px;
   --gutter-mobile: 24px;
   // About 75 characters per line in EB Garamond (680px gave up to 97).
   --reading-width: 600px;
@@ -99,5 +112,10 @@
     --space-section-inner: 40px;
     --space-block: 40px;
     --space-heading-after: 20px;
+  }
+}
+@include bp.tablet-only {
+  :root {
+    --grid-gutter: 24px;
   }
 }

@@ -161,15 +161,19 @@
 }
 
 @include bp.above-mobile {
+  // On the shared grid (_tokens.scss): eight columns for the text, four
+  // for the card, as wide as a story card on the homepage; the vertical
+  // rule runs in the middle of the gutter between them.
   .contact-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-rows: auto 1fr;
+    column-gap: var(--grid-gutter);
     padding-top: 8px;
   }
   .contact-head, .contact-body {
-    grid-column: 1;
-    padding: 0 32px 0 0;
+    grid-column: 1 / span 8;
+    padding: 0;
   }
   .contact-head {
     grid-row: 1;
@@ -179,18 +183,26 @@
     font-size: clamp(2.6rem, 4vw, 3.6rem);
   }
   .contact-head .standfirst {
-    max-width: 34em;
+    max-width: var(--reading-width);
   }
   .contact-body {
     grid-row: 2;
-    max-width: calc(var(--reading-width) + 32px);
+    max-width: var(--reading-width);
   }
   .contact-card {
-    grid-column: 2;
+    position: relative;
+    grid-column: 9 / span 4;
     grid-row: 1 / 3;
     align-self: stretch;
     margin: 0;
-    padding: 24px 0 0 32px;
+    padding: 24px 0 0;
+  }
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--grid-gutter) / -2);
     border-left: var(--border-default);
   }
 }

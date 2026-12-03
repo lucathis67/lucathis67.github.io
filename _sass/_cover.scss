@@ -1,0 +1,248 @@
+@use "breakpoints" as bp;
+@use "linen";
+
+// Homepage cover (direction A, 3 December 2026, _includes/home-cover.html):
+// the first screen is the cover of an album. One photograph printed on the
+// site's paper, bound in linen (the shared linen.page mixin), with its
+// caption; under it, the page's H1 in Cormorant Garamond and, beside it on
+// wider screens, the italic lede and the invitation to write. The page runs
+// the full width of the window, past the central column, and sits right
+// under the header: its linen edge is the header's bottom line (the header
+// draws no rule of its own until the cover's lower linen edge has scrolled past it,
+// `is-at-cover`, script.js). On landscape screens the whole cover fits the
+// first screen; on phones a vertical photograph takes over (the <picture>
+// in the include).
+// Written mobile first.
+
+// The cover is as wide as the window (100vw); clip, not hidden, so that the
+// fixed header and sticky elements keep working, and no scrollbar width
+// ever makes the page scroll sideways.
+html:has(.home-cover) {
+  overflow-x: clip;
+}
+.site-header[data-masthead].has-cover.is-at-cover::after {
+  opacity: 0;
+}
+
+.home-cover {
+  @include linen.page(8px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 14px 14px 0;
+}
+.home-cover-photo {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+}
+.home-cover-photo picture {
+  display: contents;
+}
+.home-cover-photo img {
+  display: block;
+  width: 100%;
+  height: min(62svh, 560px);
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+// The caption is left out on phones, for a quieter first screen (Lucas's
+// decision, 3 December 2026); the story is in the cards below.
+.home-cover-photo figcaption {
+  display: none;
+  margin-top: 10px;
+  color: var(--color-linen-ink);
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+// The caption is a discreet link (3 December 2026, Lucas's choice): at rest
+// a plain caption; on hover, it only takes the heading colour, gently, as
+// the cards' titles do. No underline, no arrow.
+.home-cover-photo figcaption a:link,
+.home-cover-photo figcaption a:visited {
+  color: var(--color-linen-ink);
+  text-decoration: none;
+  border: 0;
+}
+.home-cover-photo figcaption a:hover {
+  color: var(--color-heading);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-cover-photo figcaption a:link,
+  .home-cover-photo figcaption a:visited {
+    transition: color 200ms ease;
+  }
+}
+.home-cover-text {
+  display: grid;
+  gap: 16px;
+  padding: 24px 6px 28px;
+}
+// Same face and weight as the other H1s (_title-fonts.scss), larger: it is
+// the title of the cover.
+.home-cover .home-cover-title {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: var(--type-title-1, 2.15rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-align: left;
+  text-wrap: balance;
+}
+.home-cover .home-lede {
+  max-width: 30ch;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+.home-cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 22px;
+}
+
+@include bp.above-mobile {
+  .home-cover {
+    @include linen.page(14px);
+    padding: 28px 28px 0;
+  }
+  .home-cover-photo img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .home-cover-photo figcaption {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: -32px;
+    margin: 0;
+  }
+  // The title and the lede line up with the central column of the page
+  // (1200 px), like the header's links, while the photograph runs wider.
+  .home-cover-text {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 56px;
+    padding: 54px max(10px, (100% - var(--layout-max-width)) / 2) 30px;
+  }
+  .home-cover .home-cover-title {
+    font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  }
+}
+
+// Landscape screens wider than a phone (laptops, desktops, tablets held
+// sideways): the whole cover fits the first screen, the photograph taking
+// whatever height is left once the header and the title are placed. Tablets
+// held upright keep the 16:9 photograph.
+@media screen and (width > 800px) and (orientation: landscape) {
+  .home-cover {
+    height: calc(100svh - var(--masthead-height, 72px));
+    min-height: 600px;
+    max-height: 1100px;
+  }
+  .home-cover-photo {
+    flex: 1 1 0;
+  }
+  // Placed over the whole figure, so that the photograph takes the height
+  // the flex layout gives it instead of its own.
+  .home-cover-photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 60% 38%;
+  }
+}
+
+// "À la une" after the cover (3 December 2026, Lucas's request): the three
+// latest stories as cards with a vertical photograph (4:5), in a row; on
+// phones, the cards follow one another as before.
+.home-cover + .home-une {
+  margin-top: var(--space-section);
+}
+.home-une .une-cards .story-image-link img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.home-une .une-cards .story-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+@include bp.above-mobile {
+  .home-une .une-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    padding-top: 8px;
+  }
+  .home-une .une-cards .article-title {
+    font-size: 1.7rem;
+  }
+  .home-une .une-cards .standfirst {
+    font-size: 1.1rem;
+  }
+}
+@include bp.tablet-only {
+  .home-une .une-cards .article-title {
+    font-size: 1.45rem;
+  }
+}
+// On phones, the three cards form a strip that scrolls sideways under the
+// finger (3 December 2026, Lucas's request, after direction B of the audit):
+// each card takes about three quarters of the screen, so that the next one
+// shows at the edge and invites the gesture; each stops in place.
+@include bp.mobile {
+  .home-une .une-cards {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter-mobile);
+    padding: 0 var(--gutter-mobile) 8px;
+    scrollbar-width: none;
+  }
+  .home-une .une-cards::-webkit-scrollbar {
+    display: none;
+  }
+  .home-une .une-cards .story-card {
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+  }
+  .home-une .une-cards .story-copy {
+    padding: 18px 0 0;
+  }
+  .home-une .une-cards .story-copy .eyebrow {
+    margin-bottom: 8px;
+  }
+  .home-une .une-cards .article-title {
+    font-size: var(--type-title-4);
+  }
+}
+
+
+// « Voir tous les reportages », under the strip of cards, on phones only:
+// wider screens have the link at the end of the row above the cards
+// (3 December 2026, Lucas's decision).
+.home-une .une-more {
+  display: none;
+}
+@include bp.mobile {
+  .home-une .une-more {
+    display: block;
+    margin: 24px 0 0;
+    padding: 0 var(--gutter-mobile);
+    text-align: center;
+  }
+}

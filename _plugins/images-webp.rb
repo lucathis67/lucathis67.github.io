@@ -26,6 +26,7 @@ module LucathisWebp
   # lointain. Contenu : 1200 px au plus ; mobile jusqu'à 800 px (voir
   # _sass/_breakpoints.scss et _sass/_tokens.scss).
   SIZES = {
+    "home-cover-photo" => ->(_) { "100vw" },
     "album-portrait" => ->(_) { "(max-width: 800px) 100vw, 480px" },
     "reportage-opening-image" => ->(_) { "(max-width: 1200px) 100vw, 1200px" },
     "album-plate-wide" => ->(_) { "(max-width: 1200px) 100vw, 1200px" },
@@ -33,6 +34,7 @@ module LucathisWebp
     "landing-about" => ->(_) { "(max-width: 800px) 320px, 360px" },
     "service-photograph" => ->(_) { "(max-width: 800px) 100vw, 480px" },
     "une-secondary" => ->(_) { "(max-width: 800px) 100vw, 400px" },
+    "une-cards" => ->(_) { "(max-width: 800px) 76vw, (max-width: 1200px) 33vw, 400px" },
     "feature" => ->(_) { "(max-width: 800px) 100vw, 800px" },
     "story-navigation-link" => ->(_) { "(max-width: 800px) 100vw, 600px" },
     "article-photo-text-bloc" => ->(_) { "(max-width: 800px) 100vw, 600px" },
