@@ -246,7 +246,12 @@ function initializeHeaderRule() {
   const header = document.querySelector(".site-header[data-masthead]");
   if (!header) return;
   const marker = document.querySelector(".home-une .home-introduction");
+  // Homepage cover (direction A, 3 December 2026): while the page rests at
+  // the top, the cover's linen edge marks the bottom of the header, which
+  // then draws no rule of its own (`is-at-cover`, _cover.scss).
+  const cover = header.classList.contains("has-cover") ? document.querySelector(".home-cover") : null;
   const update = () => {
+    if (cover) header.classList.toggle("is-at-cover", cover.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1);
     const merged = marker
       ? marker.getBoundingClientRect().top <= header.getBoundingClientRect().bottom
       : window.scrollY > 8;

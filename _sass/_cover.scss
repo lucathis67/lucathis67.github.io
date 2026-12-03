@@ -1,0 +1,187 @@
+@use "breakpoints" as bp;
+@use "linen";
+
+// Homepage cover (direction A, 3 December 2026, _includes/home-cover.html):
+// the first screen is the cover of an album. One photograph printed on the
+// site's paper, bound in linen (the shared linen.page mixin); under it, the
+// page's H1 in Cormorant Garamond and, beside it on wider screens, the
+// italic lede and the invitation to write. The page runs
+// the full width of the window, past the central column, and sits right
+// under the header: its linen edge is the header's bottom line (the header
+// draws no rule of its own while the page rests at the top, `is-at-cover`,
+// script.js). On landscape screens the whole cover fits the first screen; on
+// phones a vertical photograph takes over (the <picture> in the include).
+// Written mobile first.
+
+// The cover is as wide as the window (100vw); clip, not hidden, so that the
+// fixed header and sticky elements keep working, and no scrollbar width
+// ever makes the page scroll sideways.
+html:has(.home-cover) {
+  overflow-x: clip;
+}
+.site-header[data-masthead].has-cover.is-at-cover::after {
+  opacity: 0;
+}
+
+.home-cover {
+  @include linen.page(8px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 14px 14px 0;
+}
+.home-cover-photo {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+}
+.home-cover-photo picture {
+  display: contents;
+}
+.home-cover-photo img {
+  display: block;
+  width: 100%;
+  height: min(62svh, 560px);
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.home-cover-text {
+  display: grid;
+  gap: 16px;
+  padding: 24px 6px 28px;
+}
+// Same face and weight as the other H1s (_title-fonts.scss), larger: it is
+// the title of the cover.
+.home-cover .home-cover-title {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: var(--type-title-1, 2.15rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-align: left;
+  text-wrap: balance;
+}
+.home-cover .home-lede {
+  max-width: 30ch;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+.home-cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 22px;
+}
+
+// Wider screens (3 December 2026, Lucas's request): the linen frames the
+// photograph only, with a margin of paper between the two, and hangs from
+// the header (its top edge touches it), with some paper left on each side
+// of the window. The title, the lede and the invitation sit under the
+// frame, on the page's paper.
+@include bp.above-mobile {
+  .home-cover {
+    border: 0;
+    background: none;
+    padding: 0 clamp(24px, 3vw, 48px);
+  }
+  .home-cover-photo {
+    @include linen.page(14px);
+    box-sizing: border-box;
+    border-top-width: 14px;
+    padding: 24px;
+  }
+  .home-cover-photo img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  // The title and the lede line up with the central column of the page
+  // (1200 px), like the header's links, while the frame runs wider.
+  .home-cover-text {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 56px;
+    padding: 48px max(0px, (100% - var(--layout-max-width)) / 2) 0;
+  }
+  .home-cover .home-cover-title {
+    font-size: clamp(2.6rem, 4.2vw, 4rem);
+  }
+}
+
+// Landscape screens wider than a phone (laptops, desktops, tablets held
+// sideways): the frame, the title, the lede and the invitation all fit the
+// first screen; the photograph is cropped to whatever height is left once
+// the text is placed. Tablets held upright keep the 16:9 photograph.
+@media screen and (width > 800px) and (orientation: landscape) {
+  .home-cover {
+    height: calc(100svh - var(--masthead-height, 72px));
+    min-height: 600px;
+    max-height: 1100px;
+    padding-bottom: clamp(28px, 4svh, 44px);
+  }
+  .home-cover-photo {
+    flex: 1 1 0;
+  }
+  // Placed over the paper inside the frame, so that the photograph takes the
+  // height the flex layout gives it instead of its own.
+  .home-cover-photo img {
+    position: absolute;
+    inset: 24px;
+    width: calc(100% - 48px);
+    height: calc(100% - 48px);
+    aspect-ratio: auto;
+    object-position: 60% 38%;
+  }
+  .home-cover-text {
+    padding-top: clamp(36px, 5svh, 56px);
+  }
+}
+
+// "À la une" after the cover (3 December 2026, Lucas's request): the three
+// latest stories as cards with a vertical photograph (4:5), in a row; on
+// phones, the cards follow one another as before.
+.home-cover + .home-une {
+  margin-top: var(--space-section);
+}
+.home-une .une-cards .story-image-link img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.home-une .une-cards .story-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+@include bp.above-mobile {
+  .home-une .une-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding-top: 8px;
+  }
+  .home-une .une-cards .article-title {
+    font-size: 1.7rem;
+  }
+  .home-une .une-cards .standfirst {
+    font-size: 1.1rem;
+  }
+}
+@include bp.tablet-only {
+  .home-une .une-cards {
+    gap: 24px;
+  }
+  .home-une .une-cards .article-title {
+    font-size: 1.45rem;
+  }
+}
+@include bp.mobile {
+  .home-une .une-cards .story-card {
+    padding-bottom: 40px;
+  }
+}
