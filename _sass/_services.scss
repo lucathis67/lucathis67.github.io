@@ -57,12 +57,9 @@
   color: var(--color-linen-ink);
 }
 // The two uses of a session: engagement and couple.
-.service-uses {
-  margin-top: 24px;
-}
+// Separated by space alone, without rules (Lucas, 3 Dec 2026).
 .service-uses > div {
-  padding: 18px 0;
-  border-top: var(--border-default);
+  margin-top: var(--space-heading);
   scroll-margin-top: 96px;
 }
 .service-uses h3 {
