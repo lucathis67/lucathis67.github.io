@@ -1,6 +1,6 @@
 {%- comment -%}
 Couverture de l’accueil (piste A, 3 décembre 2026, _sass/_cover.scss) : le premier écran est la couverture d’un album, une seule photo imprimée sur le papier et bordée de lin, puis le H1, le texte d’introduction et l’invitation à écrire. Sur téléphone (jusqu’à 800 px), une photo verticale prend le relais.
-Paramètres : image et image_alt (photo horizontale, ordinateur et tablette), image_width, image_height ; image_mobile (photo verticale, JPEG dont les versions -400.webp et -800.webp existent) ; caption et caption_url (légende, lien vers le reportage) ; lede ; cta et more (textes des deux liens) ; more_url (destination du second, le Portfolio).
+Paramètres : image et image_alt (photo horizontale, ordinateur et tablette), image_width, image_height ; image_mobile (photo verticale, JPEG dont les versions -400.webp et -800.webp existent) ; caption (légende) et, facultatif, caption_url (pour en faire un lien) ; lede ; cta et more (textes des deux liens) ; more_url (destination du second : le reportage de la photo, « Lire leur histoire », 3 décembre 2026).
 {%- endcomment -%}
 {%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
 {%- assign mobile_base = include.image_mobile | remove: '.jpg' -%}
@@ -11,7 +11,7 @@ Paramètres : image et image_alt (photo horizontale, ordinateur et tablette), im
       <source media="(max-width: 800px)" srcset="{{ include.image_mobile | relative_url }}">
       <img src="{{ include.image | relative_url }}" alt="{{ include.image_alt | escape }}" width="{{ include.image_width }}" height="{{ include.image_height }}" loading="eager" fetchpriority="high">
     </picture>
-    <figcaption><a href="{{ include.caption_url | relative_url }}">{{ include.caption | escape }}</a></figcaption>
+    <figcaption>{% if include.caption_url %}<a href="{{ include.caption_url | relative_url }}">{{ include.caption | escape }}</a>{% else %}{{ include.caption | escape }}{% endif %}</figcaption>
   </figure>
   <div class="home-cover-text">
     <h1 class="home-cover-title" id="home-cover-title">{{ t.subtitle | escape }}</h1>

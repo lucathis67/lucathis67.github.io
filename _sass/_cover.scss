@@ -53,6 +53,7 @@ html:has(.home-cover) {
 .home-cover-photo figcaption {
   display: none;
   margin-top: 10px;
+  color: var(--color-linen-ink);
   text-align: right;
   font-family: var(--font-body);
   font-size: 0.9rem;
@@ -230,3 +231,18 @@ html:has(.home-cover) {
   }
 }
 
+
+// « Voir tous les reportages », under the strip of cards, on phones only:
+// wider screens have the link at the end of the row above the cards
+// (3 December 2026, Lucas's decision).
+.home-une .une-more {
+  display: none;
+}
+@include bp.mobile {
+  .home-une .une-more {
+    display: block;
+    margin: 24px 0 0;
+    padding: 0 var(--gutter-mobile);
+    text-align: center;
+  }
+}
