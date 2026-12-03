@@ -8,7 +8,7 @@
 // wider screens, the italic lede and the invitation to write. The page runs
 // the full width of the window, past the central column, and sits right
 // under the header: its linen edge is the header's bottom line (the header
-// draws no rule of its own until the cover photograph has scrolled past it,
+// draws no rule of its own until the cover's lower linen edge has scrolled past it,
 // `is-at-cover`, script.js). On landscape screens the whole cover fits the
 // first screen; on phones a vertical photograph takes over (the <picture>
 // in the include).
@@ -48,7 +48,10 @@ html:has(.home-cover) {
   object-fit: cover;
   object-position: 50% 40%;
 }
+// The caption is left out on phones, for a quieter first screen (Lucas's
+// decision, 3 December 2026); the story is in the cards below.
 .home-cover-photo figcaption {
+  display: none;
   margin-top: 10px;
   text-align: right;
   font-family: var(--font-body);
@@ -111,6 +114,7 @@ html:has(.home-cover) {
     aspect-ratio: 16 / 9;
   }
   .home-cover-photo figcaption {
+    display: block;
     position: absolute;
     right: 0;
     bottom: -32px;

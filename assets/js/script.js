@@ -244,12 +244,12 @@ function initializeHeaderRule() {
   if (!header) return;
   // Homepage cover (direction A, 3 December 2026): the cover's linen edge
   // marks the bottom of the header, which draws no rule of its own
-  // (`is-at-cover`, _cover.scss) until the cover photograph has scrolled
-  // past it.
-  const photo = document.querySelector(".home-cover-photo");
-  if (!photo) return;
+  // (`is-at-cover`, _cover.scss) until the whole cover, its lower linen
+  // edge included, has scrolled past it (Lucas's request, 3 December 2026).
+  const cover = document.querySelector(".home-cover");
+  if (!cover) return;
   const update = () => {
-    header.classList.toggle("is-at-cover", photo.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
+    header.classList.toggle("is-at-cover", cover.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom);
   };
   onScrollFrame(update);
   window.addEventListener("resize", update);

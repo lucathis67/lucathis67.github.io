@@ -63,8 +63,8 @@ html {
 // One fine rule on every page (3 December 2026, Lucas's decision): the
 // double rule of 28 November 2026, which closed into one once the page's
 // first rule slid beneath the header, is given up. On the homepage, the
-// cover's linen marks the header's edge until the cover photograph has
-// scrolled past (_cover.scss, `is-at-cover`, script.js).
+// cover's linen marks the header's edge until the cover's lower linen edge
+// has scrolled past (_cover.scss, `is-at-cover`, script.js).
 // `~` and not `+`: the small script that fixes the header sits between it and
 // main (_includes/header.html).
 .site-header[data-masthead].is-fixed ~ main {
