@@ -6,20 +6,25 @@ Ce fichier donne à Claude Code le contexte, l'analyse déjà faite et les règl
 
 ## 1. Règles de travail (prioritaires)
 
+### Branches de travail (décidé par Lucas le 3 décembre 2026)
+
+- Pour chaque tâche de développement, Lucas crée lui-même sur son Mac une branche `features/<nom-de-la-fonctionnalité>` (par exemple `features/prestations`), à partir de `main`.
+- Claude y travaille et itère avec Lucas sur cette branche, dans sa copie locale, et y commite par petits commits lisibles, signés du nom et de l'adresse de Lucas (voir « Session cloud reliée au Mac de Lucas »). Claude ne pousse pas, n'ouvre pas de PR et ne change pas de branche.
+- Lucas ouvre ensuite lui-même la PR `features/…` → `dev`, puis `dev` → `main`.
+
 ### En local (Claude Code sur le Mac de Lucas)
 
-- Ne jamais lancer `git commit`, `git push`, `git merge`, `git rebase` ni `git reset`. Lucas relit lui-même les `git diff` et commite lui-même. À la fin d'une tâche, laisser les modifications dans l'arbre de travail et lister les fichiers modifiés.
-- Ne pas faire non plus de `git add`, pour que `git diff` montre les changements sans manipulation.
-- Travailler sur la branche courante (`dev`). Ne pas changer de branche sans demander.
+- Travailler sur la branche `features/…` courante. Ne pas changer de branche sans demander.
+- Commiter sur cette branche comme indiqué ci-dessus ; ne jamais lancer `git push`, `git merge`, `git rebase` ni `git reset`.
 
 ### Dans une session cloud (Claude Code sur le web, projets claude.ai)
 
-- Lucas n'a pas d'arbre de travail à relire : travailler sur une branche `claude/…`, par petits commits lisibles, et ouvrir une pull request vers `dev` pour relecture.
+- Si la session peut atteindre le Mac de Lucas, travailler sur sa branche `features/…` (voir ci-dessus). Sinon seulement, travailler sur une branche `claude/…`, par petits commits lisibles, et ouvrir une pull request vers `dev` pour relecture.
 - Ne jamais pousser sur `main` ni sur `dev`, ne jamais fusionner une PR, pas de force push.
 
 ### Session cloud reliée au Mac de Lucas
 
-- Quand une session cloud travaille aussi dans la copie locale de Lucas (accès au dossier), y copier les fichiers modifiés sans commiter, sauf demande explicite de Lucas, et vérifier ensuite (somme de contrôle) que la copie locale contient bien la nouvelle version. Le terminal de cette copie n'a pas d'identité Git : si Lucas demande un commit, le signer de son nom et de son adresse habituels (`git -c user.name=… -c user.email=…`), sans modifier sa configuration.
+- Quand une session cloud travaille dans la copie locale de Lucas (accès au dossier), y copier les fichiers modifiés et vérifier ensuite (somme de contrôle) que la copie locale contient bien la nouvelle version, puis commiter sur la branche `features/…`. Le terminal de cette copie n'a pas d'identité Git : signer les commits du nom et de l'adresse habituels de Lucas (`git -c user.name=… -c user.email=…`, repris de son historique), sans modifier sa configuration. Les opérations Git y demandent l'autorisation de suppression (fichiers de verrou).
 
 ### Partout
 
@@ -48,7 +53,7 @@ Ce fichier donne à Claude Code le contexte, l'analyse déjà faite et les règl
 - Données : `_config.yml` (e-mail, Instagram), `_data/navigation.yml` (menu, une liste par langue), `_data/translations.yml` (textes d'interface par langue).
 - **Version anglaise** (retirée le 27 novembre 2026, rétablie le 28 novembre 2026 sur la branche `traduction`, mise à jour avec le contenu de ce jour-là ; anglais britannique, `en_GB`) : pages dans `en/` (`/en/`, `portfolio`, `services`, `about`, `contact`, `legal-notice`, `articles/…` avec des noms anglais), `lang: en` déduit du dossier (`defaults` de `_config.yml`). Chaque page anglaise porte le même `ref` que sa version française : le sélecteur FR / EN (`_includes/language-switch.html`, après le bouton Contact sur ordinateur, dans la bande de lin du menu mobile) et les liens `hreflang` (`head.html`, `sitemap.xml`) s'en servent. Textes d'interface et menu sous `fr` et `en` dans `_data/translations.yml` et `_data/navigation.yml`, avec les mêmes clés. **Toute modification d'un texte français est à reporter dans sa version anglaise**, et un nouvel article demande sa traduction (même `ref`, `date`, `publication_order`, champs d'album). Les mentions légales anglaises renvoient au texte français, qui fait foi. Voir la section « English version » du README.
 - Déploiement : `.github/workflows/pages.yml` construit les pushes sur `main` (et sur `migration/jekyll`, branche disparue, voir ci-dessous) et les pull requests **vers `main`**, et ne déploie que les pushes sur `main`. Une PR vers `dev` ne déclenche donc pas de build : construire en local pour vérifier.
-- Flux de branches observé : travail sur `dev` (ou `article/…`), puis PR `dev` → `main`.
+- Flux de branches (depuis le 3 décembre 2026, voir §1) : travail sur une branche `features/…` créée par Lucas, puis PR `features/…` → `dev`, puis `dev` → `main`.
 - Jekyll copie dans le site publié les fichiers `.md` placés à la racine, sauf s'ils sont listés dans `exclude` de `_config.yml`. `CLAUDE.md` et `PASSATION.md` y sont listés : faire de même pour tout nouveau document interne.
 - Le workflow cite encore l'ancienne branche `migration/jekyll`, qui n'existe plus (sans effet). Les outils à distance ne peuvent pas modifier ce fichier : Lucas doit remplacer lui-même `branches: [main, migration/jekyll]` par `branches: [main]` (ligne 5).
 

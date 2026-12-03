@@ -60,7 +60,7 @@ To inspect the page on an iPhone from the Mac: on the iPhone, Settings › Apps 
 
 GitHub Actions publishes the site (`.github/workflows/pages.yml`, Pages source: GitHub Actions). The workflow builds pushes to `main` and pull requests to `main`, and deploys only pushes to `main`: **whatever reaches `main` is online.** A pull request to `dev` triggers no build, so build locally to check it. (The workflow still lists the old `migration/jekyll` branch; it no longer exists, so the entry has no effect.) `CNAME` keeps the domain `www.lucathis.art`.
 
-Usual flow: work on `dev` or a topic branch (`article/…`), then a pull request from `dev` to `main`.
+Usual flow (since 3 December 2026): each development task gets its own branch, `features/<feature-name>`, created from `main` on Lucas's Mac. Work and commits happen there, then a pull request from `features/…` to `dev`, then from `dev` to `main`.
 
 ```sh
 git switch dev
