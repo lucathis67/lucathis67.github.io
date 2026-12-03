@@ -23,7 +23,7 @@ business:
     - { type: City, name: Saverne }
     - { type: AdministrativeArea, name: Bas-Rhin }
     - { type: AdministrativeArea, name: Alsace }
-  # Tarifs confirmés par Lucas (voir CLAUDE.md, §8) ; les mêmes que _data/offres.yml.
+  # Tarifs confirmés par Lucas (voir docs/offre.md) ; les mêmes que _data/offres.yml.
   offers:
     - { name: "Reportage de mariage : La nouvelle", price: 1100, url: /prestations.html }
     - { name: "Reportage de mariage : Le récit", price: 1600, url: /prestations.html }
@@ -37,6 +37,7 @@ exclude:
   - README.md
   - CLAUDE.md
   - PASSATION.md
+  - docs
   - work
   - scripts
   - templates

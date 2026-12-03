@@ -1,0 +1,84 @@
+# Histoire du site
+
+Ce qui a été essayé puis écarté, supprimé ou remplacé, les anciennes valeurs, et l'audit de départ. L'état actuel est dans les autres documents (index : [`CLAUDE.md`](../CLAUDE.md)). Avant de reproposer une idée, vérifier ici qu'elle n'a pas déjà été écartée par Lucas. Le code supprimé reste dans l'historique git.
+
+## Chronologie des grandes étapes
+
+- **24 novembre 2026** : convention des flèches (→ interne, ↗ externe).
+- **25 novembre 2026** : PR #28 (`dev` → `main`) de corrections ; passe de coquilles dans l'arbre local ; faits sur les prestations confirmés par Lucas ; nouvelle page Prestations intégrée ; l'accueil abandonne le carrousel Glide et ouvre sur la une du journal ; l'ancien en-tête d'accueil à liens partagés et bouton Contact (`.split-cta`) est supprimé.
+- **26 novembre 2026** : navigation à titre centré, en-tête fixe, typographie fine, rythme vertical.
+- **27 novembre 2026** : Portfolio en sommaire de magazine, images WebP, données structurées, favicon, lin, visionneuse « page d'album », référencement local ; version anglaise retirée.
+- **28 novembre 2026** : positionnement « couples et mariages » ; version anglaise rétablie (branche `traduction`) ; À propos et Contact refaits (PR #43) ; menu mobile papier ; polices des titres « hybrides » ; étiquettes et dates ; haut de page commun sur téléphone.
+- **2 décembre 2026** : règles « page d'album » communes à À propos et aux articles.
+- **3 décembre 2026** : accueil « couverture » (piste A), grille commune de douze colonnes, couleur secondaire, Prestations « Le fil de la journée » (piste B), nouveaux tarifs en trois formules, audit de cohérence (https://claude.ai/artifact/USqUiT5exXrEjuCS6sVFDN), flux de branches `features/…`, mémoire de Claude découpée en documents (`docs/`).
+
+## Pistes écartées par Lucas
+
+- **Portfolio** : une variante « mur » sur toute la largeur de la fenêtre (27 novembre 2026).
+- **Navigation** : le menu latéral et la disposition « en ligne » avec titre à gauche.
+- **En-tête** : l'amincir au défilement (scintillait sur iPhone, 28 novembre 2026) ; le double filet sous l'en-tête (28 novembre 2026, remplacé par un filet unique le 3 décembre 2026).
+- **Lin** (27-28 novembre 2026) : une bande de lin sous l'en-tête (remplacée par un filet), un cadre de lin sur la rangée des tarifs de Prestations (trop chargé), un cadre de lin autour de tout le menu mobile ; sur la page d'album, le filet au bord du papier et les coins en onglet (retirés le 28 novembre 2026 pour plus de sobriété).
+- **Couverture de l'accueil** : un cadre de lin autour de la photo seule (3 décembre 2026).
+- **Polices des titres** : « EB Garamond seule » et « Cormorant partout », comparées le 28 novembre 2026 à la version hybride retenue.
+- **Images** : un essai de compression WebP à 62 (jusqu'à 800 px) et 72 (au-delà), jugé trop dégradé à l'écran et annulé (27 novembre 2026) ; d'où la règle « jamais en dessous de 80 ».
+- **Menu mobile** : l'ancien fond charbon (28 novembre 2026).
+- **À propos et Contact** : l'ancien bandeau photo assombri avec le H1 imprimé dessus et le panneau qui le chevauchait (28 novembre 2026).
+
+## Code et éléments supprimés ou remplacés
+
+- **Accueil** : carrousel Glide et `.split-cta` (25 novembre 2026) ; l'ancien H1 `.home-title`, le sous-titre de l'en-tête et les filets sous l'introduction ne servent plus depuis le 3 décembre 2026 (code conservé, voir la charte). La rangée « À la une » est devenue « Portfolio » le 3 décembre 2026, la une étant désormais la couverture ; elle était masquée sur mobile depuis le 28 novembre 2026, avant le retour de l'étiquette et de la bande de cartes. Sur les cartes, le chapeau et le lien « Découvrir… » ont été retirés comme redondants avec le titre. Le lien « Voir les reportages → » de la couverture a été remplacé par « Lire leur histoire → » ; la légende de la couverture n'est plus un lien (3 décembre 2026).
+- **Portfolio** : filtres et lots (`archive.js`, `archive-entry.html`, `_archive.scss`) supprimés le 28 novembre 2026 ; le champ `accroche` du front matter, qui ne servait plus, retiré le 3 décembre 2026.
+- **Articles** : le fleuron de fin d'article, remplacé par les deux filets le 27 novembre 2026.
+- **Images** : les anciennes `-800.jpg` et `-1600.jpg` des couvertures supprimées le 27 novembre 2026.
+- **Visionneuse** : la galerie sombre (mur de bois, `$viewer-album`), les anciennes versions en lin (`_sauvegardes/`) et leurs textures (`wall-*.webp`) supprimées le 28 novembre 2026, à la demande de Lucas ; les options désactivées de `photo-viewer.js` (double page, page qui tourne lentement, passe-partout) retirées le même jour.
+- **À propos et Contact** : `_includes/profile-hero.html` supprimé le 28 novembre 2026 ; sur Contact, la ligne d'étiquette `.page-label` avec le lien « Prestations et tarifs → » et son filet supprimée le même jour, à la demande de Lucas.
+- **Prestations** (3 décembre 2026) : l'ancienne page laissait de grands vides ; la liste de repères de chaque formule est devenue un paragraphe « Après le mariage » ; les séances de fiançailles et de couple ne font plus qu'une offre.
+
+## Anciennes valeurs de l'offre
+
+- Mariage : 950 € pour 6 h, puis 100 € par heure supplémentaire (25 novembre 2026), remplacé le 3 décembre 2026 par les trois formules.
+- Séance de fiançailles ou de couple : 150 € jusqu'au 3 décembre 2026.
+- Livraison : 2 semaines pour les séances et 4 pour un mariage, jusqu'au 3 décembre 2026.
+
+## Version anglaise
+
+Retirée le 27 novembre 2026, rétablie le 28 novembre 2026 sur la branche `traduction`, mise à jour avec le contenu de ce jour-là.
+
+## Audit initial (consultant, 25 novembre 2026)
+
+Cette analyse repose sur le **texte** public des pages (structure, copie, alt). Le **rendu visuel** (couleurs, typographie, grille, rythme, mobile, performance perçue) n'avait **pas** encore été évalué. Plusieurs points ont été traités depuis (indiqués entre crochets).
+
+### Points forts
+- Positionnement lisible dès la page d'accueil.
+- Voix très cohérente : chaleureuse, posée, première personne, vouvoiement.
+- Textes alternatifs des images exemplaires.
+- Titres d'articles en questions qui répondent à de vraies interrogations de futurs mariés.
+- Page Contact très bonne : elle dit quoi écrire (date, lieu, envies, hésitations) et lève la peur de ne pas savoir poser.
+- Idée forte du **portfolio en une de journal**, cohérente avec la promesse journalistique.
+- Le **reportage de la cathédrale** est l'article le plus abouti : narratif, descriptif, avec un paragraphe pratique sourcé. Il montre une aisance rare dans les mariages religieux traditionnels (créneau différenciant en Alsace, aujourd'hui sous-exploité).
+- Bases SEO saines (méta-descriptions, Open Graph, canoniques, sitemap).
+
+### Points faibles
+1. **Prestations** : aucun tarif, aucune formule, aucun délai, aucun déroulé. Une version avec prix « à partir de » est prête (annexe de `PASSATION.md`). [Traité : formules et prix, 3 décembre 2026.]
+2. **Contact** : e-mail seul. Pas de formulaire guidé, pas d'engagement de délai de réponse.
+3. **Aucune preuve sociale** : ni avis ni témoignage ni chiffre.
+4. **Peu de contenu** : 4 articles, dont 2 sur le même couple (Laure et Nicolas), soit 3 histoires de couple. Les archives proposent filtres par thème et chargement par lots pour un volume qui ne le justifie pas encore. [Filtres retirés le 28 novembre 2026.]
+5. **Le portfolio met en une un portrait de couple**, pas un reportage de mariage. Pour un visiteur qui cherche un photographe de mariage, l'ordre est inversé.
+6. **Aucun reportage de mariage complet** (préparatifs → cérémonie → vin d'honneur → soirée). Celui de la cathédrale ne couvre que la cérémonie.
+7. **« Portraits » a disparu** : `_config.yml` (description, pied de page) annonce « mariages, couples et portraits », les prestations n'offrent que mariage, fiançailles et couple. [Réglé en partie le 25 novembre 2026, voir `offre.md`.]
+8. **Formules qui se répètent** d'un article à l'autre (« Je crois profondément que… », « les photos prennent de la valeur avec les années », « vous reconnaître »).
+9. **Le même bloc d'invitation** (`contact-invitation.html`) est repris mot pour mot partout et ne s'adapte pas à l'article.
+10. **Le hero est un carrousel**, souvent peu regardé au-delà de la première image (il n'y a pas de défilement automatique). [Réglé le 25 novembre 2026 : l'accueil ouvre sur la une du journal, puis sur la couverture le 3 décembre 2026.]
+11. **Les articles de conseil ne sont pas du reportage** : les tons diffèrent (pédagogique vs narratif). À séparer ou à assumer.
+
+## Coquilles
+
+Corrigées par la PR #28 (`dev` → `main`, ouverte au 25 novembre 2026) : « un petit mot **de** ce que » dans le bloc d'invitation ; dans `prestations.html` « profondément », « lors d'une promenade », « ou un lieu » ; « célébrer » dans le portfolio. « donnaient à » était déjà juste.
+
+Corrigées le 25 novembre 2026 dans l'arbre de travail local, avec un scan complet du site (« séance de fiançailles », « arrière-plan », « portrait en pied », « par-dessus », « bulles de savon », « donnaient à », « regard : je suis », « rue du Moulin », minuscule après les deux-points du titre de Laure et Nicolas). Liste d'origine :
+- `articles/fiancailles-orangerie.html` : « suffisament » → suffisamment ; **« +1. » parasite** après « promenade à deux… » ; « couleurs des parc » → parcs ; « tout aussi important » → « tout aussi importante » (rapporté à « la décision »).
+- `articles/portraits-en-automne.html` : « Mathile » → Mathilde (2 alts) ; « Ginko » → Ginkgo (alt) ; « chercher a fabriquer » → « à fabriquer ».
+- `articles/mariage-laure-et-nicolas.html` : « ballustrade » → balustrade (alt).
+- `articles/mariage-cathedrale-strasbourg.html` : « receuillement » → recueillement (alt) ; « chefs-d'oeuvre » → chefs-d'œuvre ; « Choeur » → Chœur (alt).
+- `archives.html` : « étincellants » → étincelants.
+- Faire aussi un passage global (alts, méta-descriptions, `og:description`, `_config.yml`).

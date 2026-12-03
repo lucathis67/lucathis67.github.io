@@ -1,0 +1,60 @@
+# Technique et publication
+
+Comment le site est construit et publié, et les automatismes à connaître. Index : [`CLAUDE.md`](../CLAUDE.md) (le lancement et les vérifications y sont, §2). Le `README.md` fait foi pour les commandes, la structure, les conventions CSS, l'ajout d'un article, le visualiseur de photos et le référencement.
+
+## Jekyll
+
+- Jekyll 4.4 (`Gemfile`), sans thème gem : layouts dans `_layouts/` (`default`, `page`, `article`, `profile`), morceaux partagés dans `_includes/`, styles Sass dans `_sass/` compilés en `/assets/css/styles.css`, scripts dans `assets/js/`.
+- Le contenu des pages et des articles est du HTML écrit à la main, sans CMS. Les articles sont des pages ordinaires (`layout: article`) dans `articles/`, pas des posts Jekyll.
+- Données : `_config.yml` (e-mail, Instagram, informations de l'entreprise sous `business`), `_data/navigation.yml` (menu, une liste par langue), `_data/translations.yml` (textes d'interface par langue), `_data/offres.yml` (prix, voir [`offre.md`](offre.md)), `_data/etapes.yml` (déroulé « Comment ça se passe ? »).
+- Jekyll copie dans le site publié les fichiers `.md` placés à la racine, sauf s'ils sont listés dans `exclude` de `_config.yml`. `CLAUDE.md`, `PASSATION.md` et le dossier `docs/` (cette mémoire) y sont listés : faire de même pour tout nouveau document interne.
+
+## Publication
+
+- Dépôt : `lucathis67/lucathis67.github.io`.
+- Déploiement : `.github/workflows/pages.yml` construit les pushes sur `main` (et sur `migration/jekyll`, branche disparue) et les pull requests **vers `main`**, et ne déploie que les pushes sur `main`. Une PR vers `dev` ne déclenche donc pas de build : construire en local pour vérifier.
+- Flux de branches (depuis le 3 décembre 2026) : travail sur une branche `features/…` créée par Lucas, puis PR `features/…` → `dev`, puis `dev` → `main` (règles détaillées dans [`CLAUDE.md`](../CLAUDE.md), §1).
+- Le workflow cite encore l'ancienne branche `migration/jekyll`, qui n'existe plus (sans effet). Les outils à distance ne peuvent pas modifier ce fichier : Lucas doit remplacer lui-même `branches: [main, migration/jekyll]` par `branches: [main]` (ligne 5).
+
+## Version anglaise
+
+- Anglais britannique (`en_GB`). Pages dans `en/` (`/en/`, `portfolio`, `services`, `about`, `contact`, `legal-notice`, `articles/…` avec des noms anglais), `lang: en` déduit du dossier (`defaults` de `_config.yml`).
+- Chaque page anglaise porte le même `ref` que sa version française : le sélecteur FR / EN (`_includes/language-switch.html`, après le bouton Contact sur ordinateur, dans la bande de lin du menu mobile) et les liens `hreflang` (`head.html`, `sitemap.xml`) s'en servent.
+- Textes d'interface et menu sous `fr` et `en` dans `_data/translations.yml` et `_data/navigation.yml`, avec les mêmes clés.
+- Un nouvel article demande sa traduction (même `ref`, `date`, `publication_order`, champs d'album).
+- Les mentions légales anglaises renvoient au texte français, qui fait foi. Voir la section « English version » du README.
+
+## Plugins de construction
+
+- `_plugins/typographie.rb` : typographie fine à la construction (voir [`ton.md`](ton.md)).
+- `_plugins/images-webp.rb` : ajoute `srcset` et `sizes` à chaque `<img>` (voir « Images »).
+- Redémarrer `jekyll serve` après une modification d'un plugin.
+
+## Images (27 novembre 2026)
+
+- Chaque JPEG de `images/` a ses versions WebP (`photo-800.webp`, `-1600`, `-2400`), faites par `scripts/vignettes.sh` (à lancer pour tout nouvel article ; nécessite `brew install webp`).
+- `_plugins/images-webp.rb` ajoute à la construction `srcset` et `sizes` à chaque `<img>` : on continue d'écrire `src="…jpg"`. Le JPEG reste la version de secours et l'image Open Graph.
+- La visionneuse ouvre le JPEG d'origine en pleine taille (pas de seconde compression pour le grand tirage) et précharge les photos voisines pour que le passage de l'une à l'autre soit immédiat.
+- **Qualité de compression WebP : jamais en dessous de 80** (règle de Lucas, 27 novembre 2026 ; voir l'essai écarté dans [`histoire.md`](histoire.md)).
+- Première photo de chaque page en `fetchpriority="high"`.
+- `images/` pèse environ 29 Mo : 51 JPEG, versions WebP et `srcset` sur toutes les pages depuis le 27 novembre 2026 (environ 75 % de poids d'images en moins).
+
+## Données structurées (27 novembre 2026)
+
+- `_includes/schema.html` (appelé par `head.html`) produit le JSON-LD de chaque page : site, entreprise (`ProfessionalService` à zone desservie, sans adresse publiée), Lucas (`Person`), reportage (`BlogPosting`) sur les articles, fil d'Ariane hors accueil et pages `noindex`.
+- Les informations de l'entreprise (nom, zones, tarifs) sont sous `business` dans `_config.yml` : les garder identiques à la future fiche Google Business Profile.
+- Chaque article porte `date:` (AAAA-MM-JJ, date de son premier commit ; son mois et son année s'affichent dans l'étiquette, voir [`charte-graphique.md`](charte-graphique.md), « Étiquettes et dates ») et peut recevoir `last_modified_at:` : repris dans le JSON-LD et en `<lastmod>` dans `sitemap.xml`. À renseigner pour tout nouvel article.
+- Page `404.html` en français (`noindex`).
+
+## Favicon (27 novembre 2026)
+
+« L » ivoire sur charbon en Cormorant Garamond (`favicon.ico`, `apple-touch-icon.png`, `site.webmanifest` à la racine, autres tailles dans `assets/icons/`, liens dans `head.html`).
+
+## Polices
+
+Polices auto-hébergées en TTF variables (environ 2,6 Mo) : un passage en WOFF2 allégerait nettement (priorité 9 de [`CLAUDE.md`](../CLAUDE.md)).
+
+## Points de synchronisation CSS / JavaScript
+
+- La limite mobile de 800 px (`_sass/_breakpoints.scss`) doit rester alignée avec `assets/js/photo-viewer.js`.
+- Celle de 1200 px (menu à bouton) avec `NAV_HAMBURGER_QUERY` dans `assets/js/script.js`.
