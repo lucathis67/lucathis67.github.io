@@ -11,54 +11,54 @@
 fr:
   moments: [Préparatifs, Cérémonie, Vin d’honneur, Soirée]
   moments_label: Moments de la journée
-  wedding_from: "1 100 €"
+  wedding_from: "1 000 €"
   session_price: "150 €"
   collections:
-    - name: La cérémonie
+    - name: La nouvelle
       hours: environ 6 h
-      price: "1 100 €"
+      price: "1 000 €"
       from: 2
       to: 3
       covers: La cérémonie, les photos officielles et le vin d’honneur.
-    - name: La journée
+    - name: Le récit
       hours: environ 10 h
       included: séance de fiançailles incluse
-      price: "1 500 €"
+      price: "1 400 €"
       from: 1
       to: 4
       partial: true
-      covers: Des préparatifs au début de la soirée, avec une séance de fiançailles avant le jour J.
-    - name: Le récit complet
+      covers: Des préparatifs au début de la soirée, avec une séance de fiançailles offerte avant le jour J.
+    - name: Le roman
       hours: environ 12 h
       included: séance de fiançailles incluse
-      price: "1 700 €"
+      price: "1 600 €"
       from: 1
       to: 4
-      covers: Des préparatifs jusqu’à la soirée, avec une séance de fiançailles avant le jour J.
+      covers: Des préparatifs jusqu’à la soirée, avec une séance de fiançailles offerte avant le jour J.
 en:
   moments: [Getting ready, Ceremony, Drinks reception, Evening]
   moments_label: Moments of the day
-  wedding_from: "€1,100"
+  wedding_from: "€1,000"
   session_price: "€150"
   collections:
-    - name: The ceremony
+    - name: The storiette
       hours: about 6 h
-      price: "€1,100"
+      price: "€1,000"
       from: 2
       to: 3
       covers: The ceremony, the formal photos and the drinks reception.
-    - name: The day
+    - name: The story
       hours: about 10 h
       included: engagement session included
-      price: "€1,500"
+      price: "€1,400"
       from: 1
       to: 4
       partial: true
-      covers: From getting ready to the start of the evening, with an engagement session before the big day.
-    - name: The whole story
+      covers: From getting ready to the start of the evening, with a free engagement session before the big day.
+    - name: The novel
       hours: about 12 h
       included: engagement session included
-      price: "€1,700"
+      price: "€1,600"
       from: 1
       to: 4
-      covers: From getting ready into the evening, with an engagement session before the big day.
+      covers: From getting ready into the evening, with a free engagement session before the big day.
