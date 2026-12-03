@@ -366,3 +366,55 @@ a.button-link.button-link-quiet:hover {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+// Wedding collections (proposal, 3 December 2026): three named offers,
+// listed like the overview at the top of the page, between the story and
+// "Ce qui est inclus".
+.service-collections {
+  margin: 28px 0 0;
+}
+.service-collections ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-default);
+}
+.service-collections li {
+  padding: 14px 0;
+  border-bottom: var(--border-default);
+}
+.service-collections li p {
+  margin: 0;
+}
+.service-collection-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 16px;
+}
+.service-collections .service-collection-head {
+  margin-bottom: 4px;
+}
+.service-collection-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--color-heading);
+}
+.service-collection-price {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+.service-collections .service-price-note {
+  margin: 1em 0 0.4em;
+}
+.service-collection-option {
+  margin: 0;
+  font-size: var(--text-size-small);
+}
