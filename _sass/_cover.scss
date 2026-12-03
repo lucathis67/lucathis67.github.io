@@ -3,14 +3,15 @@
 
 // Homepage cover (direction A, 3 December 2026, _includes/home-cover.html):
 // the first screen is the cover of an album. One photograph printed on the
-// site's paper, bound in linen (the shared linen.page mixin); under it, the
-// page's H1 in Cormorant Garamond and, beside it on wider screens, the
-// italic lede and the invitation to write. The page runs
+// site's paper, bound in linen (the shared linen.page mixin), with its
+// caption; under it, the page's H1 in Cormorant Garamond and, beside it on
+// wider screens, the italic lede and the invitation to write. The page runs
 // the full width of the window, past the central column, and sits right
 // under the header: its linen edge is the header's bottom line (the header
-// draws no rule of its own while the page rests at the top, `is-at-cover`,
-// script.js). On landscape screens the whole cover fits the first screen; on
-// phones a vertical photograph takes over (the <picture> in the include).
+// draws no rule of its own until the cover photograph has scrolled past it,
+// `is-at-cover`, script.js). On landscape screens the whole cover fits the
+// first screen; on phones a vertical photograph takes over (the <picture>
+// in the include).
 // Written mobile first.
 
 // The cover is as wide as the window (100vw); clip, not hidden, so that the
@@ -47,6 +48,26 @@ html:has(.home-cover) {
   object-fit: cover;
   object-position: 50% 40%;
 }
+.home-cover-photo figcaption {
+  margin-top: 10px;
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+.home-cover-photo figcaption a:link,
+.home-cover-photo figcaption a:visited {
+  color: var(--color-text);
+  text-decoration: none;
+  border: 0;
+}
+.home-cover-photo figcaption a:hover {
+  color: var(--color-heading);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .home-cover-text {
   display: grid;
   gap: 16px;
@@ -80,66 +101,55 @@ html:has(.home-cover) {
   margin-top: 22px;
 }
 
-// Wider screens (3 December 2026, Lucas's request): the linen frames the
-// photograph only, with a margin of paper between the two, and hangs from
-// the header (its top edge touches it), with some paper left on each side
-// of the window. The title, the lede and the invitation sit under the
-// frame, on the page's paper.
 @include bp.above-mobile {
   .home-cover {
-    border: 0;
-    background: none;
-    padding: 0 clamp(24px, 3vw, 48px);
-  }
-  .home-cover-photo {
     @include linen.page(14px);
-    box-sizing: border-box;
-    border-top-width: 14px;
-    padding: 24px;
+    padding: 28px 28px 0;
   }
   .home-cover-photo img {
     height: auto;
     aspect-ratio: 16 / 9;
   }
+  .home-cover-photo figcaption {
+    position: absolute;
+    right: 0;
+    bottom: -32px;
+    margin: 0;
+  }
   // The title and the lede line up with the central column of the page
-  // (1200 px), like the header's links, while the frame runs wider.
+  // (1200 px), like the header's links, while the photograph runs wider.
   .home-cover-text {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     align-items: end;
     gap: 56px;
-    padding: 48px max(0px, (100% - var(--layout-max-width)) / 2) 0;
+    padding: 54px max(10px, (100% - var(--layout-max-width)) / 2) 30px;
   }
   .home-cover .home-cover-title {
-    font-size: clamp(2.6rem, 4.2vw, 4rem);
+    font-size: clamp(2.6rem, 4.4vw, 4.2rem);
   }
 }
 
 // Landscape screens wider than a phone (laptops, desktops, tablets held
-// sideways): the frame, the title, the lede and the invitation all fit the
-// first screen; the photograph is cropped to whatever height is left once
-// the text is placed. Tablets held upright keep the 16:9 photograph.
+// sideways): the whole cover fits the first screen, the photograph taking
+// whatever height is left once the header and the title are placed. Tablets
+// held upright keep the 16:9 photograph.
 @media screen and (width > 800px) and (orientation: landscape) {
   .home-cover {
     height: calc(100svh - var(--masthead-height, 72px));
     min-height: 600px;
     max-height: 1100px;
-    padding-bottom: clamp(28px, 4svh, 44px);
   }
   .home-cover-photo {
     flex: 1 1 0;
   }
-  // Placed over the paper inside the frame, so that the photograph takes the
-  // height the flex layout gives it instead of its own.
+  // Placed over the whole figure, so that the photograph takes the height
+  // the flex layout gives it instead of its own.
   .home-cover-photo img {
     position: absolute;
-    inset: 24px;
-    width: calc(100% - 48px);
-    height: calc(100% - 48px);
+    inset: 0;
+    height: 100%;
     aspect-ratio: auto;
     object-position: 60% 38%;
-  }
-  .home-cover-text {
-    padding-top: clamp(36px, 5svh, 56px);
   }
 }
 
