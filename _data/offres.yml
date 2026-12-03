@@ -11,54 +11,54 @@
 fr:
   moments: [Préparatifs, Cérémonie, Vin d’honneur, Soirée]
   moments_label: Moments de la journée
-  wedding_from: "1 000 €"
+  wedding_from: "1 100 €"
   session_price: "150 €"
   collections:
     - name: La nouvelle
       hours: environ 6 h
-      price: "1 000 €"
+      price: "1 100 €"
       from: 2
       to: 3
-      covers: La cérémonie, les photos officielles et le vin d’honneur.
+      covers: "Pour un mariage en petit comité ou un elopement : l’essentiel, au plus près de vous. La cérémonie, les photos officielles et le vin d’honneur."
     - name: Le récit
       hours: environ 10 h
-      included: séance de fiançailles incluse
-      price: "1 400 €"
-      from: 1
-      to: 4
-      partial: true
-      covers: Des préparatifs au début de la soirée, avec une séance de fiançailles offerte avant le jour J.
-    - name: Le roman
-      hours: environ 12 h
-      included: séance de fiançailles incluse
+      included: séance de fiançailles offerte
       price: "1 600 €"
       from: 1
       to: 4
-      covers: Des préparatifs jusqu’à la soirée, avec une séance de fiançailles offerte avant le jour J.
+      partial: true
+      covers: Votre journée racontée des préparatifs jusqu’au dîner, avec une séance de fiançailles avant le jour J. La formule que je conseille au plus grand nombre.
+    - name: Le roman
+      hours: environ 12 h
+      included: séance de fiançailles offerte, album en lin inclus
+      price: "2 000 €"
+      from: 1
+      to: 4
+      covers: Toute votre histoire, des préparatifs jusqu’à la pièce montée et l’ouverture du bal, et un album relié en lin pour la tenir entre vos mains.
 en:
   moments: [Getting ready, Ceremony, Drinks reception, Evening]
   moments_label: Moments of the day
-  wedding_from: "€1,000"
+  wedding_from: "€1,100"
   session_price: "€150"
   collections:
     - name: The storiette
       hours: about 6 h
-      price: "€1,000"
+      price: "€1,100"
       from: 2
       to: 3
-      covers: The ceremony, the formal photos and the drinks reception.
+      covers: "For a small wedding or an elopement: the essentials, up close. The ceremony, the formal photos and the drinks reception."
     - name: The story
       hours: about 10 h
-      included: engagement session included
-      price: "€1,400"
-      from: 1
-      to: 4
-      partial: true
-      covers: From getting ready to the start of the evening, with a free engagement session before the big day.
-    - name: The novel
-      hours: about 12 h
-      included: engagement session included
+      included: free engagement session
       price: "€1,600"
       from: 1
       to: 4
-      covers: From getting ready into the evening, with a free engagement session before the big day.
+      partial: true
+      covers: Your day told from getting ready to dinner, with an engagement session before the big day. The collection I recommend to most couples.
+    - name: The novel
+      hours: about 12 h
+      included: free engagement session, linen album included
+      price: "€2,000"
+      from: 1
+      to: 4
+      covers: Your whole story, from getting ready to the cutting of the cake and the first dance, with a linen-bound album to hold it in your hands.
