@@ -32,15 +32,6 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
   </div>
   {%- comment -%} Les trois reportages qui suivent celui de la couverture, du plus récent au plus ancien, en photo verticale (3 décembre 2026, décidé par Lucas : la couverture montre le dernier reportage, ces cartes les trois suivants, sans doublon ; _sass/_cover.scss). {%- endcomment %}
   <div class="une-cards">
-      {% assign article = site.pages | where: 'url', '/en/articles/strasbourg-cathedral-wedding.html' | first %}
-      {% include article-card.html compact=true
-        image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
-        alt="Laure and Nicolas hold an order of service together."
-        width=800 height=1200 
-        category=article.category location=article.location
-        title=article.heading
-        url="/en/articles/strasbourg-cathedral-wedding.html"
-      %}
 
       {% assign article = site.pages | where: 'url', '/en/articles/orangerie-engagement-session.html' | first %}
       {% include article-card.html compact=true
@@ -50,6 +41,16 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
         category=article.category location=article.location
         title=article.heading
         url="/en/articles/orangerie-engagement-session.html"
+      %}
+
+      {% assign article = site.pages | where: 'url', '/en/articles/strasbourg-cathedral-wedding.html' | first %}
+      {% include article-card.html compact=true
+        image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
+        alt="Laure and Nicolas hold an order of service together."
+        width=800 height=1200 
+        category=article.category location=article.location
+        title=article.heading
+        url="/en/articles/strasbourg-cathedral-wedding.html"
       %}
 
       {% assign article = site.pages | where: 'url', '/en/articles/autumn-couple-session.html' | first %}

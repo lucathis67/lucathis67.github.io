@@ -33,16 +33,6 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
   </div>
   {%- comment -%} Les trois reportages qui suivent celui de la couverture, du plus récent au plus ancien, en photo verticale (3 décembre 2026, décidé par Lucas : la couverture montre le dernier reportage, ces cartes les trois suivants, sans doublon ; _sass/_cover.scss). {%- endcomment %}
   <div class="une-cards">
-      {% assign article = site.pages | where: 'url', '/articles/mariage-cathedrale-strasbourg.html' | first %}
-      {% include article-card.html compact=true
-        image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
-        alt="Laure et Nicolas tiennent ensemble un carnet de messe."
-        width=800 height=1200
-        category=article.category location=article.location
-        title=article.heading
-        url="/articles/mariage-cathedrale-strasbourg.html"
-      %}
-
       {% assign article = site.pages | where: 'url', '/articles/fiancailles-orangerie.html' | first %}
       {% include article-card.html compact=true
         image="/images/fiancailles-orangerie/fiancailles-orangerie-6.jpg"
@@ -51,6 +41,16 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
         category=article.category location=article.location
         title=article.heading
         url="/articles/fiancailles-orangerie.html"
+      %}
+
+      {% assign article = site.pages | where: 'url', '/articles/mariage-cathedrale-strasbourg.html' | first %}
+      {% include article-card.html compact=true
+        image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
+        alt="Laure et Nicolas tiennent ensemble un carnet de messe."
+        width=800 height=1200
+        category=article.category location=article.location
+        title=article.heading
+        url="/articles/mariage-cathedrale-strasbourg.html"
       %}
 
       {% assign article = site.pages | where: 'url', '/articles/portraits-en-automne.html' | first %}
