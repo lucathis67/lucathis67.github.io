@@ -16,7 +16,7 @@
   <ol class="day-collections">
     {%- for c in o.collections %}
     <li class="day-collection{% if c.partial %} is-partial{% endif %}" style="--from: {{ c.from }}; --to: {{ c.to | plus: 1 }};">
-      <p class="day-collection-name">{{ c.name }}<small>{{ c.hours }}{% if c.included and include.compact != true %} · {{ c.included }}{% endif %}</small></p>
+      <p class="day-collection-name">{{ c.name }}<small>{{ c.hours }}</small>{% if c.included and include.compact != true %}<small>{{ c.included }}</small>{% endif %}</p>
       <p class="day-collection-covers{% if include.compact %} visually-hidden{% endif %}">{{ c.covers }}</p>
       <span class="day-track" aria-hidden="true"><span class="day-bar"></span></span>
       <p class="day-collection-price">{{ c.price }}</p>

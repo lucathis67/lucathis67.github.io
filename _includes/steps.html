@@ -1,0 +1,13 @@
+{%- comment -%}
+  Le déroulé en quatre étapes (_data/etapes.yml), le même sur Prestations
+  (.service-steps, en colonnes) et sur Contact (.contact-steps, en lignes).
+{%- endcomment -%}
+{%- assign steps = site.data.etapes[page.lang] | default: site.data.etapes.fr -%}
+<ol class="steps">
+  {%- for step in steps %}
+  <li>
+    <h3>{{ step.title }}</h3>
+    <p>{{ step.text }}</p>
+  </li>
+  {%- endfor %}
+</ol>
