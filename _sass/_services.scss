@@ -226,6 +226,89 @@
   margin-top: 2px;
 }
 
+// Wide layout: name, then the four moments, then the price, on one line.
+// It depends on the width the timeline has, not on the window's (container
+// queries, 7 December 2026): on the homepage the timeline shares the row with
+// a photograph, and on tablets its four moments got too narrow for their
+// names, which ran into one another ("PréparatifsCérémonie"). Below the
+// threshold, the timeline keeps the phone layout (name and price, then the
+// bar), whatever the window. Thresholds: about 100px for each moment, plus the
+// name and price columns.
+.day-timeline {
+  container: day-full / inline-size;
+}
+.day-timeline-compact {
+  container-name: day-compact;
+}
+.day-axis span {
+  -webkit-hyphens: none;
+  hyphens: none;
+  text-wrap: balance;
+}
+@mixin day-timeline-wide {
+  .day-axis,
+  .day-collection {
+    grid-template-columns: 270px repeat(4, minmax(0, 1fr)) 130px;
+    column-gap: 0;
+  }
+  .day-axis {
+    padding-bottom: 10px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: center;
+    color: var(--color-heading);
+  }
+  .day-axis span:first-child {
+    grid-column: 2;
+  }
+  .day-collection {
+    align-items: center;
+    padding: 18px 0;
+  }
+  .day-collection-name {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.3rem;
+  }
+  .day-collection-covers {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 250px;
+  }
+  .day-track {
+    grid-column: 2 / 6;
+    grid-row: 1;
+    margin: 0;
+    column-gap: 0;
+  }
+  .day-collection-price {
+    grid-column: 6;
+    font-size: 1.6rem;
+    text-align: right;
+  }
+  .day-collection:nth-child(2) {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}
+@container day-full (width > 840px) {
+  @include day-timeline-wide;
+}
+@container day-compact (width > 660px) {
+  @include day-timeline-wide;
+  .day-timeline-compact .day-axis,
+  .day-timeline-compact .day-collection {
+    grid-template-columns: 170px repeat(4, minmax(0, 1fr)) 100px;
+  }
+  .day-timeline-compact .day-collection-price {
+    font-size: 1.4rem;
+  }
+}
+
 // The contact button leads, filled; the reportage follows as an outlined
 // button (27 November 2026). Across the site, a filled button means contact.
 // Link to a wedding story, set like the session links (3 Dec 2026, Lucas).
@@ -414,62 +497,6 @@
     margin: var(--space-section) 0;
   }
 
-  // Timeline: name, then the four moments, then the price, on one line.
-  .day-axis,
-  .day-collection {
-    grid-template-columns: 270px repeat(4, minmax(0, 1fr)) 130px;
-    column-gap: 0;
-  }
-  .day-axis {
-    padding-bottom: 10px;
-    font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-    text-align: center;
-    color: var(--color-heading);
-  }
-  .day-axis span:first-child {
-    grid-column: 2;
-  }
-  .day-collection {
-    align-items: center;
-    padding: 18px 0;
-  }
-  .day-collection-name {
-    grid-column: 1;
-    grid-row: 1;
-    font-size: 1.3rem;
-  }
-  .day-collection-covers {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    max-width: 250px;
-  }
-  .day-track {
-    grid-column: 2 / 6;
-    grid-row: 1;
-    margin: 0;
-    column-gap: 0;
-  }
-  .day-collection-price {
-    grid-column: 6;
-    font-size: 1.6rem;
-    text-align: right;
-  }
-  .day-collection:nth-child(2) {
-    margin-inline: -16px;
-    padding-inline: 16px;
-  }
-  .day-timeline-compact .day-axis,
-  .day-timeline-compact .day-collection {
-    grid-template-columns: 170px repeat(4, minmax(0, 1fr)) 100px;
-  }
-  .day-timeline-compact .day-collection-price {
-    font-size: 1.4rem;
-  }
   .service-actions {
     flex-direction: row;
     flex-wrap: wrap;
