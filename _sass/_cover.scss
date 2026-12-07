@@ -162,6 +162,45 @@ html:has(.home-cover) {
     aspect-ratio: auto;
     object-position: 60% 38%;
   }
+  // The photograph takes the whole page, linen and white margin kept
+  // (7 December 2026, Lucas's idea, option A of the hero study): on wide but
+  // short screens (a 13-inch laptop in full screen) the title under the
+  // photograph left it a thin strip. The title, the lede and the two links
+  // now sit on a card of the site's paper laid on the photograph, like a
+  // label on a print, in its lower left corner, lined up with the central
+  // column; `text_side="right"` in the include moves it to the right, for a
+  // photograph whose calm corner is on that side. Room is kept under the
+  // photograph for the caption.
+  .home-cover {
+    padding: 28px 28px 48px;
+  }
+  .home-cover-text {
+    position: absolute;
+    z-index: 1;
+    bottom: 76px;
+    left: max(56px, (100% - var(--layout-max-width)) / 2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: min(21rem, 40%);
+    padding: 28px 30px 26px;
+    background: color-mix(in srgb, var(--color-background) 90%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 2px rgb(41 35 31 / 8%);
+  }
+  .home-cover-text-right .home-cover-text {
+    right: max(56px, (100% - var(--layout-max-width)) / 2);
+    left: auto;
+  }
+  .home-cover .home-cover-title {
+    font-size: clamp(1.9rem, 2.5vw, 2.6rem);
+  }
+  .home-cover .home-lede {
+    font-size: 1.05rem;
+  }
+  .home-cover-actions {
+    margin-top: 16px;
+  }
 }
 
 // "À la une" after the cover (3 December 2026, Lucas's request): the three
