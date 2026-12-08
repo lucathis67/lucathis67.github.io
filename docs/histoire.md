@@ -12,6 +12,7 @@ Ce qui a été essayé puis écarté, supprimé ou remplacé, les anciennes vale
 - **2 décembre 2026** : règles « page d'album » communes à À propos et aux articles.
 - **3 décembre 2026** : accueil « couverture » (piste A), grille commune de douze colonnes, couleur secondaire, Prestations « Le fil de la journée » (piste B), nouveaux tarifs en trois formules, audit de cohérence (https://claude.ai/artifact/USqUiT5exXrEjuCS6sVFDN), flux de branches `features/…`, mémoire de Claude découpée en documents (`docs/`).
 - **7 décembre 2026** : couverture de l'accueil en photo pleine hauteur avec carton de texte sur les écrans en paysage (option A, idée de Lucas) ; frise des formules en requêtes de conteneur.
+- **8 décembre 2026** : retour à l'ordre « mariages et couples » partout (FR et EN), à la demande de Lucas. Du 28 novembre au 8 décembre, le site disait « couples et mariages » : Lucas avait plus de séances de couple à publier et espérait que ces couples le choisiraient ensuite pour leur mariage.
 
 ## Pistes écartées par Lucas
 
