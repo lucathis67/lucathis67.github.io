@@ -9,6 +9,7 @@ L'état actuel du design, ses règles et leurs raisons. Index : [`CLAUDE.md`](..
 - Fond ivoire `#f8f6f1` avec texture papier, titres `#3d3630`, texte `#6a6056`. Utiliser les variables de `_sass/_tokens.scss`, pas de couleurs en dur.
 - Points de rupture du contenu : mobile jusqu'à 800 px, tablette jusqu'à 1400 px, desktop au-delà (`_sass/_breakpoints.scss`). La limite de 800 px doit rester alignée avec `assets/js/photo-viewer.js`, celle de 1200 px (menu à bouton) avec `NAV_HAMBURGER_QUERY` dans `assets/js/script.js`.
 - Flèches des liens : → pour les liens internes, ↗ uniquement pour les liens externes (Instagram) (24 novembre 2026). Aucune flèche sur les boutons pleins (3 décembre 2026).
+- Liens dans le texte courant des articles (9 décembre 2026, `_sass/_editorial.scss`) : ni bordure ni flèche, la couleur des titres sur un soulignement fin couleur lin foncé (`--color-linen-ink`), proche des lettres, qui fonce au survol. Le lien porte sur des mots de la phrase plutôt que sur une parenthèse. Le lien officiel seul sur sa ligne de l'encadré pratique (`.article-practical`) garde le style habituel.
 
 ## Structure du site
 
