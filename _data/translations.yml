@@ -14,7 +14,7 @@ fr:
   description: "Photographe de mariages et de couples à Strasbourg et partout en Alsace."
   og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Orangerie."
   # Sous-titre de l’en-tête (H1 de l’accueil).
-  subtitle: Photographe de mariages & couples à Strasbourg
+  subtitle: Photographe de mariages et couples à Strasbourg
   nav_label: Navigation principale
   # Premier lien de chaque page, visible seulement au clavier.
   skip_link: Aller au contenu
