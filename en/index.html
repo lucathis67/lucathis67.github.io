@@ -1,8 +1,8 @@
 ---
 layout: default
 ref: accueil
-title: "Couple and wedding photographer in Strasbourg | Lucas Mathis Art"
-description: "Couple, engagement and wedding photographer in Strasbourg and throughout Alsace, France. Browse the latest stories by Lucas Mathis Art."
+title: "Wedding and couple photographer in Strasbourg | Lucas Mathis Art"
+description: "Wedding, couple and engagement photographer in Strasbourg and throughout Alsace, France. Browse the latest stories by Lucas Mathis Art."
 permalink: /en/
 main_class: landing-page
 home_cover: true
@@ -12,15 +12,15 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
 {%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
 {%- comment -%} English homepage: same layout as index.html (see the comments there). {%- endcomment %}
 {% include home-cover.html
-  image="/images/mariage-laure-et-nicolas/laure-nicolas-13.jpg"
-  image_alt="Laure and Nicolas look at the camera, holding a bouquet of dried flowers."
-  image_width=2400 image_height=1350
-  image_mobile="/images/mariage-laure-et-nicolas/laure-nicolas-15.jpg"
-  caption="Laure and Nicolas on their wedding day, in Strasbourg"
+  image="/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-28.jpg"
+  image_alt="Julie and Adrien: a wedding at Notre-Dame du Schauenberg."
+  image_width=2400 image_height=1600
+  image_mobile="/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-3.jpg"
+  caption="Julie and Adrien: a wedding at Notre-Dame du Schauenberg"
   lede="Love stories photographed with a discreet & caring approach."
   cta="Write to Lucas"
   more="Read their story"
-  more_url="/en/articles/laure-and-nicolas-wedding.html"
+  more_url="/en/articles/notre-dame-du-schauenberg-wedding.html"
 %}
 
 <section class="home-une" id="a-la-une" aria-labelledby="home-une-title">
@@ -32,6 +32,15 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
   </div>
   {%- comment -%} Les trois reportages qui suivent celui de la couverture, du plus récent au plus ancien, en photo verticale (3 décembre 2026, décidé par Lucas : la couverture montre le dernier reportage, ces cartes les trois suivants, sans doublon ; _sass/_cover.scss). {%- endcomment %}
   <div class="une-cards">
+      {% assign article = site.pages | where: 'url', '/en/articles/laure-and-nicolas-wedding.html' | first %}
+      {% include article-card.html compact=true
+        image="/images/mariage-laure-et-nicolas/laure-nicolas-14.jpg"
+        alt="Laure and Nicolas, leaning on a stone balustrade, look at each other."
+        width=800 height=1200
+        category=article.category location=article.location
+        title=article.heading
+        url="/en/articles/laure-and-nicolas-wedding.html"
+      %}
 
       {% assign article = site.pages | where: 'url', '/en/articles/orangerie-engagement-session.html' | first %}
       {% include article-card.html compact=true
@@ -52,16 +61,6 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
         title=article.heading
         url="/en/articles/strasbourg-cathedral-wedding.html"
       %}
-
-      {% assign article = site.pages | where: 'url', '/en/articles/autumn-couple-session.html' | first %}
-      {% include article-card.html compact=true
-        image="/images/portraits-en-automne/article-1-248.jpg"
-        alt="Portrait of Mathilde and Tanguy embracing and facing the camera against a yellow autumn background."
-        width=800 height=1200
-        category=article.category location=article.location
-        title=article.heading
-        url="/en/articles/autumn-couple-session.html"
-      %}
   </div>
   <p class="une-more"><a class="text-link" href="{{ '/en/portfolio.html' | relative_url }}">See all the stories <span aria-hidden="true">→</span></a></p>
 </section>
@@ -71,7 +70,7 @@ og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
   <img src="{{ '/images/infos/infos-1-261.jpg' | relative_url }}" alt="Portrait of Lucas Mathis." width="800" height="1200" loading="lazy">
   <div>
     <h2 class="section-title" id="landing-about-title">Hello, I’m Lucas!</h2>
-    <p>Based near Strasbourg, I’m a couple and wedding photographer working throughout Alsace. I love photographing the bonds between people in love: bringing out their very own way of looking at each other, listening to each other, touching each other.</p>
+    <p>Based near Strasbourg, I’m a wedding and couple photographer working throughout Alsace. I love photographing the bonds between people in love: bringing out their very own way of looking at each other, listening to each other, touching each other.</p>
     <p>Before a wedding or a session, I take the time to get to know you. During a shoot, I watch for the moments you are expecting and for the ones that arrive unannounced. I photograph as if I were writing a story in which you can truly recognise yourselves.</p>
     <a class="text-link" href="{{ '/en/about.html' | relative_url }}">Find out a little more about me <span aria-hidden="true">→</span></a>
   </div>

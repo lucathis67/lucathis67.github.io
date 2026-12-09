@@ -34,6 +34,7 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 
 - Chaque JPEG de `images/` a ses versions WebP (`photo-800.webp`, `-1600`, `-2400`), faites par `scripts/vignettes.sh` (à lancer pour tout nouvel article ; nécessite `brew install webp`).
 - `_plugins/images-webp.rb` ajoute à la construction `srcset` et `sizes` à chaque `<img>` : on continue d'écrire `src="…jpg"`. Le JPEG reste la version de secours et l'image Open Graph.
+- Le `src` des pages publiées pointe vers le JPEG d'origine, en pleine taille (vérifié le 9 décembre 2026). Pour que Google Images et Discover montrent les photos en grand, et non en vignette floue, `_includes/head.html` écrit `<meta name="robots" content="max-image-preview:large">` sur toutes les pages, sauf celles qui ont leur propre `robots` (`noindex`). Google recommande des images d'au moins 1200 px de large : 22 JPEG d'origine ne font que 800 px de large (photos verticales surtout) et sont à remplacer par des exports plus grands.
 - La visionneuse ouvre le JPEG d'origine en pleine taille (pas de seconde compression pour le grand tirage) et précharge les photos voisines pour que le passage de l'une à l'autre soit immédiat.
 - **Qualité de compression WebP : jamais en dessous de 80** (règle de Lucas, 27 novembre 2026 ; voir l'essai écarté dans [`histoire.md`](histoire.md)).
 - Première photo de chaque page en `fetchpriority="high"`.

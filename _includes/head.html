@@ -12,7 +12,8 @@
 <meta name="theme-color" content="#fcfbf8">
 <title>{{ meta_title | escape }}</title>
 <meta name="description" content="{{ meta_description | escape }}">
-{% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
+{% comment %} Robots : page.robots si la page en donne un (noindex…), sinon max-image-preview:large, qui autorise Google à montrer les photos en grand dans Google Images et Discover, au lieu d'une vignette (9 décembre 2026). {% endcomment %}
+<meta name="robots" content="{{ page.robots | default: 'max-image-preview:large' | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {% comment %} Versions de la page dans chaque langue (même `ref` dans le front matter), le français servant de version par défaut. {% endcomment %}
 {% if page.ref %}{% assign translations = site.pages | where: 'ref', page.ref | sort: 'lang' | reverse %}{% if translations.size > 1 %}{% for translation in translations %}<link rel="alternate" hreflang="{{ translation.lang | escape }}" href="{{ translation.url | absolute_url }}">

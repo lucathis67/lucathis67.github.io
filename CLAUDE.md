@@ -1,6 +1,6 @@
 # CLAUDE.md — Site de Lucas Mathis Art (lucathis.art)
 
-Site vitrine de Lucas Mathis, photographe de couples et de mariages en Alsace (Lucas habite entre Saverne et Strasbourg). Jekyll 4.4 sur GitHub Pages, domaine `www.lucathis.art`. Tout le contenu est en français, avec une version anglaise dans `en/`.
+Site vitrine de Lucas Mathis, photographe de mariages et de couples en Alsace (Lucas habite entre Saverne et Strasbourg). Jekyll 4.4 sur GitHub Pages, domaine `www.lucathis.art`. Tout le contenu est en français, avec une version anglaise dans `en/`.
 
 Ce fichier est l'**index** de la mémoire de Claude sur le projet : les règles de travail, puis des liens vers les documents détaillés rangés dans `docs/`. Le lire en entier, puis lire les documents utiles à la tâche, avant toute modification. Le `README.md` documente déjà les commandes, la structure, les conventions CSS, l'ajout d'un article, le visualiseur de photos et le référencement : il fait foi, ne pas le dupliquer. La suite du travail prévu est décrite dans `PASSATION.md`.
 
