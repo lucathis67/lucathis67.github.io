@@ -161,7 +161,7 @@ To feature a new story: it goes in the cover (photograph, caption, `more_url`), 
 
 **The About excerpt and the services row** are plain HTML further down in `index.html`. The services row shows a wedding photograph and the price menu (`{% include price-menu.html home=true %}`): the wedding collections, then the sessions. Prices and the italic lines under each collection come from `_data/offres.yml`.
 
-**Prices** live in one place, `_data/offres.yml` (French and English): the wedding collections (name, hours, price, the moments of the day each one covers) and the session price. Prestations, the homepage services row and their English versions read them from there. When a price changes, change it there and in `business.offers` of `_config.yml` (structured data), and in the meta descriptions of `prestations.html` and `en/services.html`.
+**Prices** live in one place, `_data/offres.yml` (French and English): the wedding collections (name, hours, price, the moments each one covers, what is included, its description) and the session lines. Prestations, the homepage services row and their English versions read them from there. When a price changes, change it there and in `business.offers` of `_config.yml` (structured data), and in the meta descriptions of `prestations.html` and `en/services.html`.
 
 ### Articles
 
@@ -270,7 +270,7 @@ Write its body in HTML below the closing `---`, add its English twin in `en/` wi
 | `_sass/_album.scss` | Album pages: openings, chapters, photo plates (À propos and articles) |
 | `_sass/_article-navigation.scss` | Previous and next stories |
 | `_sass/_portfolio.scss` | Portfolio |
-| `_sass/_services.scss` | Prestations (chapters, price menu, steps, FAQ; the old day timeline is unused since 10 Dec 2026) |
+| `_sass/_services.scss` | Prestations (chapter title pages, chapters, price menu, steps, FAQ) |
 | `_sass/_profile.scss` | Contact |
 | `_sass/_page-top.scss` | Page tops on phones, italic introductions |
 | `_sass/_closing.scss` | Contact invitation and footer |

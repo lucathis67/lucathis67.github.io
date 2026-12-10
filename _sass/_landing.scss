@@ -130,8 +130,8 @@
   }
 }
 // Services row (3 December 2026, direction B of the offer audit): a wedding
-// photograph, then the short version of the day timeline
-// (_includes/day-timeline.html compact=true) and the session price.
+// photograph, then the price menu (_includes/price-menu.html home=true,
+// 10 December 2026).
 .home-services {
   padding: var(--space-section-inner) var(--gutter-mobile) 0;
 }
@@ -153,10 +153,6 @@
 .home-services .section-title {
   margin: 0 0 var(--space-heading-after);
   text-align: center;
-}
-.home-services-sessions {
-  margin: 16px 0 20px;
-  font-size: var(--text-size-small);
 }
 // The price menu (10 December 2026): air before the link to Prestations
 // (24px until Lucas found it tight, 10 Dec 2026). The menu's last row adds

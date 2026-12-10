@@ -85,26 +85,8 @@
   min-width: 0;
   padding-inline: var(--gutter-mobile);
 }
-.service-chapter-number {
-  margin: 0 0 var(--space-label);
-}
 .service-chapter .section-title {
   margin: 0 0 var(--space-heading-after);
-}
-.service-from {
-  margin: 1.4em 0 0;
-  font-family: var(--font-sans);
-  // The label's type (_base.scss .eyebrow), as every label (audit, 3 Dec 2026).
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  line-height: 1.7;
-  text-transform: uppercase;
-  color: var(--color-heading);
-}
-// Details after the session price, in the secondary colour (Lucas, 3 Dec 2026).
-.service-from-details {
-  color: var(--color-linen-ink);
 }
 // The two uses of a session: engagement and couple.
 // Separated by space alone, without rules (Lucas, 3 Dec 2026).
@@ -191,8 +173,7 @@
 // menu of a wedding dinner (_includes/price-menu.html). Centred; headings in
 // italics over the two-rule ornament; one collection per line, the price at
 // the end of a dotted leader; below, in italics, the hours, the moments and
-// what is included. It replaces the day timeline below (no longer included
-// anywhere; its rules are kept until Lucas decides to remove them).
+// what is included. It replaced the day timeline (removed on 10 Dec 2026).
 .price-menu {
   max-width: 480px;
   margin-inline: auto;
@@ -278,201 +259,6 @@
   }
   .price-menu-price {
     font-size: 1.45rem;
-  }
-}
-
-// ---------------------------------------------------------------- Timeline
-
-// Not used since 10 December 2026 (replaced by the price menu above); kept
-// for now, with _includes/day-timeline.html, until Lucas decides.
-
-// Phones: each collection on two lines (name and price, then its bar over
-// the four moments, named once above, in small capitals).
-.day-timeline {
-  text-align: left;
-}
-.day-axis,
-.day-track {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 3px;
-}
-.day-axis {
-  // The moments in italics at every width, as on wider screens (audit,
-  // 3 Dec 2026; small capitals on phones until then).
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--color-heading);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.2;
-  text-align: center;
-  color: var(--color-heading);
-}
-.day-collections {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.day-collection {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 12px;
-  align-items: baseline;
-  padding: 16px 0;
-  border-bottom: var(--border-default);
-}
-.day-collection p {
-  margin: 0;
-}
-.day-collection-name {
-  font-family: var(--font-display);
-  // Lighter, to match the finer rest of the site (Lucas, 3 Dec 2026).
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--color-heading);
-}
-.day-collection-name small {
-  display: block;
-  margin-top: 3px;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.13em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--color-linen-ink);
-}
-.day-collection .day-collection-covers {
-  grid-column: 1 / -1;
-  margin-top: 6px;
-  font-size: var(--text-size-small);
-  line-height: 1.5;
-}
-.day-collection-price {
-  grid-column: 2;
-  grid-row: 1;
-  font-family: var(--font-brand);
-  font-size: 1.4rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--color-heading);
-  white-space: nowrap;
-}
-.day-track {
-  grid-column: 1 / -1;
-  margin-top: 12px;
-}
-.day-bar {
-  grid-column: var(--from) / var(--to);
-  // A thin line rather than a band (Lucas, 3 Dec 2026; 8px until then).
-  height: 3px;
-  background: var(--color-heading);
-}
-// "The day" covers only the start of the evening: its bar fades out over
-// the last moment.
-.day-collection.is-partial .day-bar {
-  background: linear-gradient(to right, var(--color-heading) 82%, transparent);
-}
-// The middle collection is set off by a band of warm paper.
-.day-collection:nth-child(2) {
-  margin-inline: calc(-1 * var(--gutter-mobile));
-  padding-inline: var(--gutter-mobile);
-  border-top: var(--border-default);
-  background: var(--color-background-warm);
-}
-// The rule above the band belongs to the band, so that it runs as wide (Lucas, 3 Dec 2026).
-.day-collection:nth-child(1) {
-  border-bottom: 0;
-}
-
-// Homepage version: names, hours and prices only.
-.day-timeline-compact .day-collection-name small {
-  margin-top: 2px;
-}
-
-// Wide layout: name, then the four moments, then the price, on one line.
-// It depends on the width the timeline has, not on the window's (container
-// queries, 7 December 2026): on the homepage the timeline shares the row with
-// a photograph, and on tablets its four moments got too narrow for their
-// names, which ran into one another ("PréparatifsCérémonie"). Below the
-// threshold, the timeline keeps the phone layout (name and price, then the
-// bar), whatever the window. Thresholds: about 100px for each moment, plus the
-// name and price columns.
-.day-timeline {
-  container: day-full / inline-size;
-}
-.day-timeline-compact {
-  container-name: day-compact;
-}
-.day-axis span {
-  -webkit-hyphens: none;
-  hyphens: none;
-  text-wrap: balance;
-}
-@mixin day-timeline-wide {
-  .day-axis,
-  .day-collection {
-    grid-template-columns: 270px repeat(4, minmax(0, 1fr)) 130px;
-    column-gap: 0;
-  }
-  .day-axis {
-    padding-bottom: 10px;
-    font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-    text-align: center;
-    color: var(--color-heading);
-  }
-  .day-axis span:first-child {
-    grid-column: 2;
-  }
-  .day-collection {
-    align-items: center;
-    padding: 18px 0;
-  }
-  .day-collection-name {
-    grid-column: 1;
-    grid-row: 1;
-    font-size: 1.3rem;
-  }
-  .day-collection-covers {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    max-width: 250px;
-  }
-  .day-track {
-    grid-column: 2 / 6;
-    grid-row: 1;
-    margin: 0;
-    column-gap: 0;
-  }
-  .day-collection-price {
-    grid-column: 6;
-    font-size: 1.6rem;
-    text-align: right;
-  }
-  .day-collection:nth-child(2) {
-    margin-inline: -16px;
-    padding-inline: 16px;
-  }
-}
-@container day-full (width > 840px) {
-  @include day-timeline-wide;
-}
-@container day-compact (width > 660px) {
-  @include day-timeline-wide;
-  .day-timeline-compact .day-axis,
-  .day-timeline-compact .day-collection {
-    grid-template-columns: 170px repeat(4, minmax(0, 1fr)) 100px;
-  }
-  .day-timeline-compact .day-collection-price {
-    font-size: 1.4rem;
   }
 }
 
