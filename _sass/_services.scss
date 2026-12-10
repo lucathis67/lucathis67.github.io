@@ -44,8 +44,8 @@
   margin: 14px auto 0;
   color: var(--color-heading);
 }
-// The first chapter after the page's introduction; the second follows the
-// wedding plate, whose bottom margin already gives the section's space.
+// The first chapter after the page's introduction; the second follows
+// « Après le mariage », whose bottom margin already gives the section's space.
 .page-top-mark + .service-part {
   margin-top: var(--space-section);
 }
@@ -69,8 +69,7 @@
   row-gap: var(--space-5);
   scroll-margin-top: 16px;
 }
-.service-chapter + .service-day,
-.service-plate + .service-chapter {
+.service-chapter + .service-day {
   margin-top: 0;
 }
 .service-portrait {
@@ -136,8 +135,7 @@
 }
 .service-day-notes {
   margin-top: 18px;
-  // Centred, like the heading above and « Après le mariage » below (audit,
-  // 3 Dec 2026).
+  // Centred, like the heading above (audit, 3 Dec 2026).
   text-align: center;
 }
 .service-day-notes p {
@@ -150,21 +148,31 @@
 }
 
 // After the wedding: what every collection includes, told as a short paragraph
-// rather than a list of facts (Lucas, 3 Dec 2026).
+// rather than a list of facts (Lucas, 3 Dec 2026). Since 10 Dec 2026
+// (Lucas): set beside the photograph of the couple leaving the chapel, with
+// the contact button. Phones: the photograph edge to edge, then the text.
 .service-after {
-  max-width: var(--reading-width);
-  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-5);
+  margin: var(--space-block) 0 var(--space-section);
+}
+.service-after-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.service-after-text {
+  min-width: 0;
+  padding-inline: var(--gutter-mobile);
 }
 .service-after .eyebrow {
   margin: 0 0 var(--space-label);
 }
-.service-after p:last-child {
+.service-after-text > p:not(.eyebrow):not(.service-actions) {
   margin: 0;
-}
-
-// The plate between the two chapters (classes from _album.scss).
-.service-plate {
-  margin: var(--space-section) 0;
 }
 
 // ---------------------------------------------------------------- Price menu
@@ -443,14 +451,26 @@
   .service-day {
     padding-inline: 0;
   }
+  // On the shared grid: the photograph over the first six columns, the text
+  // from the eighth, centred on the photograph's height.
+  .service-after {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: center;
+  }
+  .service-after-photo {
+    grid-column: 1 / span 6;
+  }
+  .service-after-text {
+    grid-column: 8 / -1;
+    max-width: var(--reading-width);
+    padding-inline: 0;
+  }
   .service-day-notes {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px 24px;
-  }
-  .service-plate {
-    margin: var(--space-section) 0;
   }
 
   .service-actions {
