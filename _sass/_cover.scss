@@ -282,7 +282,7 @@ html:has(.home-cover) {
     padding: 18px 0 0;
   }
   .home-une .une-cards .story-copy .eyebrow {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-label);
   }
   .home-une .une-cards .article-title {
     font-size: var(--type-title-4);
@@ -299,7 +299,7 @@ html:has(.home-cover) {
 @include bp.mobile {
   .home-une .une-more {
     display: block;
-    margin: 24px 0 0;
+    margin: var(--space-link) 0 0;
     padding: 0 var(--gutter-mobile);
     text-align: center;
   }

@@ -11,7 +11,7 @@
   @include linen.page(10px);
 }
 .contact-invitation .eyebrow {
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-label);
 }
 .contact-invitation h2 {
   max-width: 24ch;
@@ -23,7 +23,7 @@
 }
 .contact-invitation > p:not(.eyebrow) {
   max-width: 58ch;
-  margin: 0 auto 32px;
+  margin: 0 auto var(--space-link);
 }
 a.button-link:link, a.button-link:visited, a.button-link:active {
   display: inline-flex;

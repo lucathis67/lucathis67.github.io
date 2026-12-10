@@ -67,6 +67,16 @@ a.text-link:hover {
 a.text-link:hover span {
   transform: translateX(0.3em);
 }
+// External links (10 December 2026, Lucas's idea): their ↗ moves the way it
+// points, up and to the right, instead of straight ahead. Every link that
+// opens a new tab: footer, Contact card, mobile menu, articles.
+a[target="_blank"] > span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 300ms ease;
+}
+a[target="_blank"]:hover > span[aria-hidden="true"] {
+  transform: translate(0.2em, -0.2em);
+}
 @media (prefers-reduced-motion: no-preference) {
   a.text-link:link, a.text-link:visited, a.text-link:active {
     transition: background-size 300ms ease, color 200ms ease;
@@ -76,8 +86,12 @@ a.text-link:hover span {
   .story-navigation-title, a.text-link span {
     transition: none;
   }
-  a.text-link:hover span {
+  a.text-link:hover span,
+  a[target="_blank"]:hover > span[aria-hidden="true"] {
     transform: none;
+  }
+  a[target="_blank"] > span[aria-hidden="true"] {
+    transition: none;
   }
 }
 

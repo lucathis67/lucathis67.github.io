@@ -8,9 +8,9 @@
 - **Objectif du site :** rassurer des futurs mariés et des couples, montrer un regard, et les amener à écrire à Lucas (conversion = premier e-mail).
 - Les futurs mariés consultent surtout sur téléphone : contrôler et concevoir **mobile d'abord**.
 
-## Positionnement (28 novembre 2026, décidé par Lucas)
+## Positionnement (8 décembre 2026, décidé par Lucas)
 
-« Photographe de couples et de mariages », dans cet ordre, partout (sous-titre, titres, méta-descriptions, données structurées, pied de page). Lucas a bien plus de séances de couple à publier, donc plus d'expérience à montrer ; il espère que certains de ces couples le choisiront ensuite pour leur mariage. Garder cet ordre dans tout nouveau texte.
+« Photographe de mariages et de couples », dans cet ordre, partout (sous-titre, titres, méta-descriptions, données structurées, pied de page, en français comme en anglais : « wedding and couple photographer »). Lucas a remis le mariage en premier le 8 décembre 2026, après l'avoir placé en second le 28 novembre (voir [`histoire.md`](histoire.md)). Garder cet ordre dans tout nouveau texte.
 
 Exception : sur Prestations, les offres restent dans l'ordre mariage, fiançailles, couple : le mariage reste l'offre principale (choix de Lucas).
 

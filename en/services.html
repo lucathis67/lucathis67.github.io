@@ -1,8 +1,8 @@
 ---
 layout: default
 ref: prestations
-title: "Services and prices: couple and wedding photography in Strasbourg | Lucas Mathis Art"
-description: "Couple and engagement sessions at €200, wedding photography in three collections from €1,100, in Strasbourg and across Alsace: what’s included and how it works."
+title: "Services and prices: wedding and couple photography in Strasbourg | Lucas Mathis Art"
+description: "Wedding photography in three collections from €1,100, couple and engagement sessions at €200, in Strasbourg and across Alsace: what’s included and how it works."
 permalink: /en/services.html
 main_class: services-page
 og_image: "/images/mariage-cathedrale/mariage-cathedrale-360.jpg"
@@ -15,25 +15,27 @@ og_image_alt: "Photograph of Laure and Nicolas’s wedding at Strasbourg Cathedr
 </div>
 <div class="album-mark page-top-mark">{% include ornament.html type="filets" %}</div>
 
-<section class="service-chapter" id="wedding" aria-labelledby="wedding-title">
-  <img class="service-portrait" src="{{ '/images/mariage-laure-et-nicolas/laure-nicolas-15.jpg' | relative_url }}" alt="The newlyweds kiss, holding a bouquet of dried flowers." width="800" height="1200" loading="lazy">
+{%- comment -%} Two twin chapters (10 December 2026, see prestations.html). {%- endcomment %}
+<section class="service-part" id="wedding" aria-labelledby="wedding-title">
+<header class="service-opener">
+  <p class="service-opener-number" aria-hidden="true">I</p>
+  <h2 class="service-opener-title" id="wedding-title">The wedding</h2>
+  {% include ornament.html %}
+</header>
+
+<div class="service-chapter">
+  <img class="service-portrait" src="{{ '/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-55.jpg' | relative_url }}" alt="Portrait of Julie resting her head on Adrien’s shoulder, holding the bouquet." width="1600" height="2400" loading="lazy">
   <div class="service-chapter-text">
-    <p class="eyebrow service-chapter-number">I <span>·</span> The wedding</p>
-    <h2 class="section-title" id="wedding-title">Wedding photography</h2>
+    <h3 class="section-title">Wedding photography</h3>
     <p>To me, wedding photography isn’t about a number of photographs: it’s the story of your day. There are the moments you expect, and all those that slip in between them: a gesture of the hand, an emotional glance among the guests, reunions, bursts of laughter. I photograph them as the pages of a single story, and I give you every good photograph, so that nothing of that story is missing.</p>
     <p>Before the big day, we decide together which moments you would like me to cover, from the ceremony alone to the whole day. On the day itself, I photograph what happens, without staging anything, so that you are free to enjoy your day. If you would like, we also plan a moment for just the two of you, away from the celebrations, for a few couple portraits.</p>
-    <p class="service-from">Three collections, from {{ site.data.offres.en.wedding_from }}</p>
-    <p class="service-story"><a class="text-link" href="{{ '/en/articles/strasbourg-cathedral-wedding.html' | relative_url }}">See a wedding story <span aria-hidden="true">→</span></a></p>
-    <p class="service-actions">
-      <a class="button-link" href="{{ '/en/contact.html' | relative_url }}">Check my availability</a>
-    </p>
+    <p class="service-story"><a class="text-link" href="{{ '/en/articles/notre-dame-du-schauenberg-wedding.html' | relative_url }}">See a wedding story <span aria-hidden="true">→</span></a></p>
   </div>
-</section>
+</div>
 
-<section class="service-day" aria-labelledby="day-title">
-  <p class="eyebrow">The course of the day</p>
-  <h2 class="section-title" id="day-title">Choose how much of your day I share</h2>
-  {% include day-timeline.html %}
+<div class="service-day">
+  <h3 class="section-title">Choose how much of your day I share</h3>
+  {% include price-menu.html part="mariage" %}
   <div class="service-day-notes">
     <p>Your day doesn’t fit any of these collections? Write to me, and together we’ll find the one that suits you.</p>
     {% comment %} Linen-bound album, hidden on 3 December 2026 until the first test prints (Lucas's decision). To bring it back, move the next line out of this comment (and do the same in prestations.html).
@@ -44,36 +46,50 @@ og_image_alt: "Photograph of Laure and Nicolas’s wedding at Strasbourg Cathedr
     <p class="eyebrow">After the wedding</p>
     <p>Within six weeks of your wedding, I give you every good photograph from the day, in colour and in black and white. They wait for you in a private, password-protected gallery, where you can download them in web size to share and in high resolution to print. With The novel, I also give you a linen-bound album.</p>
   </div>
-</section>
-
-<div class="photo-row album-plate service-plate">
-  <img src="{{ '/images/mariage-laure-et-nicolas/laure-nicolas-11.jpg' | relative_url }}" alt="Laure and Nicolas, in their wedding clothes, look in the same direction over the balustrade of the Palais Rohan." width="2400" height="1350" loading="lazy">
-  <img src="{{ '/images/mariage-cathedrale/mariage-cathedrale-365.jpg' | relative_url }}" alt="Laure and Nicolas stand at the chapel door, in front of a guard of honour of guests blowing soap bubbles." width="2400" height="1600" loading="lazy">
+  <p class="service-actions">
+    <a class="button-link" href="{{ '/en/contact.html' | relative_url }}">Check my availability</a>
+  </p>
 </div>
 
-<section class="service-chapter service-chapter-reverse" id="sessions" aria-labelledby="sessions-title">
+<div class="photo-row album-plate service-plate">
+  <img src="{{ '/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-15.jpg' | relative_url }}" alt="Julie and Adrien standing before the altar on their wedding day at the Notre-Dame du Schauenberg chapel." width="2400" height="1600" loading="lazy">
+  <img src="{{ '/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-28.jpg' | relative_url }}" alt="Julie and Adrien leave the Notre-Dame du Schauenberg chapel under a cheering line of tennis rackets." width="2400" height="1600" loading="lazy">
+</div>
+</section>
+
+<section class="service-part" id="sessions" aria-labelledby="sessions-title">
+<header class="service-opener">
+  <p class="service-opener-number" aria-hidden="true">II</p>
+  <h2 class="service-opener-title" id="sessions-title">Sessions</h2>
+  {% include ornament.html %}
+</header>
+
+<div class="service-chapter service-chapter-reverse">
   <img class="service-portrait" src="{{ '/images/fiancailles-orangerie/fiancailles-orangerie-6.jpg' | relative_url }}" alt="Julie, standing behind Adrien, wraps her arms around her fiancé’s neck." width="800" height="1200" loading="lazy">
   <div class="service-chapter-text">
-    <p class="eyebrow service-chapter-number">II <span>·</span> Sessions</p>
-    <h2 class="section-title" id="sessions-title">An hour together, on a stroll</h2>
+    <h3 class="section-title">An hour together, on a stroll</h3>
     <p>We choose a place and a time together, depending on your wishes and the season. You don’t need to know how to pose: I suggest a short walk together and invite you to move closer to each other, then I step back and let your conversations and gestures take over.</p>
-    <p class="service-from">{{ site.data.offres.en.session_price }} per session <span class="service-from-details">· about an hour · every good photograph · within three weeks</span></p>
     <div class="service-uses">
       <div id="engagement">
-        <h3>Engagement session</h3>
+        <h4>Engagement session</h4>
         <p>To celebrate your engagement, or to capture this very special time in your story. You can book it on its own; it is also included in “The story” and “The novel”. If I am going to be with you on the big day, it is also a chance for us to get to know each other before the celebrations.</p>
         <a class="text-link" href="{{ '/en/articles/orangerie-engagement-session.html' | relative_url }}">See an engagement session <span aria-hidden="true">→</span></a>
       </div>
       <div id="couple">
-        <h3>Couple session</h3>
+        <h4>Couple session</h4>
         <p>There is no need to wait for a big occasion to treat yourselves to beautiful photographs of the two of you. For yourselves or as a gift, along a path you love or in a neighbourhood that feels like home.</p>
         <a class="text-link" href="{{ '/en/articles/autumn-couple-session.html' | relative_url }}">See a couple session <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <p class="service-actions">
-      <a class="button-link" href="{{ '/en/contact.html' | relative_url }}">Check my availability</a>
-    </p>
   </div>
+</div>
+
+<div class="service-day">
+  {% include price-menu.html part="seances" %}
+  <p class="service-actions">
+    <a class="button-link" href="{{ '/en/contact.html' | relative_url }}">Check my availability</a>
+  </p>
+</div>
 </section>
 
 <section class="service-steps" aria-labelledby="steps-title">

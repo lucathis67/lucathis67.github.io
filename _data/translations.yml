@@ -11,10 +11,10 @@ fr:
   # Sélecteur FR / EN (_includes/language-switch.html).
   language_switch_label: Langue du site
   language_switch_link: "Version française"
-  description: "Photographe de couples et de mariages à Strasbourg et partout en Alsace."
+  description: "Photographe de mariages et de couples à Strasbourg et partout en Alsace."
   og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Orangerie."
   # Sous-titre de l’en-tête (H1 de l’accueil).
-  subtitle: Photographe de couples & mariages à Strasbourg
+  subtitle: Photographe de mariages et couples à Strasbourg
   nav_label: Navigation principale
   # Premier lien de chaque page, visible seulement au clavier.
   skip_link: Aller au contenu
@@ -24,7 +24,7 @@ fr:
   menu_close: Fermer le menu
   menu_dialog: Menu de navigation
   menu_mobile_nav: Navigation mobile
-  footer_text: "Photographe de couples et de mariages.<br>À Strasbourg et partout en Alsace."
+  footer_text: "Photographe de mariages et de couples.<br>À Strasbourg et partout en Alsace."
   footer_contact: Restons en contact
   legal_notice: Mentions légales
   legal_url: /mentions-legales.html
@@ -60,9 +60,9 @@ en:
   language_name: English
   language_switch_label: Site language
   language_switch_link: "English version"
-  description: "Couple and wedding photographer in Strasbourg and throughout Alsace, France."
+  description: "Wedding and couple photographer in Strasbourg and throughout Alsace, France."
   og_image_alt: "Julie and Adrien kiss on a bench in the Parc de l’Orangerie."
-  subtitle: Couple & wedding photographer in Strasbourg
+  subtitle: Wedding & couple photographer in Strasbourg
   nav_label: Main navigation
   skip_link: Skip to content
   new_tab: (opens in a new tab)
@@ -70,7 +70,7 @@ en:
   menu_close: Close the menu
   menu_dialog: Navigation menu
   menu_mobile_nav: Mobile navigation
-  footer_text: "Couple and wedding photographer.<br>In Strasbourg and throughout Alsace."
+  footer_text: "Wedding and couple photographer.<br>In Strasbourg and throughout Alsace."
   footer_contact: Keep in touch
   legal_notice: Legal notice
   legal_url: /en/legal-notice.html
