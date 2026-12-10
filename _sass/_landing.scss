@@ -21,7 +21,9 @@
 // the HTML so that, on phones, it sits above the portrait and announces the
 // new section (29 November 2026); on larger screens, the grid puts it back
 // above the title, the text staying centred against the portrait.
-.landing-about .eyebrow { margin: 0 0 8px; }
+.landing-about .eyebrow { margin: 0 0 var(--space-label); }
+// The closing link stands a little apart from the text (10 Dec 2026).
+.landing-about p:last-of-type { margin-bottom: var(--space-link); }
 @include bp.above-mobile {
   .landing-about {
     grid-template-rows: 1fr auto auto 1fr;
@@ -145,7 +147,7 @@
   min-width: 0;
 }
 .home-services .eyebrow {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-label);
   text-align: center;
 }
 .home-services .section-title {
@@ -157,14 +159,10 @@
   font-size: var(--text-size-small);
 }
 // The price menu (10 December 2026): air before the link to Prestations
-// (40px, 32px on phones; 24px until Lucas found it tight, 10 Dec 2026).
+// (24px until Lucas found it tight, 10 Dec 2026). The menu's last row adds
+// its own 16px.
 .home-services .price-menu {
-  margin-bottom: var(--space-8);
-}
-@include bp.mobile {
-  .home-services .price-menu {
-    margin-bottom: var(--space-7);
-  }
+  margin-bottom: var(--space-link);
 }
 .landing-page .landing-about {
   margin-top: var(--space-section);

@@ -46,7 +46,7 @@
   object-position: center 35%;
 }
 .contact-card .eyebrow {
-  margin: 24px 0 8px;
+  margin: 24px 0 var(--space-label);
 }
 .contact-facts {
   margin: 0;
@@ -96,7 +96,7 @@
 // What to mention in a first message (same bullets as Services).
 .contact-checklist {
   list-style: none;
-  margin: 0 0 1.6em;
+  margin: 0 0 var(--space-link);
   padding: 0;
 }
 .contact-checklist li {

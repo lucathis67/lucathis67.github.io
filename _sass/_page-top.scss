@@ -27,7 +27,7 @@
 // The label above the H1 (Portfolio, Prestations, Contact; À propos has its
 // own), at every width since 28 November 2026.
 .eyebrow.page-top-eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-label);
 }
 
 // The two rules under the lede exist on phones only.

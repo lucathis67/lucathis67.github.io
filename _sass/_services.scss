@@ -36,7 +36,7 @@
   padding-inline: var(--gutter-mobile);
 }
 .service-chapter-number {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-label);
 }
 .service-chapter .section-title {
   margin: 0 0 var(--space-heading-after);
@@ -68,9 +68,9 @@
   line-height: 1.25;
 }
 .service-uses p {
-  // 20px before the « Découvrir… » link (12px until Lucas found it tight,
+  // Before the « Découvrir… » link (12px until Lucas found it tight,
   // 10 Dec 2026).
-  margin: 0 0 20px;
+  margin: 0 0 var(--space-link);
 }
 
 // ---------------------------------------------------------------- The day
@@ -81,7 +81,7 @@
   text-align: center;
 }
 .service-day > .eyebrow {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-label);
 }
 .service-day > .section-title {
   margin: 0 0 var(--space-heading-after);
@@ -108,7 +108,7 @@
   margin: 40px auto 0;
 }
 .service-after .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-label);
 }
 .service-after p:last-child {
   margin: 0;
@@ -414,14 +414,17 @@
 // button (27 November 2026). Across the site, a filled button means contact.
 // Link to a wedding story, set like the session links (3 Dec 2026, Lucas).
 .service-story {
-  margin: 24px 0 0;
+  margin: var(--space-link) 0 0;
 }
 .service-actions {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 20px;
-  margin: 28px 0 0;
+  gap: var(--space-actions);
+  margin: var(--space-link) 0 0;
+}
+.service-story + .service-actions {
+  margin-top: var(--space-actions);
 }
 
 // How it works: four numbered steps.
@@ -487,7 +490,7 @@
 }
 .service-faq .section-title {
   margin-top: 0;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-heading-after);
 }
 .service-faq details {
   border-bottom: var(--border-default);
@@ -602,7 +605,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: var(--space-actions);
   }
 
   .service-steps {

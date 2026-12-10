@@ -83,6 +83,14 @@
   --space-block: 64px;
   --space-heading: 1.6em;
   --space-heading-after: 24px;
+  // Roles inside a block (10 December 2026, spacing audit approved by Lucas,
+  // https://claude.ai/artifact/29nt8gtVJaam1HviTuPyLq):
+  // - label: from a label (eyebrow, kicker, chapter number) to its title;
+  // - link: from the last text of a block to its closing link or button;
+  // - actions: between a link and a button, or two buttons.
+  --space-label: 12px;
+  --space-link: 32px;
+  --space-actions: 24px;
 
   // Every rem-based size follows this root size (106.25% = 17px by default).
   font-size: 106.25%;
@@ -118,6 +126,9 @@
     --space-section-inner: 40px;
     --space-block: 40px;
     --space-heading-after: 20px;
+    --space-label: 10px;
+    --space-link: 28px;
+    --space-actions: 20px;
   }
 }
 @include bp.tablet-only {

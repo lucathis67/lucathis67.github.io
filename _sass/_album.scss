@@ -24,7 +24,7 @@
 }
 .album-opening .eyebrow,
 .reportage-opening .eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-label);
 }
 .album-opening .page-title,
 .reportage-opening .page-title {
@@ -120,7 +120,7 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
 .album-chapter-number,
 #{$article-chapter}::before {
   display: block;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-label);
   text-align: center;
 }
 #{$article-chapter}::before {
