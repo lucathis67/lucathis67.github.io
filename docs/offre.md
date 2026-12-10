@@ -19,7 +19,7 @@ Les prestations de Lucas, ses prix et les faits qu'il a confirmés. **Seules inf
 
 - **Séances (fiançailles, couple) :** environ une heure.
 - **Volume :** une centaine de photos par heure de couverture, pour chaque offre. Ce chiffre n'est plus affiché (3 décembre 2026, décision de Lucas) : le site dit qu'il livre toutes les images réussies, et présente le mariage comme le récit de la journée plutôt qu'un nombre de photos.
-- **Livraison :** sous 3 semaines pour les séances (fiançailles, couple), sous 6 semaines pour un mariage (délais allongés par Lucas le 3 décembre 2026, pour promettre moins et livrer plus tôt). L'étape 4 de « Comment ça se passe ? » donne les deux délais. Galerie numérique privée protégée par mot de passe, liens de téléchargement en taille web et en haute résolution. Toujours en couleurs et en noir et blanc. Les clients utilisent les photos comme ils le veulent.
+- **Livraison :** sous 3 semaines pour les séances (fiançailles, couple), sous 6 semaines pour un mariage (délais allongés par Lucas le 3 décembre 2026, pour promettre moins et livrer plus tôt). L'étape 4 de « Comment ça se passe ? » donne les deux délais. Galerie numérique privée protégée par mot de passe, liens de téléchargement en taille web et en haute résolution. Couleurs ou noir et blanc : depuis le 10 décembre 2026, Lucas choisit lui-même quelles photos il livre en couleurs et lesquelles en noir et blanc ; le site ne promet plus de double version. Les clients utilisent les photos comme ils le veulent.
 - **Premier e-mail :** réponse sous 48 h.
 - **Faire connaissance :** un appel ou un échange par SMS ; pour un mariage, Lucas conseille une rencontre dans un café.
 - **Déplacements hors Alsace :** frais sur devis.
