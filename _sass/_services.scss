@@ -112,6 +112,18 @@
   margin-top: var(--space-heading);
   scroll-margin-top: 96px;
 }
+// Proximity (Lucas, 10 Dec 2026): each « Découvrir… » link must read as
+// part of its own paragraph, not of the next use. Close to its text (12px),
+// and clearly more air before the next use (48px, 40px on phones) than
+// between the paragraph and its link.
+.service-uses > div + div {
+  margin-top: var(--space-9);
+}
+@include bp.mobile {
+  .service-uses > div + div {
+    margin-top: var(--space-8);
+  }
+}
 .service-uses h4 {
   // An H4 since 10 December 2026 (the chapter title is now an H3): set as the
   // H3 it was.
@@ -122,9 +134,9 @@
   line-height: 1.25;
 }
 .service-uses p {
-  // Before the « Découvrir… » link (12px until Lucas found it tight,
-  // 10 Dec 2026).
-  margin: 0 0 var(--space-link);
+  // A link that belongs to its paragraph stays close to it: the exception to
+  // --space-link, which is for the closing link of a whole block.
+  margin: 0 0 12px;
 }
 
 // ---------------------------------------------------------------- The day
