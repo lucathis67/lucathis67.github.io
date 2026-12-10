@@ -3,19 +3,19 @@
 # (« Et ensuite ? », en lignes) par _includes/steps.html. Garder les mêmes
 # étapes dans les deux langues.
 fr:
-  - title: Un premier échange
-    text: "Vous m’écrivez, même si votre projet commence tout juste. Je vous réponds sous 48&nbsp;h."
   - title: Faire connaissance
-    text: "Au téléphone ou par SMS, nous parlons de votre histoire, du lieu, de ce que vous aimeriez garder en images. Pour un mariage, je vous propose volontiers de nous retrouver autour d’un café. C’est aussi le moment de poser toutes vos questions."
+    text: "Vous m’écrivez, même si votre projet commence tout juste : je vous réponds sous 48&nbsp;h. Puis, au téléphone ou par SMS, nous parlons de votre histoire, du lieu, de ce que vous aimeriez garder en images. Pour un mariage, je vous propose volontiers de nous retrouver autour d’un café. C’est aussi le moment de poser toutes vos questions."
+  - title: Réserver votre date
+    text: "Pour un mariage, je vous envoie un contrat : nous sommes engagés l’un envers l’autre dès sa signature et le versement d’un acompte de 30&nbsp;%. Le solde se règle après la remise de vos photos. Une séance se règle en une seule fois, à la réservation."
   - title: Le jour J, ou la séance
     text: "Je m’adapte à votre rythme et je reste discret. Pour une séance, tout commence par quelques pas ensemble, le temps que l’appareil s’efface."
   - title: Vos photographies
     text: "Vous les recevez sous trois semaines pour une séance, six pour un mariage, dans une galerie privée rien qu’à vous. Vous pouvez les télécharger en taille web comme en haute résolution, pour les partager, les imprimer ou les offrir : vous pouvez en faire ce que vous voulez."
 en:
-  - title: A first message
-    text: "You write to me, even if your plans are only just taking shape. I reply within 48 hours."
   - title: Getting to know each other
-    text: "By phone or text, we talk about your story, the place and what you would like to keep in pictures. For a wedding, I’m always happy to suggest meeting up over a coffee. It’s also a chance to ask any questions you may have."
+    text: "You write to me, even if your plans are only just taking shape: I reply within 48 hours. Then, by phone or text, we talk about your story, the place and what you would like to keep in pictures. For a wedding, I’m always happy to suggest meeting up over a coffee. It’s also a chance to ask any questions you may have."
+  - title: Booking your date
+    text: "For a wedding, I send you a contract: we are committed to each other as soon as it is signed and a 30% deposit is paid. The balance is due after your photos have been delivered. A session is paid in full when you book."
   - title: The big day, or the session
     text: "I adapt to your pace and stay discreet. For a session, everything begins with a few steps together, just long enough for the camera to fade into the background."
   - title: Your photographs
