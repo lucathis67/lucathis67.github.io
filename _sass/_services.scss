@@ -12,6 +12,56 @@
 
 // ---------------------------------------------------------------- Chapters
 
+// Two twin chapters (10 December 2026, direction A of the Prestations study,
+// chosen by Lucas): each offer (.service-part) opens on a title page, then
+// follows the same order: photograph and text, prices as a menu, button.
+.service-opener {
+  margin: 0 0 var(--space-section-inner);
+  padding-inline: var(--gutter-mobile);
+  text-align: center;
+  scroll-margin-top: 96px;
+}
+.service-opener-number {
+  margin: 0;
+  font-family: var(--font-brand);
+  font-size: 2.3rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-heading);
+}
+.service-opener-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-heading);
+}
+.service-opener .ornament {
+  display: block;
+  width: 90px;
+  margin: 14px auto 0;
+  color: var(--color-heading);
+}
+// The first chapter after the page's introduction; the second follows the
+// wedding plate, whose bottom margin already gives the section's space.
+.page-top-mark + .service-part {
+  margin-top: var(--space-section);
+}
+.service-day .service-actions {
+  justify-content: center;
+  margin-top: var(--space-link);
+}
+@include bp.above-mobile {
+  .service-opener-number {
+    font-size: 2.7rem;
+  }
+  .service-opener-title {
+    font-size: 2.1rem;
+  }
+}
+
 // Phones: the photograph edge to edge, then the text.
 .service-chapter {
   display: grid;
@@ -62,7 +112,11 @@
   margin-top: var(--space-heading);
   scroll-margin-top: 96px;
 }
-.service-uses h3 {
+.service-uses h4 {
+  // An H4 since 10 December 2026 (the chapter title is now an H3): set as the
+  // H3 it was.
+  font-family: var(--font-display);
+  color: var(--color-heading);
   margin: 0 0 6px;
   font-size: var(--type-title-4, 1.35rem);
   line-height: 1.25;

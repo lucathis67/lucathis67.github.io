@@ -8,7 +8,8 @@
 # formule (« environ 6 h, de la cérémonie au vin d’honneur ») ; `included`,
 # s'il existe, va sur une seconde ligne, avec une majuscule. `menu_wedding`,
 # `menu_sessions`, `session_name` et `session_line` : rubriques et ligne des
-# séances (cette ligne n'est affichée que sur l'accueil).
+# séances (cette ligne n'est affichée que sur l'accueil) ; `session_details` :
+# la ligne des séances sur Prestations (chapitre II).
 #
 # Ancienne frise (_includes/day-timeline.html, plus incluse nulle part depuis
 # le 10 décembre 2026) :
@@ -25,6 +26,7 @@ fr:
   menu_sessions: Les séances
   session_name: Fiançailles ou couple
   session_line: Environ une heure, en promenade
+  session_details: environ une heure, toutes les images réussies, livrées sous trois semaines
   collections:
     - name: La nouvelle
       hours: environ 6 h
@@ -59,6 +61,7 @@ en:
   menu_sessions: The sessions
   session_name: Engagement or couple
   session_line: About an hour, out on a walk
+  session_details: about an hour, every good photograph, delivered within three weeks
   collections:
     - name: The storiette
       hours: about 6 h

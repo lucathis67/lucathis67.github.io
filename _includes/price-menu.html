@@ -8,13 +8,21 @@
   frise « Le fil de la journée » (_includes/day-timeline.html), pour que le
   mot « mariage » soit écrit et que les séances soient au même rang.
   Données : _data/offres.yml.
-  Paramètre : home=true pour la rangée de l'accueil (sans les descriptions
-  `covers`, avec la rubrique des séances).
+  Paramètres :
+  - home=true : rangée de l'accueil, les deux rubriques avec leurs titres,
+    sans les descriptions `covers` ;
+  - part="mariage" ou part="seances" : un chapitre de Prestations (10 décembre
+    2026), sans titre de rubrique (la page de titre du chapitre le porte) ;
+    les formules de mariage avec leurs descriptions, ou la ligne des séances
+    (`session_details`).
 {%- endcomment -%}
 {%- assign o = site.data.offres[page.lang] | default: site.data.offres.fr -%}
 <div class="price-menu{% if include.home %} price-menu-home{% endif %}">
+  {%- unless include.part == "seances" %}
+  {%- if include.home %}
   <h3 class="price-menu-title">{{ o.menu_wedding }}</h3>
   {% include ornament.html %}
+  {%- endif %}
   <ul class="price-menu-list">
     {%- for c in o.collections %}
     <li>
@@ -26,6 +34,15 @@
     </li>
     {%- endfor %}
   </ul>
+  {%- endunless %}
+  {%- if include.part == "seances" %}
+  <ul class="price-menu-list">
+    <li>
+      <p class="price-menu-line"><span class="price-menu-name">{{ o.session_name }}</span><span class="price-menu-leader" aria-hidden="true"></span><span class="price-menu-price">{{ o.session_price }}</span></p>
+      <p class="price-menu-details">{{ o.session_details }}</p>
+    </li>
+  </ul>
+  {%- endif %}
   {%- if include.home %}
   <h3 class="price-menu-title">{{ o.menu_sessions }}</h3>
   {% include ornament.html %}
