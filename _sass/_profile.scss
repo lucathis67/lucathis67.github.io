@@ -7,8 +7,9 @@
 //   beside it), then a narrow reading column with photo plates between the
 //   chapters, opened and closed by the two editorial rules;
 // - Contact, "la une": the homepage's front page, a main column (two thirds)
-//   and a side column (one third) parted by a vertical rule, which holds the
-//   contact details. The guided form will come into the main column.
+//   and a side column (one third) with the portrait and the links
+//   (simplified on 10 December 2026, see below). The guided form will come
+//   into the main column.
 // Written mobile first; bp.above-mobile adds the wider layouts.
 
 // The album classes of À propos (album-*) live in _album.scss, shared with
@@ -34,53 +35,37 @@
   color: var(--color-heading);
 }
 
-// The side column: portrait, then the details at a glance, like a card.
+// The side column (10 December 2026, Lucas's choice, piste B "la une
+// épurée", inspired by vanessajoy.com/inquire): the portrait signed with his
+// first name, then three plain links. The old table of five facts under the
+// photo is gone (docs/histoire.md).
 .contact-card {
   margin-top: var(--space-section-inner);
   padding: 0 var(--gutter-mobile);
 }
 .contact-portrait {
   display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 35%;
 }
-.contact-card .eyebrow {
-  margin: 24px 0 8px;
+// The signature, as under the portrait on À propos: Cormorant italic.
+.contact-name {
+  margin: var(--space-label) 0 0;
+  font-family: var(--font-brand);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--color-heading);
 }
-.contact-facts {
-  margin: 0;
-}
-.contact-facts > div {
+.contact-links {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 10px 0;
-  border-top: var(--border-default);
-}
-.contact-facts > div:last-child {
-  border-bottom: var(--border-default);
-}
-.contact-facts dt {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--color-heading);
-  white-space: nowrap;
-}
-.contact-facts dd {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--text-size);
-  line-height: 1.4;
-  text-align: right;
-  color: var(--color-heading);
-}
-.contact-facts a:link, .contact-facts a:visited, .contact-facts a:active {
-  padding-bottom: 0.1em;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: var(--space-actions) 0 0;
 }
 
 .contact-body {
@@ -89,32 +74,14 @@
 .contact-body .section-title {
   margin-top: var(--space-section-inner);
 }
-.contact-action {
+.contact-message {
+  margin-top: var(--space-section-inner);
+}
+.contact-message p {
   margin: 0;
 }
-
-// What to mention in a first message (same bullets as Services).
-.contact-checklist {
-  list-style: none;
-  margin: 0 0 1.6em;
-  padding: 0;
-}
-.contact-checklist li {
-  position: relative;
-  padding: 4px 0 4px 1.1em;
-  font-family: var(--font-body);
-  font-size: var(--text-size);
-  line-height: 1.6;
-}
-.contact-checklist li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.95em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-border);
+.contact-message .contact-action {
+  margin-top: var(--space-link);
 }
 
 // After the first message: three short steps, numbered as on Services.
@@ -139,19 +106,32 @@
 }
 
 @include bp.mobile {
-  // On phones the details come right after the standfirst, as a card.
+  // On phones the card comes right after the standfirst: a small portrait,
+  // with the name and the links beside it, at its foot.
   .contact-card {
-    margin-top: var(--space-section-inner);
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+    column-gap: 20px;
   }
   .contact-portrait {
-    max-width: 480px;
+    grid-row: 1 / 4;
+  }
+  .contact-name {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+  .contact-links {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 12px;
   }
 }
 
 @include bp.above-mobile {
   // On the shared grid (_tokens.scss): eight columns for the text, four
-  // for the card, as wide as a story card on the homepage; the vertical
-  // rule runs in the middle of the gutter between them.
+  // for the card, as wide as a story card on the homepage.
   .contact-layout {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -174,20 +154,13 @@
     grid-row: 2;
     max-width: var(--reading-width);
   }
+  // Scrolls with the page (sticky tried on 10 December 2026, too
+  // distracting for Lucas); no vertical rule any more.
   .contact-card {
-    position: relative;
     grid-column: 9 / span 4;
     grid-row: 1 / 3;
-    align-self: stretch;
+    align-self: start;
     margin: 0;
-    padding: 24px 0 0;
-  }
-  .contact-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--grid-gutter) / -2);
-    border-left: var(--border-default);
+    padding: 40px 0 0;
   }
 }

@@ -43,7 +43,7 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 ## Données structurées (27 novembre 2026)
 
 - `_includes/schema.html` (appelé par `head.html`) produit le JSON-LD de chaque page : site, entreprise (`ProfessionalService` à zone desservie, sans adresse publiée), Lucas (`Person`), reportage (`BlogPosting`) sur les articles, fil d'Ariane hors accueil et pages `noindex`.
-- Les informations de l'entreprise (nom, zones, tarifs) sont sous `business` dans `_config.yml` : les garder identiques à la future fiche Google Business Profile.
+- Les informations de l'entreprise (nom, zones, tarifs) sont sous `business` dans `_config.yml` : les garder identiques à la future fiche Google Business Profile. Le Haut-Rhin a été ajouté aux zones le 10 décembre 2026 (reportages à Pfaffenheim et Illzach).
 - Chaque article porte `date:` (AAAA-MM-JJ, date de son premier commit ; son mois et son année s'affichent dans l'étiquette, voir [`charte-graphique.md`](charte-graphique.md), « Étiquettes et dates ») et peut recevoir `last_modified_at:` : repris dans le JSON-LD et en `<lastmod>` dans `sitemap.xml`. À renseigner pour tout nouvel article.
 - Page `404.html` en français (`noindex`).
 

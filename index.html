@@ -82,8 +82,7 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
   <div class="home-services-text">
     <p class="eyebrow">Prestations</p>
     <h2 class="section-title" id="home-services-title">Choisissez jusqu’où je vous accompagne</h2>
-    {% include day-timeline.html compact=true %}
-    <p class="home-services-sessions">Séances de fiançailles et de couple : {{ site.data.offres.fr.session_price | replace: " ", "&nbsp;" }}</p>
+    {% include price-menu.html home=true %}
     <a class="text-link" href="{{ '/prestations.html' | relative_url }}">Voir les formules et les tarifs <span aria-hidden="true">→</span></a>
   </div>
 </section>

@@ -8,7 +8,7 @@
 // EB Garamond is wider and darker than Cormorant at the same size: titles are
 // set about 10% smaller (font-size-adjust brings its x-height, 0.40 of the
 // size, down to 0.36) and one step lighter.
-$titles: "h1, h2:not(.eyebrow), h3:not(.service-included-title), summary, .brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .service-overview-name, .story-navigation-title, .photo-viewer-title, .photo-viewer-brand";
+$titles: "h1, h2:not(.eyebrow), h3:not(.service-included-title), .service-uses h4, summary, .brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .service-overview-name, .story-navigation-title, .photo-viewer-title, .photo-viewer-brand";
 
 html :is(#{$titles}) {
   font-size-adjust: 0.36;

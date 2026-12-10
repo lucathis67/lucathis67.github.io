@@ -15,25 +15,32 @@ og_image_alt: "Photographie du mariage de Laure et Nicolas à la cathédrale de 
 </div>
 <div class="album-mark page-top-mark">{% include ornament.html type="filets" %}</div>
 
-<section class="service-chapter" id="mariage" aria-labelledby="mariage-title">
-  <img class="service-portrait" src="{{ '/images/mariage-laure-et-nicolas/laure-nicolas-15.jpg' | relative_url }}" alt="Laure et Nicolas, en tenue de mariés, s’embrassent en tenant un bouquet de fleurs séchées." width="800" height="1200" loading="lazy">
+{%- comment -%}
+  Deux chapitres jumeaux (10 décembre 2026, piste A de l'étude
+  https://claude.ai/artifact/QCcgzptkJ2GWM2pZvmKmvV, choisie par Lucas) :
+  chaque offre s'ouvre par une page de titre (chiffre romain, nom, ornement),
+  puis suit le même ordre : photo et texte, tarif en menu, bouton.
+{%- endcomment %}
+<section class="service-part" id="mariage" aria-labelledby="mariage-title">
+<header class="service-opener">
+  <p class="service-opener-number" aria-hidden="true">I</p>
+  <h2 class="service-opener-title" id="mariage-title">Le mariage</h2>
+  {% include ornament.html %}
+</header>
+
+<div class="service-chapter">
+  <img class="service-portrait" src="{{ '/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-55.jpg' | relative_url }}" alt="Portrait de Julie qui repose sa tête sur l'épaule d'Adrien en tenant le bouquet." width="1600" height="2400" loading="lazy">
   <div class="service-chapter-text">
-    <p class="eyebrow service-chapter-number">I <span>·</span> Le mariage</p>
-    <h2 class="section-title" id="mariage-title">Reportage de mariage</h2>
+    <h3 class="section-title">Reportage de mariage</h3>
     <p>Pour moi, un reportage de mariage n’est pas un nombre de photographies : c’est le récit de votre journée. Il y a les moments attendus, et tous ceux qui se glissent entre eux : un geste de la main, un regard ému au milieu des invités, des retrouvailles, des éclats de rire. Je les photographie comme les pages d’une même histoire, et je vous livre toutes les images réussies, pour que rien de ce récit ne manque.</p>
     <p>Avant le jour J, nous choisissons ensemble les moments que vous souhaitez me confier, de la cérémonie seule à la journée entière. Le jour venu, je photographie ce qui se passe, sans mise en scène, pour vous laisser vivre votre journée. Si vous en avez envie, nous prévoyons aussi un moment à deux, à l’écart de la fête, pour quelques portraits de couple.</p>
-    <p class="service-from">Trois formules, à partir de {{ site.data.offres.fr.wedding_from | replace: " ", "&nbsp;" }}</p>
-    <p class="service-story"><a class="text-link" href="{{ '/articles/mariage-cathedrale-strasbourg.html' | relative_url }}">Découvrir un reportage de mariage <span aria-hidden="true">→</span></a></p>
-    <p class="service-actions">
-      <a class="button-link" href="{{ '/contact.html' | relative_url }}">Vérifier mes disponibilités</a>
-    </p>
+    <p class="service-story"><a class="text-link" href="{{ '/articles/mariage-notre-dame-schauenberg.html' | relative_url }}">Découvrir un reportage de mariage <span aria-hidden="true">→</span></a></p>
   </div>
-</section>
+</div>
 
-<section class="service-day" aria-labelledby="journee-title">
-  <p class="eyebrow">Le fil de la journée</p>
-  <h2 class="section-title" id="journee-title">Choisissez jusqu’où je vous accompagne</h2>
-  {% include day-timeline.html %}
+<div class="service-day">
+  <h3 class="section-title">Choisissez jusqu’où je vous accompagne</h3>
+  {% include price-menu.html part="mariage" %}
   <div class="service-day-notes">
     <p>Votre journée ne rentre dans aucune de ces formules ? Écrivez-moi, nous trouverons ensemble celle qui vous ressemble.</p>
     {% comment %} Album relié en lin, masqué le 3 décembre 2026 en attendant les premiers essais d’impression (décision de Lucas). Pour le rétablir, sortir la ligne suivante de ce commentaire (et faire de même dans en/services.html).
@@ -44,36 +51,50 @@ og_image_alt: "Photographie du mariage de Laure et Nicolas à la cathédrale de 
     <p class="eyebrow">Après le mariage</p>
     <p>Dans les six semaines qui suivent votre mariage, je vous confie toutes les images réussies de la journée, en couleurs et en noir et blanc. Elles vous attendent dans une galerie privée, protégée par un mot de passe : vous pouvez les télécharger en taille web pour les partager, et en haute résolution pour les imprimer. Avec Le roman, je vous remets aussi un album relié en lin.</p>
   </div>
-</section>
-
-<div class="photo-row album-plate service-plate">
-  <img src="{{ '/images/mariage-laure-et-nicolas/laure-nicolas-11.jpg' | relative_url }}" alt="Laure et Nicolas, en tenue de mariés, regardent dans la même direction par-dessus la balustrade du palais Rohan." width="2400" height="1350" loading="lazy">
-  <img src="{{ '/images/mariage-cathedrale/mariage-cathedrale-365.jpg' | relative_url }}" alt="Laure et Nicolas se tiennent à la sortie de la chapelle, devant la haie d’honneur des invités qui soufflent des bulles de savon." width="2400" height="1600" loading="lazy">
+  <p class="service-actions">
+    <a class="button-link" href="{{ '/contact.html' | relative_url }}">Vérifier mes disponibilités</a>
+  </p>
 </div>
 
-<section class="service-chapter service-chapter-reverse" id="seances" aria-labelledby="seances-title">
+<div class="photo-row album-plate service-plate">
+  <img src="{{ '/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-15.jpg' | relative_url }}" alt="Julie et Adrien, debout devant l'autel, le jour de leur mariage à la chapelle Notre-Dame du Schauenberg." width="2400" height="1600" loading="lazy">
+  <img src="{{ '/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-28.jpg' | relative_url }}" alt="Julie et Adrien ressortent de la chapelle Notre-Dame du Schauenberg, sous une haie d'honneur en raquettes de tennis." width="2400" height="1600" loading="lazy">
+</div>
+</section>
+
+<section class="service-part" id="seances" aria-labelledby="seances-title">
+<header class="service-opener">
+  <p class="service-opener-number" aria-hidden="true">II</p>
+  <h2 class="service-opener-title" id="seances-title">Les séances</h2>
+  {% include ornament.html %}
+</header>
+
+<div class="service-chapter service-chapter-reverse">
   <img class="service-portrait" src="{{ '/images/fiancailles-orangerie/fiancailles-orangerie-6.jpg' | relative_url }}" alt="Julie, debout derrière Adrien, passe ses bras autour du cou de son fiancé." width="800" height="1200" loading="lazy">
   <div class="service-chapter-text">
-    <p class="eyebrow service-chapter-number">II <span>·</span> Les séances</p>
-    <h2 class="section-title" id="seances-title">Une heure à deux, en promenade</h2>
+    <h3 class="section-title">Une heure à deux, en promenade</h3>
     <p>Nous choisissons ensemble un lieu et un moment, selon vos envies et la saison. Vous n’avez pas besoin de savoir poser : je vous propose de marcher un peu ensemble, de vous rapprocher, puis je laisse la place à vos échanges et à vos gestes.</p>
-    <p class="service-from">{{ site.data.offres.fr.session_price | replace: " ", "&nbsp;" }} la séance <span class="service-from-details">· environ une heure · toutes les images réussies · sous trois semaines</span></p>
     <div class="service-uses">
       <div id="fiancailles">
-        <h3>Séance de fiançailles</h3>
+        <h4>Séance de fiançailles</h4>
         <p>Pour marquer vos fiançailles ou garder une trace de votre histoire à cette période si particulière. Vous pouvez la réserver seule ; elle est aussi incluse dans « Le récit » et « Le roman ». Si je vous accompagne le jour J, c’est aussi l’occasion de faire connaissance avant la fête.</p>
         <a class="text-link" href="{{ '/articles/fiancailles-orangerie.html' | relative_url }}">Découvrir une séance de fiançailles <span aria-hidden="true">→</span></a>
       </div>
       <div id="couple">
-        <h3>Séance de couple</h3>
+        <h4>Séance de couple</h4>
         <p>Il n’est pas nécessaire d’attendre une grande occasion pour s’offrir de belles photographies à deux. Pour vous-mêmes ou pour faire un cadeau, sur un chemin que vous aimez ou dans un quartier où vous avez vos habitudes.</p>
         <a class="text-link" href="{{ '/articles/portraits-en-automne.html' | relative_url }}">Découvrir une séance de couple <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <p class="service-actions">
-      <a class="button-link" href="{{ '/contact.html' | relative_url }}">Vérifier mes disponibilités</a>
-    </p>
   </div>
+</div>
+
+<div class="service-day">
+  {% include price-menu.html part="seances" %}
+  <p class="service-actions">
+    <a class="button-link" href="{{ '/contact.html' | relative_url }}">Vérifier mes disponibilités</a>
+  </p>
+</div>
 </section>
 
 <section class="service-steps" aria-labelledby="steps-title">
