@@ -1,9 +1,17 @@
-# Formules de mariage et séances (3 décembre 2026, piste B « Le fil de la
-# journée », prix décidés par Lucas). Un seul endroit pour les prix : la page
-# Prestations, la rangée Prestations de l'accueil et leurs versions anglaises
-# les lisent ici (_includes/day-timeline.html). Garder les prix identiques à
-# `business.offers` de _config.yml (données structurées).
+# Formules de mariage et séances (3 décembre 2026, prix décidés par Lucas).
+# Un seul endroit pour les prix : la page Prestations, la rangée Prestations de
+# l'accueil et leurs versions anglaises les lisent ici, sous forme de carte
+# « Le menu » (_includes/price-menu.html, 10 décembre 2026). Garder les prix
+# identiques à `business.offers` de _config.yml (données structurées).
 #
+# Carte : `hours` puis `moments_text` forment la ligne en italique sous chaque
+# formule (« environ 6 h, de la cérémonie au vin d’honneur ») ; `included`,
+# s'il existe, va sur une seconde ligne, avec une majuscule. `menu_wedding`,
+# `menu_sessions`, `session_name` et `session_line` : rubriques et ligne des
+# séances (cette ligne n'est affichée que sur l'accueil).
+#
+# Ancienne frise (_includes/day-timeline.html, plus incluse nulle part depuis
+# le 10 décembre 2026) :
 # Chaque formule couvre des moments de la journée, numérotés de 1 à 4
 # (préparatifs, cérémonie, vin d'honneur, soirée) : `from` est le premier,
 # `to` le dernier. `partial: true` : le dernier moment n'est couvert qu'en
@@ -13,10 +21,15 @@ fr:
   moments_label: Moments de la journée
   wedding_from: "1 100 €"
   session_price: "200 €"
+  menu_wedding: Le mariage
+  menu_sessions: Les séances
+  session_name: Fiançailles ou couple
+  session_line: Environ une heure, en promenade
   collections:
     - name: La nouvelle
       hours: environ 6 h
       price: "1 100 €"
+      moments_text: de la cérémonie au vin d’honneur
       from: 2
       to: 3
       covers: "Pour un mariage en petit comité ou un elopement : l’essentiel, au plus près de vous. La cérémonie, les photos officielles et le vin d’honneur."
@@ -24,6 +37,7 @@ fr:
       hours: environ 10 h
       included: séance de fiançailles offerte
       price: "1 600 €"
+      moments_text: des préparatifs à l’ouverture du bal
       from: 1
       to: 4
       partial: true
@@ -32,6 +46,7 @@ fr:
       hours: environ 12 h
       included: séance de fiançailles offerte, album relié en lin
       price: "2 200 €"
+      moments_text: des préparatifs à la soirée dansante
       from: 1
       to: 4
       covers: Toute votre histoire, jusqu’à la soirée dansante, et un album relié en lin pour la tenir entre vos mains.
@@ -40,10 +55,15 @@ en:
   moments_label: Moments of the day
   wedding_from: "€1,100"
   session_price: "€200"
+  menu_wedding: The wedding
+  menu_sessions: The sessions
+  session_name: Engagement or couple
+  session_line: About an hour, out on a walk
   collections:
     - name: The storiette
       hours: about 6 h
       price: "€1,100"
+      moments_text: from the ceremony to the drinks reception
       from: 2
       to: 3
       covers: "For a small wedding or an elopement: the essentials, up close. The ceremony, the formal photos and the drinks reception."
@@ -51,6 +71,7 @@ en:
       hours: about 10 h
       included: free engagement session
       price: "€1,600"
+      moments_text: from getting ready to the first dance
       from: 1
       to: 4
       partial: true
@@ -59,6 +80,7 @@ en:
       hours: about 12 h
       included: free engagement session, linen-bound album
       price: "€2,200"
+      moments_text: from getting ready to the evening dancing
       from: 1
       to: 4
       covers: Your whole story, right through to the dancing, with a linen-bound album to hold it in your hands.

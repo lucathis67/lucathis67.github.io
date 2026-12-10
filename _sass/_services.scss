@@ -7,8 +7,8 @@
 // offer audit, chosen by Lucas): the page reads as an album in two chapters,
 // like À propos. Each chapter pairs a vertical photograph with its text, so
 // the photograph is as tall as the text and leaves no empty paper around it;
-// the wedding collections are read on the course of the day
-// (_includes/day-timeline.html, data in _data/offres.yml).
+// the wedding collections are set as a menu (« Le menu », 10 December 2026,
+// _includes/price-menu.html, data in _data/offres.yml).
 
 // ---------------------------------------------------------------- Chapters
 
@@ -117,7 +117,104 @@
   margin: var(--space-section) 0;
 }
 
+// ---------------------------------------------------------------- Price menu
+
+// « Le menu » (10 December 2026, chosen by Lucas): the prices set like the
+// menu of a wedding dinner (_includes/price-menu.html). Centred; headings in
+// italics over the two-rule ornament; one collection per line, the price at
+// the end of a dotted leader; below, in italics, the hours, the moments and
+// what is included. It replaces the day timeline below (no longer included
+// anywhere; its rules are kept until Lucas decides to remove them).
+.price-menu {
+  max-width: 480px;
+  margin-inline: auto;
+  text-align: center;
+}
+.price-menu-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-heading);
+}
+.price-menu .ornament {
+  display: block;
+  width: 90px;
+  margin: 8px auto 6px;
+  color: var(--color-heading);
+}
+.price-menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.price-menu-list + .price-menu-title {
+  margin-top: var(--space-5);
+}
+.price-menu-list li {
+  padding: 12px 0;
+}
+.price-menu-list p {
+  margin: 0;
+}
+.price-menu-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--color-heading);
+}
+.price-menu-leader {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--color-linen-ink);
+  transform: translateY(-0.25em);
+}
+.price-menu-price {
+  font-family: var(--font-brand);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.price-menu-details {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+.price-menu-list .price-menu-covers {
+  margin-top: 8px;
+  font-size: var(--text-size-small);
+  line-height: 1.5;
+}
+// On Prestations the descriptions need a little more width.
+.service-day .price-menu {
+  max-width: 600px;
+}
+.service-day .price-menu-list li {
+  padding: 14px 0;
+}
+@include bp.above-mobile {
+  .price-menu-line {
+    font-size: 1.3rem;
+  }
+  .price-menu-price {
+    font-size: 1.45rem;
+  }
+}
+
 // ---------------------------------------------------------------- Timeline
+
+// Not used since 10 December 2026 (replaced by the price menu above); kept
+// for now, with _includes/day-timeline.html, until Lucas decides.
 
 // Phones: each collection on two lines (name and price, then its bar over
 // the four moments, named once above, in small capitals).

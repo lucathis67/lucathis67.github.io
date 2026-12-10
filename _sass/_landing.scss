@@ -156,6 +156,10 @@
   margin: 16px 0 20px;
   font-size: var(--text-size-small);
 }
+// The price menu (10 December 2026): some air before the link to Prestations.
+.home-services .price-menu {
+  margin-bottom: var(--space-5);
+}
 .landing-page .landing-about {
   margin-top: var(--space-section);
 }
@@ -249,5 +253,12 @@
   .home-lede {
     padding-top: 32px;
     padding-bottom: 8px;
+  }
+}
+// Beside the photograph, the price menu starts at the left edge of the text
+// column, under the title, rather than floating in its middle (10 Dec 2026).
+@include bp.above-mobile {
+  .home-services .price-menu {
+    margin-inline: 0;
   }
 }

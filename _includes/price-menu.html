@@ -1,0 +1,39 @@
+{%- comment -%}
+  « Le menu » (10 décembre 2026, variante 3 du deuxième tour de l'étude
+  https://claude.ai/artifact/JLSAwfLp3PBtcAFA1WGUa6, choisie par Lucas) : les
+  tarifs présentés comme le menu d'un dîner de mariage. Rubriques en italique
+  (« Le mariage », « Les séances ») soulignées de l'ornement à deux filets ;
+  une formule par ligne, prix au bout d'une ligne de points ; dessous, en
+  italique, la durée, les moments couverts et ce qui est inclus. Remplace la
+  frise « Le fil de la journée » (_includes/day-timeline.html), pour que le
+  mot « mariage » soit écrit et que les séances soient au même rang.
+  Données : _data/offres.yml.
+  Paramètre : home=true pour la rangée de l'accueil (sans les descriptions
+  `covers`, avec la rubrique des séances).
+{%- endcomment -%}
+{%- assign o = site.data.offres[page.lang] | default: site.data.offres.fr -%}
+<div class="price-menu{% if include.home %} price-menu-home{% endif %}">
+  <h3 class="price-menu-title">{{ o.menu_wedding }}</h3>
+  {% include ornament.html %}
+  <ul class="price-menu-list">
+    {%- for c in o.collections %}
+    <li>
+      <p class="price-menu-line"><span class="price-menu-name">{{ c.name }}</span><span class="price-menu-leader" aria-hidden="true"></span><span class="price-menu-price">{{ c.price }}</span></p>
+      <p class="price-menu-details">{{ c.hours | replace: " h", "&nbsp;h" }}, {{ c.moments_text }}{% if c.included %}<br>{{ c.included | capitalize }}{% endif %}</p>
+      {%- unless include.home %}
+      <p class="price-menu-covers">{{ c.covers }}</p>
+      {%- endunless %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- if include.home %}
+  <h3 class="price-menu-title">{{ o.menu_sessions }}</h3>
+  {% include ornament.html %}
+  <ul class="price-menu-list">
+    <li>
+      <p class="price-menu-line"><span class="price-menu-name">{{ o.session_name }}</span><span class="price-menu-leader" aria-hidden="true"></span><span class="price-menu-price">{{ o.session_price }}</span></p>
+      <p class="price-menu-details">{{ o.session_line }}</p>
+    </li>
+  </ul>
+  {%- endif %}
+</div>
