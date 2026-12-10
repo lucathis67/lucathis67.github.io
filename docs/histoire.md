@@ -13,6 +13,7 @@ Ce qui a été essayé puis écarté, supprimé ou remplacé, les anciennes vale
 - **3 décembre 2026** : accueil « couverture » (piste A), grille commune de douze colonnes, couleur secondaire, Prestations « Le fil de la journée » (piste B), nouveaux tarifs en trois formules, audit de cohérence (https://claude.ai/artifact/USqUiT5exXrEjuCS6sVFDN), flux de branches `features/…`, mémoire de Claude découpée en documents (`docs/`).
 - **7 décembre 2026** : couverture de l'accueil en photo pleine hauteur avec carton de texte sur les écrans en paysage (option A, idée de Lucas) ; frise des formules en requêtes de conteneur.
 - **8 décembre 2026** : retour à l'ordre « mariages et couples » partout (FR et EN), à la demande de Lucas. Du 28 novembre au 8 décembre, le site disait « couples et mariages » : Lucas avait plus de séances de couple à publier et espérait que ces couples le choisiraient ensuite pour leur mariage.
+- **10 décembre 2026** : tarifs en « menu » sur Prestations et l'accueil (branche `features/refonte-ux`), à la place de la frise « Le fil de la journée » : le mot « mariage » n'apparaissait pas au-dessus des formules alors que les séances avaient une étiquette (remarque de Lucas).
 
 ## Pistes écartées par Lucas
 
@@ -35,6 +36,7 @@ Ce qui a été essayé puis écarté, supprimé ou remplacé, les anciennes vale
 - **Visionneuse** : la galerie sombre (mur de bois, `$viewer-album`), les anciennes versions en lin (`_sauvegardes/`) et leurs textures (`wall-*.webp`) supprimées le 28 novembre 2026, à la demande de Lucas ; les options désactivées de `photo-viewer.js` (double page, page qui tourne lentement, passe-partout) retirées le même jour.
 - **À propos et Contact** : `_includes/profile-hero.html` supprimé le 28 novembre 2026 ; sur Contact, la ligne d'étiquette `.page-label` avec le lien « Prestations et tarifs → » et son filet supprimée le même jour, à la demande de Lucas.
 - **Prestations** (3 décembre 2026) : l'ancienne page laissait de grands vides ; la liste de repères de chaque formule est devenue un paragraphe « Après le mariage » ; les séances de fiançailles et de couple ne font plus qu'une offre.
+- **Frise « Le fil de la journée »** (3-10 décembre 2026) : chaque formule de mariage était une barre posée sur les moments Préparatifs · Cérémonie · Vin d'honneur · Soirée, « Le récit » s'estompant dans la soirée sur une bande de papier chaud ; version courte sur l'accueil, suivie de la ligne « Séances de fiançailles et de couple : 200 € » (`.home-services-sessions`). Remplacée le 10 décembre 2026 par le menu. `_includes/day-timeline.html`, ses styles (`_sass/_services.scss`, « Timeline ») et `.home-services-sessions` sont conservés, inutilisés, jusqu'à ce que Lucas décide de les supprimer ; les champs `moments`, `moments_label`, `from`, `to` et `partial` de `_data/offres.yml` ne servent qu'à eux. Pistes écartées de l'étude (https://claude.ai/artifact/JLSAwfLp3PBtcAFA1WGUa6) : premier tour A « le titre dit mariage », B « deux rubriques jumelles » (idée gardée), C « la carte » (allure gardée) ; deuxième tour 1 « la carte au fil du jour », 2 « la carte et sa frise ».
 
 ## Anciennes valeurs de l'offre
 
