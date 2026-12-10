@@ -20,7 +20,7 @@ L'état actuel du design, ses règles et leurs raisons. Index : [`CLAUDE.md`](..
 | Portfolio (ex-Archives) | `portfolio.html` (`archives.html` redirige) | « Au fil des rencontres », en sommaire de magazine (27 novembre 2026) : liste générée automatiquement (tri par `publication_order`), une grande photo pleine largeur puis deux côte à côte, en alternance. Sous chaque photo, catégorie · lieu, titre et le chapeau de l'article (`chapeau` du front matter). Pas de filtres ni de lots. Images en WebP comme partout sur le site. Zoom au survol. Lien « Portfolio » du menu |
 | Prestations | `prestations.html` | Depuis le 3 décembre 2026 (piste B « Le fil de la journée » de l'audit de l'offre) : deux chapitres d'album, le mariage en trois formules lues sur le déroulé de la journée, puis les séances (fiançailles et couple réunies). Voir « Prestations » |
 | À propos | `a-propos.html` (layout `profile`) | Parcours, approche, formation auprès d'une photographe américaine (Leslie Maron). En « page d'album » depuis le 28 novembre 2026 (voir « À propos et Contact ») |
-| Contact | `contact.html` (layout `profile`) | E-mail uniquement (`hello@lucathis.art`), Instagram et Pinterest. En « une épurée » depuis le 10 décembre 2026, place prévue pour le futur formulaire (voir « À propos et Contact ») |
+| Contact | `contact.html` (layout `profile`) | E-mail uniquement (`hello@lucathis.art`), Instagram et Pinterest (Pinterest aussi dans le pied de page depuis le 10 décembre 2026, demande de Lucas). En « une épurée » depuis le 10 décembre 2026, place prévue pour le futur formulaire (voir « À propos et Contact ») |
 | Mentions légales | `mentions-legales.html` | `noindex`, non analysée |
 
 Articles (`articles/`, catégorie entre parenthèses) :
