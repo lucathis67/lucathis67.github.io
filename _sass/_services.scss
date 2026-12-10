@@ -68,7 +68,9 @@
   line-height: 1.25;
 }
 .service-uses p {
-  margin: 0 0 12px;
+  // 20px before the « Découvrir… » link (12px until Lucas found it tight,
+  // 10 Dec 2026).
+  margin: 0 0 20px;
 }
 
 // ---------------------------------------------------------------- The day
@@ -151,10 +153,12 @@
   list-style: none;
 }
 .price-menu-list + .price-menu-title {
-  margin-top: var(--space-5);
+  // More air between the two headings' groups (Lucas, 10 Dec 2026).
+  margin-top: var(--space-9);
 }
 .price-menu-list li {
-  padding: 12px 0;
+  // 32px between two collections (24px until Lucas found it tight, 10 Dec 2026).
+  padding: 16px 0;
 }
 .price-menu-list p {
   margin: 0;
@@ -183,7 +187,7 @@
   white-space: nowrap;
 }
 .price-menu-details {
-  margin-top: 4px;
+  margin-top: 6px;
   font-family: var(--font-body);
   font-size: 0.98rem;
   font-style: italic;
@@ -191,7 +195,7 @@
   color: var(--color-text);
 }
 .price-menu-list .price-menu-covers {
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: var(--text-size-small);
   line-height: 1.5;
 }
@@ -200,7 +204,7 @@
   max-width: 600px;
 }
 .service-day .price-menu-list li {
-  padding: 14px 0;
+  padding: 20px 0;
 }
 @include bp.above-mobile {
   .price-menu-line {
