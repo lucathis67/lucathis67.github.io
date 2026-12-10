@@ -22,6 +22,7 @@ business:
     - { type: City, name: Strasbourg }
     - { type: City, name: Saverne }
     - { type: AdministrativeArea, name: Bas-Rhin }
+    - { type: AdministrativeArea, name: Haut-Rhin }
     - { type: AdministrativeArea, name: Alsace }
   # Tarifs confirmés par Lucas (voir docs/offre.md) ; les mêmes que _data/offres.yml.
   offers:
