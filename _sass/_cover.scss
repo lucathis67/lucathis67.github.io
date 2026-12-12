@@ -167,7 +167,7 @@ html:has(.home-cover) {
   // short screens (a 13-inch laptop in full screen) the title under the
   // photograph left it a thin strip. The title, the lede and the two links
   // now sit on a card of the site's paper laid on the photograph, like a
-  // label on a print, in its lower left corner, lined up with the central
+  // label on a print (opaque since 12 December 2026), in its lower left corner, lined up with the central
   // column; `text_side="right"` in the include moves it to the right, for a
   // photograph whose calm corner is on that side. Room is kept under the
   // photograph for the caption.
@@ -183,10 +183,9 @@ html:has(.home-cover) {
     gap: 14px;
     width: min(21rem, 40%);
     padding: 28px 30px 26px;
-    background: color-mix(in srgb, var(--color-background) 90%, transparent);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 1px 2px rgb(41 35 31 / 8%);
+    // Opaque paper, without blur or shadow (12 December 2026, audit of the
+    // « generated » look: the translucent frosted card read as an app panel).
+    background: var(--surface-paper);
   }
   .home-cover-text-right .home-cover-text {
     right: max(56px, (100% - var(--layout-max-width)) / 2);
@@ -203,9 +202,11 @@ html:has(.home-cover) {
   }
 }
 
-// "À la une" after the cover (3 December 2026, Lucas's request): the three
-// latest stories as cards with a vertical photograph (4:5), in a row; on
-// phones, the cards follow one another as before.
+// The stories' row after the cover (3 December 2026, Lucas's request): the
+// three stories that follow the cover's as cards with a vertical photograph
+// (4:5), in a row of three equal cards (Lucas, 12 December 2026: the cover is
+// the main story, which already gives the hierarchy); on phones, the cards
+// follow one another in a strip (below). No label since 12 December 2026.
 .home-cover + .home-une {
   margin-top: var(--space-section);
 }
@@ -223,32 +224,13 @@ html:has(.home-cover) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--grid-gutter);
-    padding-top: 8px;
-  }
-  .home-une .une-cards .article-title {
-    font-size: 1.7rem;
-  }
-  // The three titles start on one line, even when a kicker runs onto two
-  // (« Jardins de la Neustadt »): each card takes three rows of the row's
-  // grid, photo, kicker and title (audit, 3 Dec 2026).
-  .home-une .une-cards {
-    grid-template-rows: auto auto auto;
-    row-gap: 0;
-  }
-  .home-une .une-cards .story-card {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
   }
   .home-une .une-cards .story-copy {
-    display: contents;
-  }
-  .home-une .une-cards .story-copy .eyebrow {
-    align-self: end;
     padding-top: 22px;
   }
-  .home-une .une-cards .standfirst {
-    font-size: 1.1rem;
+  .home-une .une-cards .article-title {
+    margin: 0;
+    font-size: 1.7rem;
   }
 }
 @include bp.tablet-only {
@@ -281,25 +263,19 @@ html:has(.home-cover) {
   .home-une .une-cards .story-copy {
     padding: 18px 0 0;
   }
-  .home-une .une-cards .story-copy .eyebrow {
-    margin-bottom: var(--space-label);
-  }
   .home-une .une-cards .article-title {
     font-size: var(--type-title-4);
   }
 }
 
-
-// « Voir tous les reportages », under the strip of cards, on phones only:
-// wider screens have the link at the end of the row above the cards
-// (3 December 2026, Lucas's decision).
+// « Découvrir le portfolio », a plain link under the cards, at every width
+// (12 December 2026, Lucas's request: it replaces « Tous les reportages »
+// above the row and « Voir tous les reportages » under the strip).
 .home-une .une-more {
-  display: none;
+  margin: var(--space-link) 0 0;
 }
 @include bp.mobile {
   .home-une .une-more {
-    display: block;
-    margin: var(--space-link) 0 0;
     padding: 0 var(--gutter-mobile);
     text-align: center;
   }

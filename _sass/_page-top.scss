@@ -3,7 +3,8 @@
 // Page tops on phones (28 November 2026, Lucas's decision, first drawn on the
 // homepage): a Source Sans label (not on the homepage, whose title is the
 // header's subtitle), the H1 centred in Cormorant Garamond, the italic
-// lede, then the two editorial rules. Portfolio, Prestations, À propos and
+// lede (the two editorial rules that followed it were removed on
+// 12 December 2026). Portfolio, Prestations, À propos and
 // Contact; tablets and wide screens keep their own layouts. Loaded after
 // _type-mobile.scss, which sets the sizes.
 
@@ -30,17 +31,11 @@
   margin: 0 0 var(--space-label);
 }
 
-// The two rules under the lede exist on phones only.
-.page-top-mark {
-  display: none;
-}
+// The two rules that followed the lede on phones were removed on
+// 12 December 2026 (audit of the « generated » look): they now only close
+// the articles. The space after the opening does their work.
 
 @include bp.mobile {
-  // The two rules (album-mark), closer to the lede than between chapters.
-  .page-top-mark {
-    display: flex;
-    margin: 32px 0 var(--space-section-inner);
-  }
 
   .home-lede,
   .page-introduction > p:not(.eyebrow),
@@ -51,23 +46,16 @@
 
   // Portfolio and Prestations.
   .page-introduction {
-    margin: 32px auto 0;
+    margin: 32px auto var(--space-section-inner);
   }
 
-  // À propos: the title block comes before the portrait; the two rules that
-  // follow the opening on wider screens give way to those under the lede.
+  // À propos: the title block comes before the portrait.
   .album-opening:not(.reportage-opening) {
     padding-top: 32px;
     margin-bottom: var(--space-section-inner);
   }
   .album-opening:not(.reportage-opening) .album-opening-text {
     order: -1;
-  }
-  .album-opening:not(.reportage-opening) .page-top-mark {
-    margin-bottom: 0;
-  }
-  .album-opening:not(.reportage-opening) + .album-mark {
-    display: none;
   }
 
   // Contact.
@@ -79,8 +67,8 @@
     margin-inline: auto;
     text-align: center;
   }
-  .contact-head .page-top-mark {
-    margin-bottom: var(--space-section-inner);
+  .contact-head {
+    padding-bottom: var(--space-section-inner);
   }
   .contact-card {
     margin-top: 0;

@@ -32,10 +32,17 @@
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   line-height: 1.3;
-  color: var(--color-text);
-}
-.nav-container a:hover, .nav-container a[aria-current="page"] {
+  // Dark by default, like every link (12 December 2026, Lucas).
   color: var(--color-heading);
+}
+.nav-container a[aria-current="page"] {
+  color: var(--color-heading);
+}
+// Hover (12 December 2026, Lucas): like every link of the site, a clear step
+// down in contrast to the secondary colour, at once. Unlike the other links,
+// the current page's line stays (it takes the same colour).
+.nav-container nav a:hover {
+  color: var(--color-linen-ink);
 }
 .nav-container a[aria-current="page"] {
   font-weight: 500;
@@ -47,7 +54,7 @@
   bottom: 5px;
   width: 100%;
   height: 1px;
-  background: var(--color-heading);
+  background: currentColor;
 }
 @supports (grid-template-columns: subgrid) {
   @media screen and (width > bp.$nav-hamburger-max) {
