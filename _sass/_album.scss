@@ -191,12 +191,6 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
     padding: 40px 0 0;
     text-align: left;
   }
-  // The title and the standfirst sit at the foot of the portrait, like the
-  // caption of a plate, rather than floating in the middle of its height
-  // (12 December 2026, audit of the « generated » look).
-  .album-opening .album-opening-text {
-    align-self: end;
-  }
   .album-portrait {
     grid-column: 1 / span 5;
     max-width: none;
