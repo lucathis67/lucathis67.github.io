@@ -67,8 +67,14 @@ a:link, a:visited, a:active {
   border-bottom: 1px solid currentColor;
   padding-bottom: 0.4em;
 }
+// Hover (12 December 2026, Lucas's request after the audit of the
+// « generated » look): a clear step down in contrast, the secondary colour,
+// at once and without animation, and the underline disappears (made
+// transparent, so the words do not move). Buttons and the header menu keep
+// their own rules.
 a:hover {
-  color: var(--color-text);
+  color: var(--color-linen-ink);
+  border-bottom-color: transparent;
 }
 // "Aller au contenu": the first link of every page, shown only when it
 // receives keyboard focus (accessibility audit, 27 November 2026).
@@ -133,35 +139,10 @@ address {
   padding-inline: 0.45em;
   color: var(--color-text);
 }
-// Story teasers, magazine style (homepage and portfolio, 27 November 2026):
-// a kicker above the title, category in the heading colour then the place,
-// and a standfirst below it, one sentence in italics.
-.kicker .kicker-category {
-  padding-inline: 0;
-  color: var(--color-heading);
-  font-weight: 600;
-}
-// Each part of the kicker stays whole (a place such as « Cathédrale
-// Notre-Dame », the month of publication): on a narrow screen, the line only
-// breaks after a separator (_includes/kicker.html, 28 November 2026).
-.kicker .kicker-category,
-.kicker .kicker-part,
-.kicker .kicker-date {
-  white-space: nowrap;
-}
 // A hyphenated word that must not break across lines (« allons-nous » in the
 // invitation, audit of 3 Dec 2026; the texts live in _data/translations.yml).
 .nowrap {
   white-space: nowrap;
-}
-.kicker .kicker-part {
-  padding-inline: 0;
-}
-.kicker .kicker-part,
-.kicker .kicker-separator,
-.une-title .kicker-separator,
-.une-title .une-date {
-  color: var(--color-linen-ink);
 }
 .standfirst {
   font-family: var(--font-body);

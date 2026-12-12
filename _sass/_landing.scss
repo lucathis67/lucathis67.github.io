@@ -3,7 +3,9 @@
 .landing-about {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  align-items: center;
+  // The text starts level with the top of the portrait (12 December 2026,
+  // audit of the « generated » look: centred, it floated beside it).
+  align-items: start;
   gap: 64px;
   margin: 0 auto;
   // The content stays 960px wide, but the rule runs the full width, like the
@@ -17,18 +19,11 @@
   display: block;
 }
 .landing-about .section-title { margin-top: 0; }
-// Its label, as above the services row (28 November 2026). It comes first in
-// the HTML so that, on phones, it sits above the portrait and announces the
-// new section (29 November 2026); on larger screens, the grid puts it back
-// above the title, the text staying centred against the portrait.
-.landing-about .eyebrow { margin: 0 0 var(--space-label); }
+// No label above the title since 12 December 2026 (Lucas: the block's
+// purpose is plain); labels only stay at the top of the pages.
 // The closing link stands a little apart from the text (10 Dec 2026).
 .landing-about p:last-of-type { margin-bottom: var(--space-link); }
 @include bp.above-mobile {
-  .landing-about {
-    grid-template-rows: 1fr auto auto 1fr;
-    row-gap: 0;
-  }
   // On the shared grid (_tokens.scss): the portrait as wide as a story card
   // (four columns), the text from the sixth column, like the services row
   // below it, so that both texts share one left edge (audit, 3 Dec 2026).
@@ -37,12 +32,10 @@
     column-gap: var(--grid-gutter);
     padding-inline: 0;
   }
-  .landing-about > img { grid-column: 1 / span 4; grid-row: 1 / -1; }
-  .landing-about > .landing-about-eyebrow { grid-column: 6 / span 7; grid-row: 2; }
-  .landing-about > div { grid-column: 6 / span 7; grid-row: 3; }
+  .landing-about > img { grid-column: 1 / span 4; }
+  .landing-about > div { grid-column: 6 / span 7; }
 }
 @include bp.desktop {
-  .landing-about > .landing-about-eyebrow,
   .landing-about > div { grid-column-end: span 6; }
 }
 @include bp.mobile {
@@ -52,11 +45,6 @@
     padding: var(--space-section-inner) var(--gutter-mobile) 0;
   }
   .landing-about > img { max-width: 320px; margin-inline: auto; }
-  // Centred above the portrait, like the services label above its row.
-  .landing-about > .landing-about-eyebrow {
-    margin: 0 0 -8px;
-    text-align: center;
-  }
 }
 
 // Homepage opening, written mobile first: the fixed header, whose subtitle is
@@ -80,12 +68,9 @@
   font-weight: 450;
   color: var(--color-heading);
 }
-.home-une .home-introduction {
-  border-top: var(--border-default);
-}
-.home-une .home-introduction .eyebrow {
-  margin: 0;
-}
+// The stories' row follows the cover without a rule (12 December 2026,
+// Lucas); its title (« Portfolio ») is for screen readers only.
+
 // The homepage's H1 (28 November 2026): on wide screens, its words are shown
 // by the header's subtitle, so it stays for screen readers only; on phones
 // and tablets (menu button, up to 1200 px), where the header has no
@@ -113,22 +98,6 @@
     clip-path: none;
     white-space: normal;
   }}
-// On phones, the stories' row only shows its label, « Portfolio », centred
-// like the labels of the other blocks; the date and the link to every story
-// are left out, the link coming back under the strip of cards (3 December
-// 2026, Lucas's decision; the whole row had been hidden since 28 November).
-@include bp.mobile {
-  .home-une .home-introduction {
-    justify-content: center;
-    padding: 0 var(--gutter-mobile) var(--space-heading-after);
-    border: 0;
-  }
-  .home-une .home-introduction > .text-link,
-  .home-une .une-title .kicker-separator,
-  .home-une .une-title .une-date {
-    display: none;
-  }
-}
 // Services row (3 December 2026, direction B of the offer audit): a wedding
 // photograph, then the price menu (_includes/price-menu.html home=true,
 // 10 December 2026).
@@ -145,10 +114,6 @@
 }
 .home-services-text {
   min-width: 0;
-}
-.home-services .eyebrow {
-  margin: 0 0 var(--space-label);
-  text-align: center;
 }
 .home-services .section-title {
   margin: 0 0 var(--space-heading-after);
@@ -179,18 +144,14 @@
   .landing-page .home-services + .contact-invitation {
     margin-top: calc(var(--space-section) * 1.5);
   }
-  // The two rows open the same way (audit, 3 Dec 2026): the label above the
-  // photograph, then the title centred, then the text.
+  // The two rows open the same way (audit, 3 Dec 2026): the photograph,
+  // then the title centred, then the text.
   .home-services {
     display: flex;
     flex-direction: column;
   }
   .home-services-text {
     display: contents;
-  }
-  .home-services .eyebrow {
-    order: -1;
-    margin-bottom: 20px;
   }
   .home-services > .home-services-text > .text-link {
     align-self: flex-start;
@@ -218,7 +179,8 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gutter);
-    align-items: center;
+    // Title level with the top of the photograph (12 December 2026).
+    align-items: start;
   }
   .home-services-photo {
     grid-column: 1 / span 4;
@@ -228,7 +190,6 @@
   .home-services-text {
     grid-column: 6 / -1;
   }
-  .home-services .eyebrow,
   .home-services .section-title {
     text-align: left;
   }

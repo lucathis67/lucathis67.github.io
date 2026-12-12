@@ -13,44 +13,21 @@
 }
 
 // Quiet details. Story cards are not clickable as a whole (27 November
-// 2026): a hover cue appears only on the link under the pointer. Titles stay
-// still, apart from the colour change of every link; the photograph of a card
-// on the homepage and in the portfolio grows a little inside its frame when
-// it is hovered itself. At the end of articles, where the whole card is one
-// link, the title is underlined when the card is hovered. The zoom is left
-// out for visitors who prefer less motion, and on touch screens, where hover
-// does not exist.
-.story-image-link {
-  overflow: hidden;
-}
-.story-navigation-title {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
-  text-decoration-color: transparent;
-  transition: text-decoration-color 300ms ease;
-}
+// 2026): a hover cue appears only on the link under the pointer. The slight
+// zoom of card photographs on hover was removed on 12 December 2026 (Lucas).
+//
+// Links (12 December 2026, Lucas's request after the audit of the
+// « generated » look): no arrow any more, except ↗ on external links, and no
+// animation. On hover, every link simply takes the secondary colour, a clear
+// step down in contrast, and its line disappears (a:hover in _base.scss).
 @media (hover: hover) {
   .story-navigation-link:hover .story-navigation-title {
-    color: var(--color-heading);
-    text-decoration-color: var(--color-text);
-  }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .story-image-link img,
-  .portfolio-image-link img {
-    transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  .story-image-link:hover img,
-  .portfolio-image-link:hover img {
-    transform: scale(1.03);
+    color: var(--color-linen-ink);
   }
 }
 
-// Text links ("Lire le reportage →", "Tous les reportages →"), 27 November
-// 2026: on hover, the underline draws back towards the start of the words
-// and the arrow moves forward a little. No new colour: the link keeps the
-// site's usual hover colour.
+// Text links (« Lire leur histoire », « Découvrir le portfolio »): a fine
+// line under the words, in the colour of the text.
 a.text-link:link, a.text-link:visited, a.text-link:active {
   border-bottom: 0;
   background-image: linear-gradient(currentColor, currentColor);
@@ -58,41 +35,8 @@ a.text-link:link, a.text-link:visited, a.text-link:active {
   background-position: left bottom;
   background-size: 100% 1px;
 }
-a.text-link span {
-  transition: transform 300ms ease;
-}
 a.text-link:hover {
-  background-size: 1.5em 1px;
-}
-a.text-link:hover span {
-  transform: translateX(0.3em);
-}
-// External links (10 December 2026, Lucas's idea): their ↗ moves the way it
-// points, up and to the right, instead of straight ahead. Every link that
-// opens a new tab: footer, Contact card, mobile menu, articles.
-a[target="_blank"] > span[aria-hidden="true"] {
-  display: inline-block;
-  transition: transform 300ms ease;
-}
-a[target="_blank"]:hover > span[aria-hidden="true"] {
-  transform: translate(0.2em, -0.2em);
-}
-@media (prefers-reduced-motion: no-preference) {
-  a.text-link:link, a.text-link:visited, a.text-link:active {
-    transition: background-size 300ms ease, color 200ms ease;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .story-navigation-title, a.text-link span {
-    transition: none;
-  }
-  a.text-link:hover span,
-  a[target="_blank"]:hover > span[aria-hidden="true"] {
-    transform: none;
-  }
-  a[target="_blank"] > span[aria-hidden="true"] {
-    transition: none;
-  }
+  background-image: none;
 }
 
 // Buttons (27 November 2026): every button behaves like the header's Contact

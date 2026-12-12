@@ -32,11 +32,11 @@
       {%- if story.cover_image %}
       <span class="story-navigation-image"><img src="{{ story.cover_image | relative_url }}" alt="" width="1600" height="1067" loading="lazy"></span>
       {%- endif %}
-      <span class="eyebrow">{% if side == 'previous' %}<span aria-hidden="true">←</span>{% endif %}{{ label | escape }}{% if side == 'next' %}<span aria-hidden="true">→</span>{% endif %}</span>
+      <span class="story-navigation-label">{{ label | escape }}</span>
       <span class="story-navigation-title">{{ story.heading | default: story.title | escape }}</span>
     </a>
       {%- endif -%}
     {%- endfor %}
   </div>
-  <p class="story-navigation-all"><a class="text-link" href="{{ t.portfolio_url | relative_url }}">{{ t.story_all | escape }} <span aria-hidden="true">→</span></a></p>
+  <p class="story-navigation-all"><a class="text-link" href="{{ t.portfolio_url | relative_url }}">{{ t.story_all | escape }}</a></p>
 </nav>

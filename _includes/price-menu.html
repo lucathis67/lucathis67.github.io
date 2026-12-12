@@ -21,7 +21,6 @@
   {%- unless include.part == "seances" %}
   {%- if include.home %}
   <h3 class="price-menu-title">{{ o.menu_wedding }}</h3>
-  {% include ornament.html %}
   {%- endif %}
   <ul class="price-menu-list">
     {%- for c in o.collections %}
@@ -45,7 +44,6 @@
   {%- endif %}
   {%- if include.home %}
   <h3 class="price-menu-title">{{ o.menu_sessions }}</h3>
-  {% include ornament.html %}
   <ul class="price-menu-list">
     <li>
       <p class="price-menu-line"><span class="price-menu-name">{{ o.session_name }}</span><span class="price-menu-leader" aria-hidden="true"></span><span class="price-menu-price">{{ o.session_price }}</span></p>
