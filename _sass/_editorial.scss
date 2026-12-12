@@ -48,9 +48,6 @@
 .story-copy {
   padding-top: 22px;
 }
-.story-copy .eyebrow {
-  margin: 0 0 var(--space-label);
-}
 .article-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 2.9vw, 2.6rem);
@@ -66,7 +63,7 @@
 .main-container-row .une-secondary .article-title {
   font-size: 1.9rem;
 }
-.story-copy > p:not(.eyebrow) {
+.story-copy > p {
   margin: 0 0 16px;
 }
 .main-container-row .une-secondary .standfirst {
@@ -127,7 +124,8 @@
 // its border and its 0.4em gap, suits a line on its own but breaks a
 // paragraph. Here the link keeps the text's font and only darkens to the
 // heading colour, over a thin underline in the border colour, close to the
-// letters; on hover the underline takes the colour of the text. No arrow in
+// letters; on hover the words and the line take the secondary colour
+// (12 December 2026). No arrow in
 // the middle of a sentence. Not in the practical box, whose official link
 // stands alone on its line.
 .article-text-bloc:not(.article-practical) :is(p, li) a:not([class]):is(:link, :visited, :active) {
@@ -141,13 +139,8 @@
   text-decoration-skip-ink: auto;
 }
 .article-text-bloc:not(.article-practical) :is(p, li) a:not([class]):hover {
-  color: var(--color-heading);
-  text-decoration-color: var(--color-heading);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .article-text-bloc:not(.article-practical) :is(p, li) a:not([class]) {
-    transition: text-decoration-color 200ms ease;
-  }
+  color: var(--color-linen-ink);
+  text-decoration-color: var(--color-linen-ink);
 }
 .photo-row, .photo-row-vh, .photo-row-hv {
   display: flex;

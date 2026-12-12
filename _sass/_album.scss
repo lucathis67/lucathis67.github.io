@@ -22,8 +22,7 @@
 .reportage-opening {
   text-align: center;
 }
-.album-opening .eyebrow,
-.reportage-opening .eyebrow {
+.album-opening .eyebrow {
   margin: 0 0 var(--space-label);
 }
 .album-opening .page-title,
@@ -74,7 +73,9 @@
   padding: var(--space-5) var(--gutter-mobile) 0;
 }
 
-// The two rules (_includes/ornament.html), as at the end of an article.
+// The two rules (_includes/ornament.html). Since 12 December 2026 (audit of
+// the « generated » look) they only close the articles (.reportage-end,
+// _editorial.scss); this class is kept for a page that would need them.
 .album-mark {
   display: flex;
   justify-content: center;
@@ -86,8 +87,11 @@
   width: min(120px, 40vw);
   height: auto;
 }
-.reportage-opening + .album-mark {
-  margin-bottom: 0;
+// Without the rules, a section's space between the opening and the first
+// chapter.
+.album-opening + .album-chapter,
+.reportage-opening + .reportage-content {
+  margin-top: var(--space-section);
 }
 
 // ---------------------------------------------------------------- Chapters
@@ -114,23 +118,23 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
   counter-increment: album-chapter;
 }
 
-// The roman numeral above the title: an eyebrow on À propos, where it is
-// followed by the name of the chapter; generated in the articles, with the
-// eyebrow's type (_base.scss).
+// The roman numeral above the title, alone: written on À propos, generated
+// in the articles. Since 12 December 2026 (audit of the « generated » look),
+// one way of numbering on the whole site: roman numerals in Cormorant, in the
+// secondary colour, as for the chapters of Prestations and the steps.
 .album-chapter-number,
 #{$article-chapter}::before {
   display: block;
   margin: 0 0 var(--space-label);
+  font-family: var(--font-brand);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-linen-ink);
   text-align: center;
 }
 #{$article-chapter}::before {
   content: counter(album-chapter, upper-roman);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  line-height: 1.7;
-  color: var(--color-text);
 }
 
 // The chapter title, centred.
@@ -187,6 +191,12 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
     padding: 40px 0 0;
     text-align: left;
   }
+  // The title and the standfirst sit at the foot of the portrait, like the
+  // caption of a plate, rather than floating in the middle of its height
+  // (12 December 2026, audit of the « generated » look).
+  .album-opening .album-opening-text {
+    align-self: end;
+  }
   .album-portrait {
     grid-column: 1 / span 5;
     max-width: none;
@@ -211,9 +221,6 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
     align-items: end;
     padding: 32px 0 0;
     text-align: left;
-  }
-  .reportage-opening-wide .eyebrow {
-    grid-column: 1 / -1;
   }
   .reportage-opening-wide .page-title {
     margin: 0;

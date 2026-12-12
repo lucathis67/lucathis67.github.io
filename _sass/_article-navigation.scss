@@ -35,14 +35,14 @@ a.story-navigation-link:active {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
-.story-navigation-link .eyebrow span {
-  padding-inline: 0;
-}
-.story-navigation-previous .eyebrow span {
-  margin-right: 0.6em;
-}
-.story-navigation-next .eyebrow span {
-  margin-left: 0.6em;
+// « Reportage précédent », « Reportage suivant »: a short italic caption
+// rather than a label in capitals with an arrow (12 December 2026).
+.story-navigation-label {
+  display: block;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-size-small);
+  color: var(--color-linen-ink);
 }
 .story-navigation-title {
   font-family: var(--font-display);
