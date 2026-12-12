@@ -153,6 +153,12 @@
   font-style: italic;
   color: var(--color-heading);
 }
+// Under the sessions menu, a longer sentence (session deducted from a wedding,
+// 12 December 2026): kept to the width of the menu so it reads in two lines.
+.service-day-notes-narrow {
+  max-width: 600px;
+  margin-inline: auto;
+}
 
 // After the wedding: what every collection includes, told as a short paragraph
 // rather than a list of facts (Lucas, 3 Dec 2026). Since 10 Dec 2026
