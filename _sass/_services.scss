@@ -38,15 +38,11 @@
   line-height: 1.15;
   color: var(--color-heading);
 }
-.service-opener .ornament {
-  display: block;
-  width: 90px;
-  margin: 14px auto 0;
-  color: var(--color-heading);
-}
+// The ornament under the chapter's name was removed on 12 December 2026
+// (audit of the « generated » look): the two rules now only close articles.
 // The first chapter after the page's introduction; the second follows
 // « Après le mariage », whose bottom margin already gives the section's space.
-.page-top-mark + .service-part {
+.page-introduction + .service-part {
   margin-top: var(--space-section);
 }
 .service-day .service-actions {
@@ -58,7 +54,12 @@
     font-size: 2.7rem;
   }
   .service-opener-title {
-    font-size: 2.1rem;
+    font-size: 2.5rem;
+  }
+}
+@include bp.mobile {
+  .service-part .section-title {
+    font-size: var(--type-title-3);
   }
 }
 
@@ -83,6 +84,15 @@
 .service-chapter-text {
   min-width: 0;
   padding-inline: var(--gutter-mobile);
+}
+// Headings of a chapter (12 December 2026, Lucas's request): one clear
+// level each. H1 (page title), H2 (the chapter's name, « Le mariage »,
+// larger, over its roman numeral), H3 (« Reportage de mariage »,
+// « Choisissez jusqu'où je vous accompagne », « Après le mariage »: one size,
+// clearly below the H2), H4 (the two kinds of session).
+.service-part .section-title {
+  font-size: clamp(1.45rem, 1.9vw, 1.7rem);
+  line-height: 1.2;
 }
 .service-chapter .section-title {
   margin: 0 0 var(--space-heading-after);
@@ -127,9 +137,6 @@
   padding: var(--space-block) var(--gutter-mobile) 0;
   text-align: center;
 }
-.service-day > .eyebrow {
-  margin: 0 0 var(--space-label);
-}
 .service-day > .section-title {
   margin: 0 0 var(--space-heading-after);
 }
@@ -168,10 +175,10 @@
   min-width: 0;
   padding-inline: var(--gutter-mobile);
 }
-.service-after .eyebrow {
-  margin: 0 0 var(--space-label);
+.service-after .section-title {
+  margin: 0 0 var(--space-heading-after);
 }
-.service-after-text > p:not(.eyebrow):not(.service-actions) {
+.service-after-text > p:not(.service-actions) {
   margin: 0;
 }
 
@@ -299,8 +306,9 @@
   margin-bottom: 8px;
 }
 // The four steps (_includes/steps.html), shared by Prestations and Contact
-// (audit, 3 Dec 2026): numbers a shade darker than the rules, so that they
-// read; titles at the size of the other small titles on the page.
+// (audit, 3 Dec 2026). Numbered in roman numerals in Cormorant since
+// 12 December 2026 (audit of the « generated » look: « 01 02 03 04 » read as
+// a template), the site's one way of numbering, as for the chapters.
 .steps {
   margin: 0;
   padding: 0;
@@ -311,12 +319,14 @@
   counter-increment: step;
 }
 .steps li::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-variant-numeric: lining-nums;
+  content: counter(step, upper-roman);
+  display: block;
+  margin-bottom: var(--space-label);
+  font-family: var(--font-brand);
+  font-size: 1.6rem;
+  font-weight: 500;
   line-height: 1;
-  color: color-mix(in srgb, var(--color-linen-ink) 45%, var(--color-background));
+  color: var(--color-linen-ink);
 }
 .steps h3 {
   margin: 0 0 6px;

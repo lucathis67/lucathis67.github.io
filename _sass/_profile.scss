@@ -71,7 +71,10 @@
 .contact-body {
   padding: 0 var(--gutter-mobile);
 }
-.contact-body .section-title {
+.contact-next {
+  padding: 0 var(--gutter-mobile);
+}
+.contact-next .section-title {
   margin-top: var(--space-section-inner);
 }
 .contact-message {
@@ -99,6 +102,7 @@
 }
 .contact-steps li::before {
   grid-row: 1 / span 2;
+  margin: 0;
 }
 .contact-steps h3,
 .contact-steps p {
@@ -135,7 +139,7 @@
   .contact-layout {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto auto;
     column-gap: var(--grid-gutter);
     padding-top: 8px;
   }
@@ -162,5 +166,30 @@
     align-self: start;
     margin: 0;
     padding: 40px 0 0;
+  }
+  // « Et ensuite ? » under both columns, its steps two by two (12 December
+  // 2026, audit of the « generated » look): beside the steps, the side
+  // column used to stop early and leave a tall empty space.
+  .contact-next {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 0;
+  }
+  .contact-next .section-title {
+    margin: var(--space-section) 0 var(--space-heading-after);
+  }
+  .contact-steps ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--grid-gutter);
+  }
+  .contact-steps li,
+  .contact-steps li:last-child {
+    // Stretched to the height of its neighbour: the title and the text stay
+    // together at the top.
+    align-content: start;
+    padding: 20px 0 24px;
+    border-top: var(--border-default);
+    border-bottom: 0;
   }
 }

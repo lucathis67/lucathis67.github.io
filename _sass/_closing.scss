@@ -10,9 +10,6 @@
   text-align: center;
   @include linen.page(10px);
 }
-.contact-invitation .eyebrow {
-  margin: 0 0 var(--space-label);
-}
 .contact-invitation h2 {
   max-width: 24ch;
   margin: 0 auto var(--space-heading-after);
@@ -21,7 +18,7 @@
   font-weight: 500;
   text-wrap: balance;
 }
-.contact-invitation > p:not(.eyebrow) {
+.contact-invitation > p {
   max-width: 58ch;
   margin: 0 auto var(--space-link);
 }
@@ -74,9 +71,6 @@ a.button-link:hover {
   align-items: flex-start;
   gap: 12px;
   padding-top: 6px;
-}
-.footer-contact .eyebrow {
-  margin: 0 0 4px;
 }
 .footer-contact > a {
   font-family: var(--font-sans);

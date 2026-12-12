@@ -16,7 +16,6 @@ og_image_alt: "Photograph illustrating the Contact page of Lucas Mathis Art."
     <p class="eyebrow page-top-eyebrow">Contact</p>
     <h1 class="page-title">{{ page.heading | escape }}</h1>
     <p class="standfirst">Planning a wedding, or would you like some photographs of the two of you? Write to me, even if your plans are only just beginning to take shape.</p>
-    <div class="album-mark page-top-mark">{% include ornament.html type="filets" %}</div>
   </div>
 
   <aside class="contact-card" aria-label="Reach me">
@@ -34,10 +33,10 @@ og_image_alt: "Photograph illustrating the Contact page of Lucas Mathis Art."
       <p>Just tell me what brings you here: the occasion, the date and the venue if you already know them, and what you would like to see in your pictures. Your questions and doubts are welcome too, including if you don’t feel very comfortable in front of a camera.</p>
       <p class="contact-action"><a class="button-link" href="mailto:{{ site.email }}">Write to Lucas</a></p>
     </section>
-
-    <section aria-labelledby="contact-next">
-      <h2 class="section-title" id="contact-next">What happens next?</h2>
-      <div class="contact-steps">{% include steps.html %}</div>
-    </section>
   </div>
+
+  <section class="contact-next" aria-labelledby="contact-next">
+    <h2 class="section-title" id="contact-next">What happens next?</h2>
+    <div class="contact-steps">{% include steps.html %}</div>
+  </section>
 </div>

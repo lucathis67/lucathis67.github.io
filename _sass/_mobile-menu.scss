@@ -190,8 +190,9 @@ html.menu-open {
   text-align: left;
 }
 
+// Hover: the secondary colour, as every link of the site (12 December 2026).
 .mobile-menu nav a:hover {
-  opacity: .75;
+  color: var(--color-linen-ink);
 }
 
 // Current page: in italics, same weight (real Source Sans italic, see
@@ -352,7 +353,9 @@ html.menu-open {
   .mobile-menu::before {
     top: var(--menu-heading-height, 82px);
     bottom: 0;
-    box-shadow: 0 -10px 30px rgb(33 29 26 / 12%);
+    // A fine rule along its top edge rather than a soft shadow (12 December
+    // 2026, audit of the « generated » look): a page laid on another.
+    box-shadow: 0 -1px 0 var(--color-border);
   }
   .mobile-menu[open]::before {
     animation: menu-page-rise 560ms $ease-in-place both;

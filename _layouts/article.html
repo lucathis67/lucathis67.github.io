@@ -5,7 +5,7 @@ layout: default
   {%- if page.opening_image %}
   {%- comment -%}
     Ouverture « page d'album » (28 novembre 2026, comme À propos) : la photo
-    de tête, puis l'étiquette, le titre et le chapeau. Photo horizontale par
+    de tête, puis le titre et le chapeau. Photo horizontale par
     défaut (planche sur toute la colonne, titre et chapeau dessous, côte à
     côte) ; opening_portrait: true pour une photo verticale (photo à gauche,
     texte à droite, comme À propos).
@@ -13,12 +13,10 @@ layout: default
   <header class="reportage-opening {% if page.opening_portrait %}album-opening{% else %}reportage-opening-wide{% endif %}">
     <img class="{% if page.opening_portrait %}album-portrait{% else %}reportage-opening-image{% endif %}" src="{{ page.opening_image | relative_url }}" alt="{{ page.opening_alt | escape }}" width="{{ page.opening_width }}" height="{{ page.opening_height }}" loading="eager" fetchpriority="high">
     <div class="reportage-opening-text">
-      {% include kicker.html category=page.category location=page.location date=page.date %}
       <h1 class="page-title">{{ page.heading | default: page.title | escape }}</h1>
       {% if page.chapeau %}<p class="standfirst">{{ page.chapeau | escape }}</p>{% endif %}
     </div>
   </header>
-  <div class="album-mark">{% include ornament.html type="filets" %}</div>
   {%- else %}
   <div class="reportage-heading">
     <h1 class="page-title">{{ page.heading | default: page.title | escape }}</h1>
