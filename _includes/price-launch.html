@@ -1,0 +1,20 @@
+{%- comment -%}
+  Tarifs de première saison (12 décembre 2026, proposition à valider par
+  Lucas) : les formules qui ont un `launch_price` dans _data/offres.yml, au
+  format du menu (nom, ligne de points, prix), avec le tarif habituel en
+  italique dessous. Utilisé dans l'encart « Ma première saison » de
+  Prestations (.service-launch).
+{%- endcomment -%}
+{%- assign o = site.data.offres[page.lang] | default: site.data.offres.fr -%}
+<div class="price-menu price-menu-launch">
+  <ul class="price-menu-list">
+    {%- for c in o.collections %}
+    {%- if c.launch_price %}
+    <li>
+      <p class="price-menu-line"><span class="price-menu-name">{{ c.name }}</span><span class="price-menu-leader" aria-hidden="true"></span><span class="price-menu-price">{{ c.launch_price }}</span></p>
+      <p class="price-menu-details">{{ o.launch_instead }} {{ c.price }}</p>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</div>

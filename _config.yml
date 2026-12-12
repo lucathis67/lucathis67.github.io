@@ -27,8 +27,7 @@ business:
   # Tarifs confirmés par Lucas (voir docs/offre.md) ; les mêmes que _data/offres.yml.
   offers:
     - { name: "Reportage de mariage : La nouvelle", price: 1100, url: /prestations.html }
-    - { name: "Reportage de mariage : Le récit", price: 1600, url: /prestations.html }
-    - { name: "Reportage de mariage : Le roman", price: 2200, url: /prestations.html }
+    - { name: "Reportage de mariage : Le roman", price: 1600, url: /prestations.html }
     - { name: Séance de fiançailles, price: 200, url: /prestations.html }
     - { name: Séance de couple, price: 200, url: /prestations.html }
 exclude:
