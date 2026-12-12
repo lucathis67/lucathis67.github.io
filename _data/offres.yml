@@ -1,4 +1,6 @@
-# Formules de mariage et séances (3 décembre 2026, prix décidés par Lucas).
+# Formules de mariage et séances (3 décembre 2026, prix décidés par Lucas ;
+# deux formules depuis le 12 décembre 2026 : Le récit est abandonné, l'album
+# devient une option sur demande).
 # Un seul endroit pour les prix : la page Prestations, la rangée Prestations de
 # l'accueil et leurs versions anglaises les lisent ici, sous forme de carte
 # « Le menu » (_includes/price-menu.html, 10 décembre 2026). Garder les prix
@@ -10,7 +12,22 @@
 # `menu_sessions`, `session_name` et `session_line` : rubriques et ligne des
 # séances (cette ligne n'est affichée que sur l'accueil) ; `session_details` :
 # la ligne des séances sur Prestations (chapitre II).
+#
+# Première saison (12 décembre 2026, proposition à valider par Lucas) :
+# `launch_price` donne le tarif de lancement d'une formule pour les mariages de
+# mai à septembre 2027 (huit au plus) ; la carte normale reste affichée. Les
+# formules qui en ont un apparaissent dans l'encart « Ma première saison » de
+# Prestations (_includes/price-launch.html) et dans la ligne `launch_home` de
+# l'accueil. `launch_instead` précède le tarif habituel (« au lieu de »), et
+# `launch_at` relie le nom et le prix sur l'accueil, `launch_extra` (séance de
+# fiançailles offerte aux huit mariages de 2027, quelle que soit la formule,
+# demande de Lucas du 12 décembre 2026) clôt la ligne de l'accueil. Retirer `launch_price`
+# (et l'encart) à la fin de la saison 2027 : en 2028, retour à la carte.
 fr:
+  launch_home: "Première saison, pour huit mariages de mai à septembre 2027 :"
+  launch_at: à
+  launch_extra: séance de fiançailles offerte
+  launch_instead: au lieu de
   session_price: "200 €"
   menu_wedding: Le mariage
   menu_sessions: Les séances
@@ -19,23 +36,22 @@ fr:
   session_details: environ une heure, toutes les images réussies, livrées sous trois semaines
   collections:
     - name: La nouvelle
-      hours: environ 6 h
+      hours: environ 6 à 8 h
       price: "1 100 €"
+      launch_price: "950 €"
       moments_text: de la cérémonie au vin d’honneur
       covers: "Pour un mariage en petit comité ou un elopement : l’essentiel, au plus près de vous. La cérémonie, les photos officielles et le vin d’honneur."
-    - name: Le récit
-      hours: environ 10 h
-      included: séance de fiançailles offerte
-      price: "1 600 €"
-      moments_text: des préparatifs à l’ouverture du bal
-      covers: "Votre journée racontée des préparatifs jusqu’à l’ouverture du bal : tous les moments clés, avec une séance de fiançailles avant le jour J. La formule que je conseille au plus grand nombre."
     - name: Le roman
-      hours: environ 12 h
-      included: séance de fiançailles offerte, album relié en lin
-      price: "2 200 €"
+      hours: environ 10 à 12 h
+      price: "1 600 €"
+      launch_price: "1 300 €"
       moments_text: des préparatifs à la soirée dansante
-      covers: Toute votre histoire, jusqu’à la soirée dansante, et un album relié en lin pour la tenir entre vos mains.
+      covers: "Votre journée entière, des préparatifs jusqu’à la soirée dansante : tous les moments clés, pour que rien de votre histoire ne manque."
 en:
+  launch_home: "First season, for up to eight weddings from May to September 2027:"
+  launch_at: at
+  launch_extra: free engagement session
+  launch_instead: instead of
   session_price: "€200"
   menu_wedding: The wedding
   menu_sessions: The sessions
@@ -43,20 +59,15 @@ en:
   session_line: About an hour, out on a walk
   session_details: about an hour, every good photograph, delivered within three weeks
   collections:
-    - name: The storiette
-      hours: about 6 h
+    - name: The story
+      hours: about 6 to 8 h
       price: "€1,100"
+      launch_price: "€950"
       moments_text: from the ceremony to the drinks reception
       covers: "For a small wedding or an elopement: the essentials, up close. The ceremony, the formal photos and the drinks reception."
-    - name: The story
-      hours: about 10 h
-      included: free engagement session
-      price: "€1,600"
-      moments_text: from getting ready to the first dance
-      covers: "Your day told from getting ready to the first dance: every key moment, with an engagement session before the big day. The collection I recommend to most couples."
     - name: The novel
-      hours: about 12 h
-      included: free engagement session, linen-bound album
-      price: "€2,200"
+      hours: about 10 to 12 h
+      price: "€1,600"
+      launch_price: "€1,300"
       moments_text: from getting ready to the evening dancing
-      covers: Your whole story, right through to the dancing, with a linen-bound album to hold it in your hands.
+      covers: "Your whole day, from getting ready to the evening dancing: every key moment, so that nothing of your story is missing."

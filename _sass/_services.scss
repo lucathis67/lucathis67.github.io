@@ -158,6 +158,45 @@
 // rather than a list of facts (Lucas, 3 Dec 2026). Since 10 Dec 2026
 // (Lucas): set beside the photograph of the couple leaving the chapel, with
 // the contact button. Phones: the photograph edge to edge, then the text.
+// « Ma première saison » (12 December 2026, proposal for Lucas to review):
+// launch prices for the 2027 weddings, under the usual menu, which stays
+// visible. A quiet insert in the 600px reading column, between two thin
+// rules, the launch prices set like the menu (_includes/price-launch.html).
+.service-launch {
+  max-width: calc(var(--reading-width) + 2 * var(--gutter-mobile));
+  margin: var(--space-block) auto 0;
+  padding: var(--space-8) var(--gutter-mobile);
+  border-block: var(--border-default);
+  text-align: center;
+}
+.service-launch > .section-title {
+  margin: 0 0 var(--space-heading-after);
+}
+.service-launch > p {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-size-small);
+}
+.service-launch > p:last-child {
+  margin-bottom: 0;
+  font-style: italic;
+  color: var(--color-heading);
+}
+.service-launch .price-menu {
+  max-width: 480px;
+  margin-bottom: var(--space-5);
+}
+// On the homepage, one line in italics under the wedding collections.
+.price-menu-launch-line {
+  margin: 8px 0 0;
+  font-size: var(--text-size-small);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+.price-menu-launch-line + .price-menu-title {
+  margin-top: var(--space-9);
+}
+
 .service-after {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

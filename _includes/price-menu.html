@@ -10,7 +10,8 @@
   Données : _data/offres.yml.
   Paramètres :
   - home=true : rangée de l'accueil, les deux rubriques avec leurs titres,
-    sans les descriptions `covers` ;
+    sans les descriptions `covers`, et sous les formules de mariage la ligne
+    des tarifs de première saison (`launch_home`, 12 décembre 2026) ;
   - part="mariage" ou part="seances" : un chapitre de Prestations (10 décembre
     2026), sans titre de rubrique (la page de titre du chapitre le porte) ;
     les formules de mariage avec leurs descriptions, ou la ligne des séances
@@ -26,13 +27,19 @@
     {%- for c in o.collections %}
     <li>
       <p class="price-menu-line"><span class="price-menu-name">{{ c.name }}</span><span class="price-menu-leader" aria-hidden="true"></span><span class="price-menu-price">{{ c.price }}</span></p>
-      <p class="price-menu-details">{{ c.hours | replace: " h", "&nbsp;h" }}, {{ c.moments_text }}{% if c.included %}<br>{{ c.included | capitalize }}{% endif %}</p>
+      <p class="price-menu-details">{{ c.hours | replace: " h", "&nbsp;h" | replace: " à ", "&nbsp;à " | replace: " to ", "&nbsp;to " }}, {{ c.moments_text }}{% if c.included %}<br>{{ c.included | capitalize }}{% endif %}</p>
       {%- unless include.home %}
       <p class="price-menu-covers">{{ c.covers }}</p>
       {%- endunless %}
     </li>
     {%- endfor %}
   </ul>
+  {%- if include.home and o.launch_home %}
+  {%- assign launch = o.collections | where_exp: "c", "c.launch_price" %}
+  {%- if launch.size > 0 %}
+  <p class="price-menu-launch-line">{{ o.launch_home }} {% for c in launch %}<span class="nowrap">{{ c.name }}</span> {{ o.launch_at }} <span class="nowrap">{{ c.launch_price }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}{% if o.launch_extra %}, {{ o.launch_extra }}{% endif %}.</p>
+  {%- endif %}
+  {%- endif %}
   {%- endunless %}
   {%- if include.part == "seances" %}
   <ul class="price-menu-list">
