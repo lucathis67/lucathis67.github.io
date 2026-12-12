@@ -25,11 +25,9 @@ fr:
   menu_dialog: Menu de navigation
   menu_mobile_nav: Navigation mobile
   footer_text: "Photographe de mariages et de couples.<br>À Strasbourg et partout en Alsace."
-  footer_contact: Restons en contact
   legal_notice: Mentions légales
   legal_url: /mentions-legales.html
   contact_url: /contact.html
-  invitation_eyebrow: Faisons connaissance
   invitation_title: Quelle histoire <span class="nowrap">allons-nous</span> raconter ?
   invitation_text: "L'envie de belles photos à deux, pour <span class=\"nowrap\">vous-mêmes</span> ou pour offrir, ou un mariage qui se prépare ? Écrivez-moi un petit mot sur ce que vous imaginez, je serai ravi d'en discuter avec vous !"
   invitation_button: Écrire à Lucas
@@ -46,8 +44,6 @@ fr:
   # {n} et {total} sont remplacés par le numéro de la photo et leur nombre.
   viewer_counter: "Photographie {n} sur {total}"
   viewer_enlarge: "Agrandir la photographie {n} sur {total}"
-  # Mois, pour les dates des étiquettes et de « À la une » (kicker.html, index.html).
-  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
   # Fin d’article : reportages précédent et suivant.
   story_nav_label: Autres reportages
   story_previous: Reportage précédent
@@ -71,11 +67,9 @@ en:
   menu_dialog: Navigation menu
   menu_mobile_nav: Mobile navigation
   footer_text: "Wedding and couple photographer.<br>In Strasbourg and throughout Alsace."
-  footer_contact: Keep in touch
   legal_notice: Legal notice
   legal_url: /en/legal-notice.html
   contact_url: /en/contact.html
-  invitation_eyebrow: Let’s get to know each other
   invitation_title: What story shall we tell?
   invitation_text: "Thinking of some beautiful photos of the two of you, for yourselves or as a gift, or planning a wedding? Drop me a line about what you have in mind, I’d love to talk it over with you!"
   invitation_button: Write to Lucas
@@ -91,7 +85,6 @@ en:
   viewer_error: This photograph can’t be displayed. You can move on to the next one.
   viewer_counter: "Photograph {n} of {total}"
   viewer_enlarge: "Enlarge photograph {n} of {total}"
-  months: [January, February, March, April, May, June, July, August, September, October, November, December]
   story_nav_label: More stories
   story_previous: Previous story
   story_next: Next story

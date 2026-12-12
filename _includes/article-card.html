@@ -1,14 +1,13 @@
-{% comment %} Carte de l’accueil : surtitre (catégorie · lieu, kicker.html), titre, puis le chapeau (standfirst) s’il est fourni, sinon le texte (body), et le lien vers le reportage. Avec compact=true (une de l’accueil, 3 décembre 2026, essai) : photo, surtitre et titre seulement, le titre étant le lien. {% endcomment %}
+{% comment %} Carte de l’accueil : titre, puis le chapeau (standfirst) s’il est fourni, sinon le texte (body), et le lien vers le reportage. Avec compact=true (une de l’accueil, 3 décembre 2026, essai) : photo et titre seulement, le titre étant le lien. {% endcomment %}
 <article class="story-card">
   <a class="story-image-link" href="{{ include.url | relative_url }}" tabindex="-1" aria-hidden="true">
     {% include image.html src=include.image alt=include.alt height=include.height width=include.width loading=include.loading fetchpriority=include.fetchpriority %}
   </a>
   <div class="story-copy">
-    {% include kicker.html category=include.category location=include.location %}
     <h2 class="article-title"><a href="{{ include.url | relative_url }}">{{ include.title | escape }}</a></h2>
     {%- unless include.compact %}
     {% if include.standfirst %}<p class="standfirst story-standfirst">{{ include.standfirst | escape }}</p>{% else %}{{ include.body }}{% endif %}
-    <p class="story-action"><a class="text-link" href="{{ include.url | relative_url }}">{{ include.label | escape }} <span aria-hidden="true">→</span></a></p>
+    <p class="story-action"><a class="text-link" href="{{ include.url | relative_url }}">{{ include.label | escape }}</a></p>
     {%- endunless %}
   </div>
 </article>

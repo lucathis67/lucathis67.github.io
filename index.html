@@ -24,13 +24,7 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
 %}
 
 <section class="home-une" id="a-la-une" aria-labelledby="home-une-title">
-  <div class="home-introduction">
-    {%- comment -%} Le mois et l’année du reportage le plus récent (`date` le plus tardif des articles), comme la date d’un numéro de journal (28 novembre 2026). {%- endcomment -%}
-    {%- assign une_latest = site.pages | where: 'layout', 'article' | where: 'lang', page.lang | where_exp: 'item', 'item.date' | sort: 'date' | last -%}
-    {%- assign une_month = une_latest.date | date: "%-m" | minus: 1 %}
-    <h2 class="eyebrow une-title" id="home-une-title">Portfolio{% if une_latest %}<span class="kicker-separator" aria-hidden="true">&nbsp;·</span> <time class="une-date" datetime="{{ une_latest.date | date: '%Y-%m' }}">{{ t.months[une_month] }} {{ une_latest.date | date: "%Y" }}</time>{% endif %}</h2>
-    <a class="text-link" href="{{ '/portfolio.html' | relative_url }}">Tous les reportages <span aria-hidden="true">→</span></a>
-  </div>
+  <h2 class="visually-hidden" id="home-une-title">Portfolio</h2>
   {%- comment -%} Les trois reportages qui suivent celui de la couverture, du plus récent au plus ancien, en photo verticale (3 décembre 2026, décidé par Lucas : la couverture montre le dernier reportage, ces cartes les trois suivants, sans doublon ; _sass/_cover.scss). {%- endcomment %}
   <div class="une-cards">
       {% assign article = site.pages | where: 'url', '/articles/mariage-laure-et-nicolas.html' | first %}
@@ -38,7 +32,6 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
         image="/images/mariage-laure-et-nicolas/laure-nicolas-14.jpg"
         alt="Laure et Nicolas, accoudés à une balustrade en pierre, se regardent."
         width=800 height=1200
-        category=article.category location=article.location
         title=article.heading
         url="/articles/mariage-laure-et-nicolas.html"
       %}
@@ -48,7 +41,6 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
         image="/images/fiancailles-orangerie/fiancailles-orangerie-6.jpg"
         alt="Julie, debout derrière Adrien, passe ses bras autour du cou de son fiancé."
         width=800 height=1200
-        category=article.category location=article.location
         title=article.heading
         url="/articles/fiancailles-orangerie.html"
       %}
@@ -58,32 +50,29 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
         image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
         alt="Laure et Nicolas tiennent ensemble un carnet de messe."
         width=800 height=1200
-        category=article.category location=article.location
         title=article.heading
         url="/articles/mariage-cathedrale-strasbourg.html"
       %}
   </div>
-  <p class="une-more"><a class="text-link" href="{{ '/portfolio.html' | relative_url }}">Voir tous les reportages <span aria-hidden="true">→</span></a></p>
+  <p class="une-more"><a class="text-link" href="{{ '/portfolio.html' | relative_url }}">Découvrir le portfolio</a></p>
 </section>
 
 <section class="landing-about" aria-labelledby="landing-about-title">
-  <p class="eyebrow landing-about-eyebrow">À propos</p>
   <img src="{{ '/images/infos/infos-1-261.jpg' | relative_url }}" alt="Portrait de Lucas Mathis." width="800" height="1200" loading="lazy">
   <div>
     <h2 class="section-title" id="landing-about-title">Bonjour, moi c’est Lucas !</h2>
     <p>Installé près de Strasbourg, je suis photographe de mariages et de couples partout en Alsace. J’aime photographier les liens entre les personnes qui s'aiment : mettre en lumière une façon unique de se regarder, de s'écouter, de se toucher.</p>
     <p>Avant un mariage ou une séance, je prends le temps de faire connaissance avec vous. Pendant un reportage, je suis attentif aux moments attendus et à ceux qui surviennent sans prévenir. Je photographie comme si j'écrivais une histoire, avec l'envie que vous puissiez vous y reconnaître.</p>
-    <a class="text-link" href="{{ '/a-propos.html' | relative_url }}">En savoir un peu plus sur moi <span aria-hidden="true">→</span></a>
+    <a class="text-link" href="{{ '/a-propos.html' | relative_url }}">En savoir un peu plus sur moi</a>
   </div>
 </section>
 
 <section class="home-services" aria-labelledby="home-services-title">
   <img class="home-services-photo" src="{{ '/images/mariage-cathedrale/mariage-cathedrale-352.jpg' | relative_url }}" alt="Laure et Nicolas se tiennent debout en recueillement devant les prie-Dieu." width="800" height="1200" loading="lazy">
   <div class="home-services-text">
-    <p class="eyebrow">Prestations</p>
     <h2 class="section-title" id="home-services-title">Choisissez jusqu’où je vous accompagne</h2>
     {% include price-menu.html home=true %}
-    <a class="text-link" href="{{ '/prestations.html' | relative_url }}">Voir les formules et les tarifs <span aria-hidden="true">→</span></a>
+    <a class="text-link" href="{{ '/prestations.html' | relative_url }}">Voir les formules et les tarifs</a>
   </div>
 </section>
 {% include contact-invitation.html %}
