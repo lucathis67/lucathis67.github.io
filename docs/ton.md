@@ -31,7 +31,8 @@ Rappel des règles de [`CLAUDE.md`](../CLAUDE.md) : ne pas réécrire la voix de
 ## Libellés
 
 - **Boutons de contact** : « Écrire à Lucas » partout (invitation, accueil, Contact) : point de vue du visiteur, rappelle son nom. Sur Prestations seulement, « Vérifier mes disponibilités » pour les deux offres (choix de Lucas, 3 décembre 2026).
-- Couverture de l'accueil : « Lire leur histoire → » vers le reportage d'où vient la photo ; il fait écho au texte d'introduction (« des histoires d'amour ») (idée de Lucas, 3 décembre 2026).
+- Couverture de l'accueil : « Lire leur histoire » vers le reportage d'où vient la photo ; il fait écho au texte d'introduction (« des histoires d'amour ») (idée de Lucas, 3 décembre 2026).
+- Sous les reportages de l'accueil : « Découvrir le portfolio », simple lien (12 décembre 2026, choix de Lucas). Les liens internes n'ont plus de flèche ; ↗ reste sur les liens externes.
 
 ## Textes alternatifs
 

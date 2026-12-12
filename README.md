@@ -82,7 +82,7 @@ git push -u origin article/mon-reportage
 | `_data/navigation.yml` | Menu, one list per language (`side` and `cta` keys) |
 | `_data/translations.yml` | Interface text per language (same keys in `fr` and `en`), month names |
 | `_layouts/` | `default` (document shell), `page`, `article`, `profile` (About and Contact) |
-| `_includes/` | Head and metadata (`head.html`, `schema.html`), header and menu, homepage cover (`home-cover.html`), cards (`article-card.html`), kicker (`kicker.html`), contact invitation, article navigation, photo viewer, ornaments, image helper |
+| `_includes/` | Head and metadata (`head.html`, `schema.html`), header and menu, homepage cover (`home-cover.html`), cards (`article-card.html`), contact invitation, article navigation, photo viewer, ornaments, image helper |
 | `_plugins/` | `typographie.rb` (French typography at build time), `images-webp.rb` (adds `srcset` and `sizes` to every `<img>`) |
 | `_sass/`, `assets/css/styles.scss` | Styles, compiled to `/assets/css/styles.css` (see « Styling system ») |
 | `assets/js/` | `script.js` (header, menu, homepage cover, FAQ…), `photo-viewer.js` |
@@ -109,7 +109,7 @@ Wrap internal links and image paths in `relative_url`:
 <a href="{{ '/contact.html' | relative_url }}">Me contacter</a>
 ```
 
-Internal links end with →, external ones (Instagram) with ↗. Every photograph needs a precise, descriptive `alt`, and its `width` and `height`.
+Internal links have no arrow; external ones (Instagram, Pinterest) end with ↗ (12 December 2026). Every photograph needs a precise, descriptive `alt`, and its `width` and `height`.
 
 **Every French change has an English counterpart** in `en/` (British English). See « English version ».
 
@@ -153,9 +153,8 @@ Internal links end with →, external ones (Instagram) with ↗. Every photograp
 
 - The `assign` line reads the story's category, place and title from its own front matter: only the URL changes from one card to the next.
 - `image` is an upright photograph, cropped to 4:5 on the card; it can differ from the story's cover.
-- `compact=true` shows only the photograph, the kicker and the title (the title is the link). Without it, the card can also show `standfirst` (or `body`) and a link labelled `label`; the homepage cards no longer pass them.
-- On phones, the three cards become a strip that scrolls sideways, under the centred « Portfolio » label, with « Voir tous les reportages → » below it (`<p class="une-more">`, phones only; computers have « Tous les reportages → » beside the label).
-- The month and year after « Portfolio » (computers and tablets) are automatic: those of the most recent story (`date`).
+- `compact=true` shows only the photograph and the title (the title is the link). Without it, the card can also show `standfirst` (or `body`) and a link labelled `label`; the homepage cards no longer pass them.
+- On computers and tablets, the first card is shown large (six columns) and the two others beside it, one above the other. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Découvrir le portfolio » link (`<p class="une-more">`).
 
 To feature a new story: it goes in the cover (photograph, caption, `more_url`), the story that was in the cover becomes the first card, and the last card drops off. Each card's URL, photograph and `alt` change together. Do the same in `en/index.html` with the English URL and `alt`. The Portfolio needs nothing: it lists every story on its own.
 
@@ -165,7 +164,7 @@ To feature a new story: it goes in the cover (photograph, caption, `more_url`), 
 
 ### Articles
 
-A story is an ordinary page with `layout: article` in `articles/`, not a Jekyll post. Every story opens as an album page: an opening photograph, the kicker (category · place · month and year), the title and the standfirst, then the chapters with photographs between them, and the two closing rules, links to the neighbouring stories and the contact invitation, all added by the layout.
+A story is an ordinary page with `layout: article` in `articles/`, not a Jekyll post. Every story opens as an album page: an opening photograph, the title and the standfirst, then the chapters with photographs between them, and the two closing rules, links to the neighbouring stories and the contact invitation, all added by the layout.
 
 **1. Create the files**
 
@@ -187,7 +186,7 @@ It writes `-400`, `-800`, `-1600` and `-2400.webp` next to each JPEG (only the w
 | Field | Use |
 | --- | --- |
 | `publication_order` | A unique number, higher than every other story: the Portfolio and the end-of-story links follow it |
-| `date` | `YYYY-MM-DD`, the day it goes online. Its month and year appear in the kicker, and after « Portfolio » on the homepage. Add `last_modified_at:` after a substantial change |
+| `date` | `YYYY-MM-DD`, the day it goes online. Used for the structured data and the sitemap (no longer shown on the page since 12 December 2026). Add `last_modified_at:` after a substantial change |
 | `ref` | A short identifier shared with the English version |
 | `title`, `heading`, `description`, `permalink` | Search title (`… \| Lucas Mathis Art`), visible title, meta description, URL (`/articles/mon-reportage.html`) |
 | `category`, `location` | Kicker: « Mariage », « Strasbourg · Cathédrale Notre-Dame » (each part separated by « · » stays on one line) |
@@ -261,7 +260,7 @@ Write its body in HTML below the closing `---`, add its English twin in `en/` wi
 | `assets/css/fonts.css` | Local fonts: EB Garamond, Cormorant Garamond, Source Sans 3 |
 | `_sass/_tokens.scss` | Colours, fonts, spacing scale, grid gutter, content and reading widths, type sizes on phones |
 | `_sass/_breakpoints.scss` | Responsive mixins: `mobile` (≤ 800 px), `above-mobile`, `tablet-only` (801–1400 px), `tablet-and-below`, `desktop` (> 1400 px), `nav-hamburger` (≤ 1200 px) |
-| `_sass/_base.scss` | Document, paper, typography, links, kickers, page introductions |
+| `_sass/_base.scss` | Document, paper, typography, links, page introductions |
 | `_sass/_header.scss`, `_sass/_masthead.scss` | Header layout; fixed header and its rule |
 | `_sass/_navigation.scss`, `_sass/_mobile-menu.scss` | Desktop links and language switcher; mobile menu |
 | `_sass/_cover.scss` | Homepage cover and « Portfolio » cards |
