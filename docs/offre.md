@@ -2,16 +2,26 @@
 
 Les prestations de Lucas, ses prix et les faits qu'il a confirmés. **Seules informations utilisables sur les prestations** ; tout le reste reste à demander à Lucas (marquer `[à compléter]`). Index : [`CLAUDE.md`](../CLAUDE.md). La mise en page de Prestations est dans [`charte-graphique.md`](charte-graphique.md).
 
-## Formules et tarifs (3 décembre 2026, revus par Lucas le même jour)
+## Formules et tarifs (3 décembre 2026 ; deux formules depuis le 12 décembre 2026)
 
-- **Mariage, trois formules** (noms choisis par Lucas ; en anglais : The storiette, The story, The novel) :
-  - **La nouvelle** : environ 6 h, **1 100 €**, la plus intime (petit comité, elopement). Elle couvre la cérémonie, les photos officielles et le vin d'honneur.
-  - **Le récit** : environ 10 h, tous les moments clés jusqu'à l'ouverture du bal, séance de fiançailles offerte, **1 600 €**. La formule centrale, conseillée au plus grand nombre.
-  - **Le roman** : environ 12 h, jusqu'à la soirée dansante, séance de fiançailles offerte et album relié en lin inclus, **2 200 €**. La plus luxueuse.
-- **Séance de fiançailles ou de couple : 200 €**, une seule offre avec ses deux usages (relevée par Lucas le 3 décembre 2026 pour s'accorder aux formules de mariage).
-- Une journée qui ne rentre dans aucune formule se discute : la phrase de souplesse (« Votre journée ne rentre dans aucune de ces formules ? ») remplace l'ancienne mention d'un tarif horaire supplémentaire (décision de Lucas).
-- **Album relié en lin en option** : format et prix à décider ; masqué sur Prestations (commentaire Liquid dans `prestations.html` et `en/services.html`) jusqu'aux premiers essais d'impression (décision de Lucas, 3 décembre 2026).
+- **Mariage, deux formules** (décision de Lucas, 12 décembre 2026 : Le récit, « moins littéraire », est abandonné, en attendant les essais d'album ; en anglais : The story, The novel) :
+  - **La nouvelle** : environ 6 à 8 h, **1 100 €**, la plus intime (petit comité, elopement). Elle couvre la cérémonie, les photos officielles et le vin d'honneur.
+  - **Le roman** : la journée entière, environ 10 à 12 h, des préparatifs à la soirée dansante, **1 600 €**. Il ne comprend plus ni album ni séance de fiançailles (12 décembre 2026).
+- **Séance de fiançailles ou de couple : 200 €**, une seule offre avec ses deux usages (relevée par Lucas le 3 décembre 2026 pour s'accorder aux formules de mariage). En 2027, offerte aux huit mariages de la première saison, quelle que soit la formule (voir plus bas). Hors 2027, est-elle incluse dans Le roman ? **À trancher par Lucas** ; le site n'en dit rien.
+- Une journée qui ne rentre dans aucune formule, ou se situe entre les deux (vers 9 h), se discute : la phrase de souplesse (« Votre journée se situe entre les deux, ou ne rentre dans aucune de ces formules ? ») remplace l'ancienne mention d'un tarif horaire supplémentaire (décision de Lucas).
+- **Album relié en lin en option, sur demande** (12 décembre 2026) : le site dit seulement qu'il existe et que Lucas en donne le détail sur demande ; le détail ira dans la brochure. Format et prix à décider après les premiers essais d'impression.
 - Ce que comprend chaque formule est présenté en un court paragraphe « Après le mariage » plutôt qu'en liste.
+
+## Tarifs de première saison 2027 (proposition du 12 décembre 2026, à valider par Lucas)
+
+Pour lancer l'activité et étoffer le portfolio, Lucas a demandé d'appliquer la proposition de Claude (12 décembre 2026) ; textes et conditions restent à relire :
+
+- **Pour huit mariages au plus, célébrés de mai à septembre 2027** : La nouvelle **950 €** (au lieu de 1 100 € ; le prix payé par le couple de juin 2027, relevé de 900 à 950 € par Lucas le 12 décembre 2026), Le roman **1 300 €** (au lieu de 1 600 €). Les séances réservées seules (200 €) gardent leur tarif.
+- **Séance de fiançailles offerte aux huit mariages de 2027, quelle que soit la formule** (Lucas, 12 décembre 2026). La carte habituelle reste affichée à côté ; **en 2028, retour à la carte**.
+- **Contreparties souhaitées, aucune n'est exigée** (Lucas, 12 décembre 2026) : l'accord pour montrer quelques photos du mariage sur le site et sur Instagram, un avis Google, un court témoignage. L'avis ne pourrait de toute façon pas être une condition : Google interdit d'offrir une remise en échange d'un avis (règles des contenus de Maps), et l'avis pourrait être retiré.
+- L'album relié en lin reste une option payante, hors de cette offre.
+- Où : `launch_price` des formules dans `_data/offres.yml` ; encart « Ma première saison, en 2027 » (`#premiere-saison`, `_includes/price-launch.html`) dans le chapitre du mariage de Prestations ; une ligne en italique sous les formules de mariage de l'accueil ; méta-descriptions de Prestations (« tarifs de lancement en 2027 »). Les données structurées (`business.offers`) gardent les tarifs habituels. À retirer à la fin de la saison 2027.
+- Le couple de juin 2027 (qui refuse la diffusion de ses images) paie 950 € : c'est le tarif de lancement de La nouvelle (Lucas, 12 décembre 2026).
 
 **Où sont écrits les prix :** à un seul endroit pour les pages, `_data/offres.yml` (français et anglais). Les garder identiques à `business.offers` de `_config.yml` et aux méta-descriptions de `prestations.html` et `en/services.html`.
 
@@ -32,7 +42,7 @@ Les prestations de Lucas, ses prix et les faits qu'il a confirmés. **Seules inf
 - **Météo (séances) :** si les conditions sont trop défavorables, Lucas propose de reporter gratuitement la séance à une date qui convient à tous (10 décembre 2026).
 - **Cérémonies et couples (10 décembre 2026) :** Lucas photographie les cérémonies religieuses et laïques, et les couples LGBT+ (« LGBT friendly », à dire sur le site).
 - **Pose le jour J :** Lucas guide aussi les mariés le jour du mariage ; ils n'ont pas besoin de savoir poser (10 décembre 2026).
-- **Couverture plus courte que La nouvelle :** possible (la cérémonie seule, par exemple), mais le site reste vague : la phrase « Votre journée ne rentre dans aucune de ces formules ? » le couvre. Prestations dit « des moments clés à la journée entière » (10 décembre 2026).
+- **Couverture plus courte que La nouvelle :** possible (la cérémonie seule, par exemple), mais le site reste vague : la phrase la phrase de souplesse le couvre. Prestations dit « des moments clés à la journée entière » (10 décembre 2026).
 
 ## « Portraits » (réglé le 25 novembre 2026)
 

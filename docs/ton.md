@@ -40,4 +40,4 @@ Ceux du site sont exemplaires (précis, descriptifs). En écrire de même niveau
 
 ## Traduction
 
-La version anglaise est en anglais britannique (`en_GB`). Noms anglais des formules : The storiette, The story, The novel. Mécanique des pages anglaises : [`technique.md`](technique.md), « Version anglaise ».
+La version anglaise est en anglais britannique (`en_GB`). Noms anglais des formules : The story (La nouvelle), The novel (Le roman), depuis le 12 décembre 2026. Mécanique des pages anglaises : [`technique.md`](technique.md), « Version anglaise ».
