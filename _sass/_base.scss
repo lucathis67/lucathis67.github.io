@@ -69,9 +69,12 @@ a:link, a:visited, a:active {
 }
 // Hover (12 December 2026, Lucas's request after the audit of the
 // « generated » look): a clear step down in contrast, the secondary colour,
-// at once and without animation. The underline (currentColor) follows.
+// at once and without animation, and the underline disappears (made
+// transparent, so the words do not move). Buttons and the header menu keep
+// their own rules.
 a:hover {
   color: var(--color-linen-ink);
+  border-bottom-color: transparent;
 }
 // "Aller au contenu": the first link of every page, shown only when it
 // receives keyboard focus (accessibility audit, 27 November 2026).

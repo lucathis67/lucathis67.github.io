@@ -68,13 +68,9 @@
   font-weight: 450;
   color: var(--color-heading);
 }
-// The stories' row opens with a rule, like the other sections of the page;
-// its title (« Portfolio ») is for screen readers only since 12 December
-// 2026.
-.home-une {
-  padding-top: var(--space-section-inner);
-  border-top: var(--border-default);
-}
+// The stories' row follows the cover without a rule (12 December 2026,
+// Lucas); its title (« Portfolio ») is for screen readers only.
+
 // The homepage's H1 (28 November 2026): on wide screens, its words are shown
 // by the header's subtitle, so it stays for screen readers only; on phones
 // and tablets (menu button, up to 1200 px), where the header has no
@@ -102,12 +98,6 @@
     clip-path: none;
     white-space: normal;
   }}
-@include bp.mobile {
-  .home-une {
-    padding-top: 0;
-    border: 0;
-  }
-}
 // Services row (3 December 2026, direction B of the offer audit): a wedding
 // photograph, then the price menu (_includes/price-menu.html home=true,
 // 10 December 2026).

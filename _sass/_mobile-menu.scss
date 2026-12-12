@@ -190,8 +190,9 @@ html.menu-open {
   text-align: left;
 }
 
+// Hover: the secondary colour, as every link of the site (12 December 2026).
 .mobile-menu nav a:hover {
-  opacity: .75;
+  color: var(--color-linen-ink);
 }
 
 // Current page: in italics, same weight (real Source Sans italic, see

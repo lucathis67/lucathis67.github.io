@@ -202,13 +202,11 @@ html:has(.home-cover) {
   }
 }
 
-// The stories' row after the cover (3 December 2026, Lucas's request;
-// recomposed on 12 December 2026 after the audit of the « generated » look):
-// no label any more, and no three identical cards. On wider screens, like a
-// magazine's contents page, the most recent story is shown large (six
-// columns of the shared grid), the two others beside it, one above the
-// other, their photograph next to their title (six columns); on phones, the
-// cards follow one another in a strip (below).
+// The stories' row after the cover (3 December 2026, Lucas's request): the
+// three stories that follow the cover's as cards with a vertical photograph
+// (4:5), in a row of three equal cards (Lucas, 12 December 2026: the cover is
+// the main story, which already gives the hierarchy); on phones, the cards
+// follow one another in a strip (below). No label since 12 December 2026.
 .home-cover + .home-une {
   margin-top: var(--space-section);
 }
@@ -224,45 +222,20 @@ html:has(.home-cover) {
 @include bp.above-mobile {
   .home-une .une-cards {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--grid-gutter);
   }
-  .home-une .une-cards .story-card:first-child {
-    grid-column: 1 / span 6;
-    grid-row: 1 / -1;
+  .home-une .une-cards .story-copy {
+    padding-top: 22px;
   }
-  .home-une .une-cards .story-card:first-child .story-copy {
-    padding-top: 20px;
-  }
-  .home-une .une-cards .story-card:first-child .article-title {
-    max-width: 22ch;
+  .home-une .une-cards .article-title {
     margin: 0;
-    font-size: clamp(1.9rem, 2.4vw, 2.3rem);
-  }
-  .home-une .une-cards .story-card:not(:first-child) {
-    grid-column: 7 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 20px;
-    align-items: end;
-    align-self: start;
-  }
-  // The last one ends level with the large story, title included.
-  .home-une .une-cards .story-card:nth-child(3) {
-    align-self: end;
-  }
-  .home-une .une-cards .story-card:not(:first-child) .story-copy {
-    padding: 0;
-  }
-  .home-une .une-cards .story-card:not(:first-child) .article-title {
-    margin: 0;
-    font-size: 1.35rem;
+    font-size: 1.7rem;
   }
 }
 @include bp.tablet-only {
-  .home-une .une-cards .story-card:not(:first-child) .article-title {
-    font-size: 1.15rem;
+  .home-une .une-cards .article-title {
+    font-size: 1.45rem;
   }
 }
 // On phones, the three cards form a strip that scrolls sideways under the

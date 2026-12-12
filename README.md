@@ -154,7 +154,7 @@ Internal links have no arrow; external ones (Instagram, Pinterest) end with ↗ 
 - The `assign` line reads the story's category, place and title from its own front matter: only the URL changes from one card to the next.
 - `image` is an upright photograph, cropped to 4:5 on the card; it can differ from the story's cover.
 - `compact=true` shows only the photograph and the title (the title is the link). Without it, the card can also show `standfirst` (or `body`) and a link labelled `label`; the homepage cards no longer pass them.
-- On computers and tablets, the first card is shown large (six columns) and the two others beside it, one above the other. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Découvrir le portfolio » link (`<p class="une-more">`).
+- On computers and tablets, three equal cards in a row. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Découvrir le portfolio » link (`<p class="une-more">`).
 
 To feature a new story: it goes in the cover (photograph, caption, `more_url`), the story that was in the cover becomes the first card, and the last card drops off. Each card's URL, photograph and `alt` change together. Do the same in `en/index.html` with the English URL and `alt`. The Portfolio needs nothing: it lists every story on its own.
 

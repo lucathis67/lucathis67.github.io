@@ -13,31 +13,16 @@
 }
 
 // Quiet details. Story cards are not clickable as a whole (27 November
-// 2026): a hover cue appears only on the link under the pointer. The
-// photograph of a card on the homepage and in the portfolio grows a little
-// inside its frame when it is hovered itself (left out for visitors who
-// prefer less motion, and on touch screens).
+// 2026): a hover cue appears only on the link under the pointer. The slight
+// zoom of card photographs on hover was removed on 12 December 2026 (Lucas).
 //
 // Links (12 December 2026, Lucas's request after the audit of the
 // « generated » look): no arrow any more, except ↗ on external links, and no
 // animation. On hover, every link simply takes the secondary colour, a clear
-// step down in contrast (a:hover in _base.scss); its line follows.
-.story-image-link {
-  overflow: hidden;
-}
+// step down in contrast, and its line disappears (a:hover in _base.scss).
 @media (hover: hover) {
   .story-navigation-link:hover .story-navigation-title {
     color: var(--color-linen-ink);
-  }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .story-image-link img,
-  .portfolio-image-link img {
-    transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  .story-image-link:hover img,
-  .portfolio-image-link:hover img {
-    transform: scale(1.03);
   }
 }
 
@@ -49,6 +34,9 @@ a.text-link:link, a.text-link:visited, a.text-link:active {
   background-repeat: no-repeat;
   background-position: left bottom;
   background-size: 100% 1px;
+}
+a.text-link:hover {
+  background-image: none;
 }
 
 // Buttons (27 November 2026): every button behaves like the header's Contact
