@@ -3,9 +3,8 @@
 .landing-about {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  // The text starts level with the top of the portrait (12 December 2026,
-  // audit of the « generated » look: centred, it floated beside it).
-  align-items: start;
+  // Image and text centred on each other (Lucas, 12 December 2026).
+  align-items: center;
   gap: 64px;
   margin: 0 auto;
   // The content stays 960px wide, but the rule runs the full width, like the
@@ -179,8 +178,8 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--grid-gutter);
-    // Title level with the top of the photograph (12 December 2026).
-    align-items: start;
+    // Image and text centred on each other (Lucas, 12 December 2026).
+    align-items: center;
   }
   .home-services-photo {
     grid-column: 1 / span 4;
