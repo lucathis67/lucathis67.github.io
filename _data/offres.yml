@@ -40,13 +40,13 @@ fr:
       price: "1 100 €"
       launch_price: "950 €"
       moments_text: de la cérémonie au vin d’honneur
-      covers: "Pour un mariage en petit comité ou un elopement : l’essentiel, au plus près de vous. La cérémonie, les photos officielles et le vin d’honneur."
+      covers: "Pour un mariage intimiste en petit comité ou un elopement."
     - name: Le roman
       hours: environ 10 à 12 h
       price: "1 600 €"
       launch_price: "1 300 €"
       moments_text: des préparatifs à la soirée dansante
-      covers: "Votre journée entière, des préparatifs jusqu’à la soirée dansante : tous les moments clés, pour que rien de votre histoire ne manque."
+      covers: "Pour un grand mariage, quand chaque moment de la journée compte autant que la cérémonie."
 en:
   launch_home: "First season, for up to eight weddings from May to September 2027:"
   launch_at: at
@@ -64,10 +64,10 @@ en:
       price: "€1,100"
       launch_price: "€950"
       moments_text: from the ceremony to the drinks reception
-      covers: "For a small wedding or an elopement: the essentials, up close. The ceremony, the formal photos and the drinks reception."
+      covers: "For an intimate wedding with just a few guests, or an elopement."
     - name: The novel
       hours: about 10 to 12 h
       price: "€1,600"
       launch_price: "€1,300"
       moments_text: from getting ready to the evening dancing
-      covers: "Your whole day, from getting ready to the evening dancing: every key moment, so that nothing of your story is missing."
+      covers: "For a big wedding, when every moment of the day matters as much as the ceremony."
