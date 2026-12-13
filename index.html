@@ -1,8 +1,8 @@
 ---
 layout: default
 ref: accueil
-title: "Photographe de mariages et de couples à Strasbourg | Lucas Mathis Art"
-description: "Photographe de mariages, de couples et de fiançailles à Strasbourg et partout en Alsace. Deux formules de mariage dès 1 100 €, séances à deux à 200 €."
+title: "Photographe de mariage à Strasbourg et en Alsace | Lucas Mathis Art"
+description: "Photographe de mariage à Strasbourg et partout en Alsace. Deux formules de mariage dès 1 100 €, et des séances de fiançailles ou de couple à 200 €."
 permalink: /
 main_class: landing-page
 home_cover: true
@@ -17,14 +17,15 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
   image_width=2400 image_height=1600
   image_mobile="/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-3.jpg"
   caption="Haie de raquettes pour Julie et Adrien !"
-  lede="Pour les couples qui se disent tout d'un regard"
+  lede="à Strasbourg et partout en Alsace"
   cta="Écrire à Lucas"
   more="Lire l'histoire de Julie et Adrien"
   more_url="/articles/mariage-notre-dame-schauenberg.html"
 %}
 
 <section class="home-une" id="a-la-une" aria-labelledby="home-une-title">
-  <h2 class="visually-hidden" id="home-une-title">Portfolio</h2>
+  {%- comment -%} La phrase qui ouvre les cartes (13 décembre 2026, idée de Lucas) : l’ancienne accroche de la couverture, qui dit à qui s’adresse le travail de Lucas juste au-dessus de trois couples, dans l’italique des titres de chapitre de Prestations (.service-opener-title, _sass/_services.scss). {%- endcomment %}
+  <h2 class="home-une-title" id="home-une-title">Pour les couples qui se disent tout d’un regard</h2>
   {%- comment -%} Les trois reportages qui suivent celui de la couverture, du plus récent au plus ancien, en photo verticale (3 décembre 2026, décidé par Lucas : la couverture montre le dernier reportage, ces cartes les trois suivants, sans doublon ; _sass/_cover.scss). {%- endcomment %}
   <div class="une-cards">
       {% assign article = site.pages | where: 'url', '/articles/mariage-laure-et-nicolas.html' | first %}
