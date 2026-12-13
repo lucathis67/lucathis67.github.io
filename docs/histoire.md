@@ -28,6 +28,7 @@ Ce qui a été essayé puis écarté, supprimé ou remplacé, les anciennes vale
 - **Menu mobile** : l'ancien fond charbon (28 novembre 2026).
 - **À propos et Contact** : l'ancien bandeau photo assombri avec le H1 imprimé dessus et le panneau qui le chevauchait (28 novembre 2026).
 - **Contact** (10 décembre 2026, https://claude.ai/artifact/Guda71btANF4dv45ALjDKH) : piste A « la page simple » (une colonne centrée, petit portrait signé, liens sous un filet) et piste C « le portrait et la lettre » (grand portrait à gauche, questions I, II, III, étapes en quatre colonnes). Lucas a retenu la piste B en lui empruntant la signature « Lucas » de la piste A.
+- **Contact, carte reliée** (13 décembre 2026, https://claude.ai/artifact/8eSg1ZAGJGYefFcEhYCj2q) : avant, la carte était nue (portrait et liens sur le papier), sur 4 colonnes, le texte sur 8 colonnes en deux blocs (`.contact-head` et `.contact-body`, sur deux rangées) séparés par 56 px (`--space-section-inner`), ce qui laissait environ 100 px de vide sous le chapô sur ordinateur ; sur téléphone, la carte suivait le chapô. Pistes écartées : B « l'ouverture d'album » (portrait relié sur 5 colonnes à gauche, comme À propos), C « la lettre reliée » (toute l'invitation dans une page de lin sur 12 colonnes), puis, autour de A, un encart plus grand : A1 (5 colonnes, liens empilés), A2 (6 colonnes, photo en 3:2), A3 (5 colonnes, prénom et liens sur une ligne). Lucas a gardé la taille de la carte de A avec le texte resserré (A4).
 
 ## Code et éléments supprimés ou remplacés
 
