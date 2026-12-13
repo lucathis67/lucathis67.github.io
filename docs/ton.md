@@ -40,4 +40,4 @@ Ceux du site sont exemplaires (précis, descriptifs). En écrire de même niveau
 
 ## Traduction
 
-La version anglaise est en anglais britannique (`en_GB`). Noms anglais des formules : The story (La nouvelle), The novel (Le roman), depuis le 12 décembre 2026. Mécanique des pages anglaises : [`technique.md`](technique.md), « Version anglaise ».
+La version anglaise est en anglais britannique (`en_GB`). Noms anglais des formules : The story (La nouvelle), The novel (Le roman), depuis le 12 décembre 2026. « Formules » se traduit par « collections », pas « packages » (choix de Lucas, 13 décembre 2026) ; « sur mesure » par « custom ». Mécanique des pages anglaises : [`technique.md`](technique.md), « Version anglaise ».
