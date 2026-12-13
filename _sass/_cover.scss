@@ -83,14 +83,17 @@ html:has(.home-cover) {
   gap: 16px;
   padding: 24px 6px 28px;
 }
-// Same face and weight as the other H1s (_title-fonts.scss), larger: it is
-// the title of the cover.
+// Same face, weight and size as the other H1s (13 December 2026, Lucas's
+// request, once the title was shortened to « Photographe de mariage »):
+// --type-page-title, about 49px at 1440px and 36px on phones, and
+// Cormorant's exception to the titles' size adjustment (_title-fonts.scss).
+// Until then it had its own sizes (about 37px seen at 1440px).
 .home-cover .home-cover-title {
   margin: 0;
   font-family: var(--font-brand);
-  font-size: var(--type-title-1, 2.15rem);
+  font-size: var(--type-page-title);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.005em;
   text-align: left;
   text-wrap: balance;
@@ -135,9 +138,6 @@ html:has(.home-cover) {
     gap: 56px;
     padding: 54px max(10px, (100% - var(--layout-max-width)) / 2) 30px;
   }
-  .home-cover .home-cover-title {
-    font-size: clamp(2.6rem, 4.4vw, 4.2rem);
-  }
 }
 
 // Landscape screens wider than a phone (laptops, desktops, tablets held
@@ -167,8 +167,12 @@ html:has(.home-cover) {
   // short screens (a 13-inch laptop in full screen) the title under the
   // photograph left it a thin strip. The title, the lede and the two links
   // now sit on a card of the site's paper laid on the photograph, like a
-  // label on a print (opaque since 12 December 2026), in its lower left corner, lined up with the central
-  // column; `text_side="right"` in the include moves it to the right, for a
+  // label on a print (opaque since 12 December 2026), in its lower left
+  // corner. Since 13 December 2026 (Lucas's request) it no longer lines up
+  // with the central column: it sits in the corner of the photograph, 28px
+  // from its left edge as from its bottom edge, at every width (it was
+  // aligned on the 1200px column, so farther in on wide screens);
+  // `text_side="right"` in the include moves it to the right, for a
   // photograph whose calm corner is on that side. Room is kept under the
   // photograph for the caption.
   .home-cover {
@@ -177,25 +181,32 @@ html:has(.home-cover) {
   .home-cover-text {
     position: absolute;
     z-index: 1;
+    // 28px above the photograph (which ends 48px above the cover's bottom)
+    // and 28px from its left edge (the cover's padding, 28px).
     bottom: 76px;
-    left: max(56px, (100% - var(--layout-max-width)) / 2);
+    left: 56px;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    width: min(24rem, 46%);
-    padding: 28px 30px 26px;
+    // As wide as the title needs at the page titles' size (13 December 2026;
+    // it was 24rem), six columns at most.
+    width: fit-content;
+    max-width: calc((min(var(--layout-max-width), 100% - 112px) - var(--grid-gutter)) / 2);
+    padding: 28px 32px 26px;
     // Opaque paper, without blur or shadow (12 December 2026, audit of the
     // « generated » look: the translucent frosted card read as an app panel).
     background: var(--surface-paper);
   }
   .home-cover-text-right .home-cover-text {
-    right: max(56px, (100% - var(--layout-max-width)) / 2);
+    right: 56px;
     left: auto;
   }
-  .home-cover .home-cover-title {
-    font-size: clamp(2.1rem, 2.8vw, 2.9rem);
-  }
+  // The lede at the size of the other pages' standfirsts (1.25rem,
+  // _page-top.scss) since 13 December 2026, Lucas's choice: it was 1.05rem,
+  // too small beside the title once at the page titles' size. The card's
+  // width (the title's) holds the line, so no 30ch limit here: the English
+  // line stays on one line too.
   .home-cover .home-lede {
-    font-size: 1.05rem;
+    max-width: none;
   }
   .home-cover-actions {
     margin-top: 16px;
@@ -209,9 +220,19 @@ html:has(.home-cover) {
 // three stories that follow the cover's as cards with a vertical photograph
 // (4:5), in a row of three equal cards (Lucas, 12 December 2026: the cover is
 // the main story, which already gives the hierarchy); on phones, the cards
-// follow one another in a strip (below). No label since 12 December 2026.
+// follow one another in a strip (below). No label since 12 December 2026; an
+// italic sentence opens the row since 13 December 2026 (.home-une-title).
 .home-cover + .home-une {
   margin-top: var(--space-section);
+}
+// The sentence that opens the cards (13 December 2026, Lucas's idea): centred,
+// in the italic of the Prestations chapters' names (_services.scss), at the
+// same distance from the cards as a chapter's name from its content.
+.home-une .home-une-title {
+  margin: 0 0 var(--space-section-inner);
+  padding-inline: var(--gutter-mobile);
+  text-align: center;
+  text-wrap: balance;
 }
 .home-une .une-cards .story-image-link img {
   aspect-ratio: 4 / 5;
@@ -231,14 +252,11 @@ html:has(.home-cover) {
   .home-une .une-cards .story-copy {
     padding-top: 22px;
   }
+  // The size of the small cards of the Portfolio (13 December 2026; it was
+  // 1.7rem, 1.45rem on tablets).
   .home-une .une-cards .article-title {
     margin: 0;
-    font-size: 1.7rem;
-  }
-}
-@include bp.tablet-only {
-  .home-une .une-cards .article-title {
-    font-size: 1.45rem;
+    font-size: clamp(1.6rem, 2.2vw, 2rem);
   }
 }
 // On phones, the three cards form a strip that scrolls sideways under the
@@ -266,20 +284,26 @@ html:has(.home-cover) {
   .home-une .une-cards .story-copy {
     padding: 18px 0 0;
   }
+  // The phone step of the Portfolio's titles (13 December 2026; it was
+  // --type-title-4).
   .home-une .une-cards .article-title {
-    font-size: var(--type-title-4);
+    font-size: var(--type-title-3);
   }
 }
 
 // « Découvrir le portfolio », a plain link under the cards, at every width
 // (12 December 2026, Lucas's request: it replaces « Tous les reportages »
 // above the row and « Voir tous les reportages » under the strip).
+// Centred at every width since 13 December 2026 (Lucas's request), under the
+// centred sentence that opens the row; until then on the left above 800px.
+// As far from the cards as the sentence above them (--space-section-inner,
+// 13 December 2026, Lucas's request; it was --space-link).
 .home-une .une-more {
-  margin: var(--space-link) 0 0;
+  margin: var(--space-section-inner) 0 0;
+  text-align: center;
 }
 @include bp.mobile {
   .home-une .une-more {
     padding: 0 var(--gutter-mobile);
-    text-align: center;
   }
 }

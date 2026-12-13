@@ -15,8 +15,10 @@ html :is(#{$titles}) {
   font-weight: 400;
 }
 
-// The brand name and the page titles in Cormorant, at weight 500.
-html :is(.brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .photo-viewer-brand, h1.page-title) {
+// The brand name and the page titles in Cormorant, at weight 500, the
+// homepage's cover title included (13 December 2026: the adjustment above
+// made it about 8% smaller than the other H1s).
+html :is(.brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .photo-viewer-brand, h1.page-title, h1.home-cover-title) {
   font-family: var(--font-brand);
   font-size-adjust: none;
   font-weight: 500;
