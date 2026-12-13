@@ -29,7 +29,10 @@
   line-height: 1;
   color: var(--color-heading);
 }
-.service-opener-title {
+// The italic of the chapters' names, shared with the sentence that opens the
+// homepage's cards (.home-une-title, 13 December 2026, _cover.scss).
+.service-opener-title,
+.home-une-title {
   margin: 6px 0 0;
   font-family: var(--font-display);
   font-size: 1.85rem;
@@ -53,7 +56,8 @@
   .service-opener-number {
     font-size: 2.7rem;
   }
-  .service-opener-title {
+  .service-opener-title,
+  .home-une-title {
     font-size: 2.5rem;
   }
 }
