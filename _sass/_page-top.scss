@@ -67,10 +67,7 @@
     margin-inline: auto;
     text-align: center;
   }
-  .contact-head {
-    padding-bottom: var(--space-section-inner);
-  }
-  .contact-card {
-    margin-top: 0;
-  }
+  // Since 13 December 2026 the message follows the standfirst closely
+  // (.contact-message, _profile.scss) and the linen card comes after the
+  // button, at its own distance (.contact-card).
 }
