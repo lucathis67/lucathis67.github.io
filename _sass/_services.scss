@@ -141,13 +141,20 @@
   margin: 0 0 var(--space-heading-after);
 }
 .service-day-notes {
-  margin-top: 18px;
+  // Kept to the width of the menu above (.service-day .price-menu, the
+  // reading column): the souplesse sentence used to run wider (Lucas,
+  // 13 Dec 2026).
+  max-width: var(--reading-width);
+  margin: 18px auto 0;
   // Centred, like the heading above (audit, 3 Dec 2026).
   text-align: center;
 }
 .service-day-notes p {
   margin: 0 0 6px;
   font-size: var(--text-size-small);
+  // Now that the sentence wraps, its lines are set as close as the menu's
+  // descriptions (.price-menu-details).
+  line-height: 1.5;
 }
 .service-day-notes p:first-child {
   font-style: italic;
