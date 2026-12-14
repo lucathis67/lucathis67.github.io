@@ -221,8 +221,10 @@ html:has(.home-cover) {
 // the main story, which already gives the hierarchy); on phones, the cards
 // follow one another in a strip (below). No label since 12 December 2026; an
 // italic sentence opens the row since 13 December 2026 (.home-une-title).
+// As far from the cover as from the cards (--space-section-inner, 14 December
+// 2026, Lucas's request; it was --space-section).
 .home-cover + .home-une {
-  margin-top: var(--space-section);
+  margin-top: var(--space-section-inner);
 }
 // The sentence that opens the cards (13 December 2026, Lucas's idea): centred,
 // in the italic of the Prestations chapters' names (_services.scss), at the
@@ -284,7 +286,10 @@ html:has(.home-cover) {
   }
   // The phone step of the Portfolio's titles (13 December 2026; it was
   // --type-title-4).
+  // No margin under the title, as on wider screens, so that the link below
+  // keeps its distance (14 December 2026).
   .home-une .une-cards .article-title {
+    margin-bottom: 0;
     font-size: var(--type-title-3);
   }
 }
@@ -294,10 +299,10 @@ html:has(.home-cover) {
 // above the row and « Voir tous les reportages » under the strip).
 // Centred at every width since 13 December 2026 (Lucas's request), under the
 // centred sentence that opens the row; until then on the left above 800px.
-// As far from the cards as the sentence above them (--space-section-inner,
-// 13 December 2026, Lucas's request; it was --space-link).
+// Close to the cards, as the closing link of a block (--space-link,
+// 14 December 2026, Lucas's request; --space-section-inner on 13 December).
 .home-une .une-more {
-  margin: var(--space-section-inner) 0 0;
+  margin: var(--space-link) 0 0;
   text-align: center;
 }
 @include bp.mobile {
