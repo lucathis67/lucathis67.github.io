@@ -5,15 +5,38 @@ title: "Portfolio: weddings and couples in Strasbourg | Lucas Mathis Art"
 description: "Weddings and couple sessions in Strasbourg and across Alsace: browse the stories and photo essays of Lucas Mathis Art."
 permalink: /en/portfolio.html
 ---
-{% assign articles = site.pages | where: 'layout', 'article' | where: 'lang', page.lang | sort: 'publication_order' | reverse %}
+{% include portfolio-selection.html lang=page.lang %}
+{% assign articles = portfolio_stories %}
 {% comment %} English portfolio: same layout as portfolio.html (see the comments there). {% endcomment %}
 <div class="portfolio">
   <div class="page-introduction">
     <p class="eyebrow page-top-eyebrow">Portfolio</p>
-    <h1 class="page-title">The couples I’ve photographed</h1>
+    <h1 class="page-title">My stories</h1>
     <p>Weddings, engagements and walks for two, in Strasbourg and elsewhere in Alsace.</p>
   </div>
 
+  {% if site.data.portfolio.presentation == 'journal' %}
+  {% assign main_stories = portfolio_main %}
+  {% assign side_stories = portfolio_side %}
+  <div class="portfolio-journal">
+    <div class="journal-main">
+      {% for article in main_stories %}
+        {% include portfolio-journal-story.html article=article main=true eager=forloop.first %}
+      {% endfor %}
+    </div>
+    <div class="journal-side">
+      {% for article in side_stories %}
+        {% include portfolio-journal-story.html article=article %}
+      {% endfor %}
+    </div>
+  </div>
+  {% elsif site.data.portfolio.presentation == 'cartes' %}
+  <ol class="portfolio-cards">
+    {% for article in articles %}
+      {% include portfolio-card.html article=article eager=forloop.first %}
+    {% endfor %}
+  </ol>
+  {% else %}
   <ol class="portfolio-list">
     {% for article in articles %}
       {% assign position = forloop.index0 | modulo: 3 %}
@@ -23,5 +46,6 @@ permalink: /en/portfolio.html
       {% include portfolio-story.html article=article wide=wide eager=forloop.first %}
     {% endfor %}
   </ol>
+  {% endif %}
 </div>
 {% include contact-invitation.html %}
