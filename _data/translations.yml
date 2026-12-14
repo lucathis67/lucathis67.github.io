@@ -52,6 +52,10 @@ fr:
   story_previous: Reportage précédent
   story_next: Reportage suivant
   story_all: Voir tout le portfolio
+  # Portfolio en journal : lien sous chaque reportage (14 décembre 2026, essai).
+  portfolio_read: Lire le reportage
+  # Accueil : second lien de la couverture, si le reportage choisi n’a pas de home_cover_link.
+  home_cover_more: Lire leur histoire
   portfolio_url: /portfolio.html
 
 en:
@@ -92,4 +96,6 @@ en:
   story_previous: Previous story
   story_next: Next story
   story_all: View the full portfolio
+  portfolio_read: Read the story
+  home_cover_more: Read their story
   portfolio_url: /en/portfolio.html

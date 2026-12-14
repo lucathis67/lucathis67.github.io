@@ -11,49 +11,45 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
 ---
 {%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
 {%- comment -%} Couverture (piste A, 3 décembre 2026) : la photo, puis le H1 et le texte d’introduction (_includes/home-cover.html). Elle remplace le grand en-tête de l’accueil, son sous-titre et les filets sous l’introduction. {%- endcomment %}
+{%- comment -%} Le reportage de la couverture et ceux des cartes sont choisis dans _data/accueil.yml (14 décembre 2026) ; photo, légende et lien de la couverture dans l’en-tête du reportage. {%- endcomment -%}
+{%- assign home_stories = site.pages | where: 'layout', 'article' | where: 'lang', page.lang -%}
+{%- assign cover_story = home_stories | where: 'ref', site.data.accueil.couverture | first -%}
+{%- assign cover_image = cover_story.home_cover_image | default: cover_story.cover_image -%}
+{%- assign cover_alt = cover_story.home_cover_alt | default: cover_story.cover_alt -%}
+{%- assign cover_width = cover_story.home_cover_width | default: 1600 -%}
+{%- assign cover_height = cover_story.home_cover_height | default: 1067 -%}
+{%- assign cover_mobile = cover_story.home_cover_image_mobile | default: cover_story.card_image -%}
+{%- assign cover_more = cover_story.home_cover_link | default: t.home_cover_more -%}
 {% include home-cover.html
-  image="/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-28.jpg"
-  image_alt="Une haie d'honneur en raquettes de tennis pour Julie et Adrien, mariés à Notre-Dame du Schauenberg."
-  image_width=2400 image_height=1600
-  image_mobile="/images/mariage-notre-dame-schauenberg/mariage-notre-dame-schauenberg-3.jpg"
-  caption="Haie de raquettes pour Julie et Adrien !"
+  image=cover_image
+  image_alt=cover_alt
+  image_width=cover_width image_height=cover_height
+  image_mobile=cover_mobile
+  caption=cover_story.home_cover_caption
   lede="à Strasbourg et partout en Alsace"
   cta="Écrire à Lucas"
-  more="Lire l'histoire de Julie et Adrien"
-  more_url="/articles/mariage-notre-dame-schauenberg.html"
+  more=cover_more
+  more_url=cover_story.url
 %}
 
 <section class="home-une" id="a-la-une" aria-labelledby="home-une-title">
   {%- comment -%} La phrase qui ouvre les cartes (13 décembre 2026, idée de Lucas) : l’ancienne accroche de la couverture, qui dit à qui s’adresse le travail de Lucas juste au-dessus de trois couples, dans l’italique des titres de chapitre de Prestations (.service-opener-title, _sass/_services.scss). {%- endcomment %}
   <h2 class="home-une-title" id="home-une-title">Pour les couples qui se disent tout d’un regard</h2>
-  {%- comment -%} Les trois reportages qui suivent celui de la couverture, du plus récent au plus ancien, en photo verticale (3 décembre 2026, décidé par Lucas : la couverture montre le dernier reportage, ces cartes les trois suivants, sans doublon ; _sass/_cover.scss). {%- endcomment %}
+  {%- comment -%} Trois reportages en photo verticale, choisis dans _data/accueil.yml (14 décembre 2026 ; règle du 3 décembre : la couverture montre le dernier reportage, ces cartes les trois suivants, sans doublon ; _sass/_cover.scss). {%- endcomment %}
   <div class="une-cards">
-      {% assign article = site.pages | where: 'url', '/articles/mariage-laure-et-nicolas.html' | first %}
+      {%- for ref in site.data.accueil.cartes %}
+      {%- assign article = home_stories | where: 'ref', ref | first %}
+      {%- if article %}
       {% include article-card.html compact=true
-        image="/images/mariage-laure-et-nicolas/laure-nicolas-14.jpg"
-        alt="Laure et Nicolas, accoudés à une balustrade en pierre, se regardent."
+        image=article.card_image
+        alt=article.card_alt
         width=800 height=1200
         title=article.heading
-        url="/articles/mariage-laure-et-nicolas.html"
+        url=article.url
+        link=article.card_link
       %}
-
-      {% assign article = site.pages | where: 'url', '/articles/fiancailles-orangerie.html' | first %}
-      {% include article-card.html compact=true
-        image="/images/fiancailles-orangerie/fiancailles-orangerie-6.jpg"
-        alt="Julie, debout derrière Adrien, passe ses bras autour du cou de son fiancé."
-        width=800 height=1200
-        title=article.heading
-        url="/articles/fiancailles-orangerie.html"
-      %}
-
-      {% assign article = site.pages | where: 'url', '/articles/mariage-cathedrale-strasbourg.html' | first %}
-      {% include article-card.html compact=true
-        image="/images/mariage-cathedrale/mariage-cathedrale-347.jpg"
-        alt="Laure et Nicolas tiennent ensemble un carnet de messe."
-        width=800 height=1200
-        title=article.heading
-        url="/articles/mariage-cathedrale-strasbourg.html"
-      %}
+      {%- endif %}
+      {%- endfor %}
   </div>
   <p class="une-more"><a class="text-link" href="{{ '/portfolio.html' | relative_url }}">Parcourir le portfolio</a></p>
 </section>

@@ -11,7 +11,7 @@ Paramètres : image et image_alt (photo horizontale, ordinateur et tablette), im
       <source media="(max-width: 800px)" srcset="{{ include.image_mobile | relative_url }}">
       <img src="{{ include.image | relative_url }}" alt="{{ include.image_alt | escape }}" width="{{ include.image_width }}" height="{{ include.image_height }}" loading="eager" fetchpriority="high">
     </picture>
-    <figcaption>{% if include.caption_url %}<a href="{{ include.caption_url | relative_url }}">{{ include.caption | escape }}</a>{% else %}{{ include.caption | escape }}{% endif %}</figcaption>
+    {% if include.caption %}<figcaption>{% if include.caption_url %}<a href="{{ include.caption_url | relative_url }}">{{ include.caption | escape }}</a>{% else %}{{ include.caption | escape }}{% endif %}</figcaption>{% endif %}
   </figure>
   <div class="home-cover-text">
     <h1 class="home-cover-title" id="home-cover-title">{{ t.subtitle | escape }}</h1>

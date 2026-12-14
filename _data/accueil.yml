@@ -1,0 +1,18 @@
+# Les reportages de l’accueil (FR et EN), 14 décembre 2026, désignés par leur
+# `ref` (le même en français et en anglais). Jekyll relit ce fichier à chaque
+# modification, sans redémarrage.
+#
+# couverture : le reportage de la grande photo d’ouverture et de son lien
+# « Lire l’histoire de… ». Photo, légende et texte du lien se règlent dans
+# l’en-tête du reportage (home_cover_image, home_cover_alt, home_cover_width,
+# home_cover_height, home_cover_image_mobile, home_cover_caption,
+# home_cover_link) ; à défaut : cover_image, card_image sur téléphone, pas de
+# légende et « Lire leur histoire ».
+couverture: mariage-notre-dame-schauenberg
+
+# cartes : les trois cartes sous la couverture, dans l’ordre de la liste,
+# avec la photo verticale du reportage (card_image et card_alt).
+cartes:
+  - mariage-laure-et-nicolas
+  - fiancailles-orangerie
+  - mariage-cathedrale-strasbourg

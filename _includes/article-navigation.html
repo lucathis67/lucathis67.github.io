@@ -1,12 +1,14 @@
 {% comment %}
   Fin d’article : reportage précédent et suivant, dans l’ordre du portfolio
-  (le plus récent d’abord, même langue), puis un lien vers tout le portfolio.
-  La série boucle (27 novembre 2026) : le plus récent a pour précédent le plus
-  ancien, et inversement, pour que les deux cartes soient toujours là. À partir
+  (même langue, seulement les reportages retenus dans _data/portfolio.yml,
+  dans l’ordre de ses listes : _includes/portfolio-selection.html), puis un lien vers tout le portfolio.
+  La série boucle (27 novembre 2026) : le premier a pour précédent le
+  dernier, et inversement, pour que les deux cartes soient toujours là. À partir
   de trois reportages seulement, sinon les deux cartes montreraient le même.
 {% endcomment %}
 {%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
-{%- assign stories = site.pages | where: 'layout', 'article' | where: 'lang', page.lang | sort: 'publication_order' | reverse -%}
+{%- include portfolio-selection.html lang=page.lang -%}
+{%- assign stories = portfolio_stories -%}
 {%- assign previous_story = nil -%}{%- assign next_story = nil -%}
 {%- for story in stories -%}
   {%- if story.url == page.url -%}

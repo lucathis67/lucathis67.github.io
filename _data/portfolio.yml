@@ -1,0 +1,33 @@
+# Présentation de la page Portfolio (FR et EN), 14 décembre 2026.
+# - magazine : un grand reportage en pleine largeur, puis deux côte à côte
+#   (_includes/portfolio-story.html, _sass/_portfolio.scss) ;
+# - cartes : rangées de trois cartes verticales, le chapô sur la photo au
+#   survol (_includes/portfolio-card.html, _sass/_portfolio-cards.scss).
+#   Photo verticale de chaque carte : card_image et card_alt dans le reportage.
+# - journal : une page de journal, une large colonne à gauche (deux tiers)
+#   et une étroite à droite, séparées par un filet (ancienne une de
+#   l'accueil) ; _includes/portfolio-journal-story.html,
+#   _sass/_portfolio-journal.scss.
+# Jekyll relit ce fichier à chaque modification, sans redémarrage.
+presentation: journal
+
+# Les reportages affichés dans le Portfolio (14 décembre 2026), désignés par
+# leur `ref` (le même en français et en anglais), quelle que soit la
+# présentation. Un reportage absent des deux listes n'est plus montré dans le
+# Portfolio mais reste en ligne à son adresse (référencement préservé).
+# L'ordre des listes est celui de l'affichage : dans chaque colonne, et
+# journal_une puis journal_side dans les présentations « cartes » et
+# « magazine » et pour les liens « reportage précédent / suivant » en bas des
+# articles.
+# Les deux listes vides : tous les reportages, les deux plus récents dans la
+# grande colonne.
+#
+# journal_une : la grande colonne de la présentation « journal ».
+journal_une:
+  - mariage-notre-dame-schauenberg
+  - mariage-cathedrale-strasbourg
+# journal_side : la colonne étroite.
+journal_side:
+  - fiancailles-orangerie
+  - mariage-laure-et-nicolas
+  - portraits-en-automne
