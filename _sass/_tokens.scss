@@ -117,15 +117,16 @@
 // about 1.2 times the one below. About 19, 21, 22, 26, 31, 37 and 49px at
 // 1440px wide (body, lead, title-4 to title-1, page title):
 // - title-1: display titles that open a large part, the contact invitation,
-//   « À la une », the chapters of Prestations, the Portfolio's wide story;
-// - title-2: section titles;
+//   « À la une », the chapters of Prestations;
+// - title-2: section titles, the Portfolio's wide story;
 // - title-3: card titles (homepage, Portfolio), Prestations' H3, the next
 //   and previous stories;
 // - title-4: small titles (steps, FAQ questions, the two sessions, the menu).
 // Weights (EB Garamond is loaded from 400 to 800, roman and italic, so these
 // are true weights, never synthesised): the larger the title, the lighter.
 // Regular for body text, the lead, the page titles and title-1 and -2;
-// medium for title-3 and -4, which would otherwise read as body text;
+// medium for title-3 and -4, which would otherwise read as body text, and
+// for every card title (the Portfolio's wide story included);
 // semibold for words in bold inside the text.
 :root {
   --type-lead: 1.25rem;

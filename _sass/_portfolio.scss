@@ -94,9 +94,10 @@ a.portfolio-image-link:active {
   .portfolio-entry-wide .portfolio-story-copy {
     max-width: 760px;
   }
-  // The wide story: a display title (title-1), regular.
+  // The wide story: one step above the small cards (title-2), in the same
+  // medium weight, so that every card title reads alike (14 December 2026,
+  // Lucas: it was title-1, regular).
   .portfolio-entry-wide h2.portfolio-title {
-    font-size: var(--type-title-1);
-    font-weight: var(--weight-regular);
+    font-size: var(--type-title-2);
   }
 }
