@@ -1,0 +1,33 @@
+{%- comment -%}
+  The stories of the Portfolio and their order (14 December 2026, Lucas's
+  requests), shared by portfolio.html, en/portfolio.html and
+  article-navigation.html. Read from _data/portfolio.yml: journal_une, then
+  journal_side, each in the order of its list, by the stories' `ref`, in the
+  language of include.lang. A story named in neither list stays online but
+  out of the Portfolio. Both lists empty: every story, most recent first,
+  the two most recent in the wide column.
+  Sets (Liquid variables stay set after the include):
+  - portfolio_main: the stories of the wide column (presentation journal);
+  - portfolio_side: those of the narrow column;
+  - portfolio_stories: the two together, main first.
+{%- endcomment -%}
+{%- assign all_stories = site.pages | where: 'layout', 'article' | where: 'lang', include.lang | sort: 'publication_order' | reverse -%}
+{%- assign une_refs = site.data.portfolio.journal_une | default: empty -%}
+{%- assign side_refs = site.data.portfolio.journal_side | default: empty -%}
+{%- assign portfolio_main = '' | split: '' -%}
+{%- assign portfolio_side = '' | split: '' -%}
+{%- if une_refs.size > 0 or side_refs.size > 0 -%}
+  {%- for ref in une_refs -%}
+    {%- assign found = all_stories | where: 'ref', ref | first -%}
+    {%- if found -%}{%- assign portfolio_main = portfolio_main | push: found -%}{%- endif -%}
+  {%- endfor -%}
+  {%- for ref in side_refs -%}
+    {%- assign found = all_stories | where: 'ref', ref | first -%}
+    {%- if found -%}{%- assign portfolio_side = portfolio_side | push: found -%}{%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- for story in all_stories -%}
+    {%- if forloop.index <= 2 -%}{%- assign portfolio_main = portfolio_main | push: story -%}{%- else -%}{%- assign portfolio_side = portfolio_side | push: story -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign portfolio_stories = portfolio_main | concat: portfolio_side -%}

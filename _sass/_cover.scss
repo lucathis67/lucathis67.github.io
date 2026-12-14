@@ -310,3 +310,9 @@ html:has(.home-cover) {
     padding: 0 var(--gutter-mobile);
   }
 }
+
+// A card's own link (card_link in the story's front matter, 14 December
+// 2026), close under its title, as the links of the Portfolio's journal.
+.home-une .une-cards .story-copy .story-action {
+  margin-top: 8px;
+}

@@ -5,8 +5,12 @@ title: "Portfolio : mariages et couples à Strasbourg | Lucas Mathis Art"
 description: "Mariages et séances de couple à Strasbourg et en Alsace : retrouvez les articles et reportages de Lucas Mathis Art."
 permalink: /portfolio.html
 ---
-{% assign articles = site.pages | where: 'layout', 'article' | where: 'lang', page.lang | sort: 'publication_order' | reverse %}
+{% include portfolio-selection.html lang=page.lang %}
+{% assign articles = portfolio_stories %}
 {% comment %}
+  Three presentations, chosen in _data/portfolio.yml (14 December 2026):
+  a newspaper front page (`journal`), rows of three vertical cards
+  (`cartes`, as on the homepage) or magazine contents (`magazine`).
   Magazine contents (27 November 2026): one full-width story, then a pair,
   and so on. A story left alone at the end of a pair takes the full width.
   The filters by theme were removed while the portfolio holds few stories
@@ -15,10 +19,33 @@ permalink: /portfolio.html
 <div class="portfolio">
   <div class="page-introduction">
     <p class="eyebrow page-top-eyebrow">Portfolio</p>
-    <h1 class="page-title">Les couples que j'ai photographiés</h1>
+    <h1 class="page-title">Mes reportages</h1>
     <p>Des mariages, des fiançailles, des promenades à deux, à Strasbourg et ailleurs en Alsace.</p>
   </div>
 
+  {% if site.data.portfolio.presentation == 'journal' %}
+  {% comment %} The wide column: journal_une; the narrow column: journal_side, each in the order of its list (_includes/portfolio-selection.html). {% endcomment %}
+  {% assign main_stories = portfolio_main %}
+  {% assign side_stories = portfolio_side %}
+  <div class="portfolio-journal">
+    <div class="journal-main">
+      {% for article in main_stories %}
+        {% include portfolio-journal-story.html article=article main=true eager=forloop.first %}
+      {% endfor %}
+    </div>
+    <div class="journal-side">
+      {% for article in side_stories %}
+        {% include portfolio-journal-story.html article=article %}
+      {% endfor %}
+    </div>
+  </div>
+  {% elsif site.data.portfolio.presentation == 'cartes' %}
+  <ol class="portfolio-cards">
+    {% for article in articles %}
+      {% include portfolio-card.html article=article eager=forloop.first %}
+    {% endfor %}
+  </ol>
+  {% else %}
   <ol class="portfolio-list">
     {% for article in articles %}
       {% assign position = forloop.index0 | modulo: 3 %}
@@ -28,5 +55,6 @@ permalink: /portfolio.html
       {% include portfolio-story.html article=article wide=wide eager=forloop.first %}
     {% endfor %}
   </ol>
+  {% endif %}
 </div>
 {% include contact-invitation.html %}

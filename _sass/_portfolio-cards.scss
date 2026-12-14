@@ -1,0 +1,175 @@
+@use "breakpoints" as bp;
+
+// Portfolio in rows of three vertical cards (14 December 2026, trial asked
+// by Lucas), an option of the Portfolio: `presentation: cartes` in
+// _data/portfolio.yml (the magazine contents are in _portfolio.scss), as the homepage's cards (.home-une, _cover.scss): a photograph
+// in 4:5, then the title alone. The standfirst comes over the photograph, on
+// a veil of the site's paper, centred on it (see _includes/portfolio-card.html).
+// Mobile first: on phones the cards follow one another, one per row.
+.portfolio-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gutter-mobile);
+  display: grid;
+  gap: var(--space-block);
+}
+// One grid cell for the photograph and the standfirst laid over it, the
+// title in the row below: the veil covers the photograph exactly.
+.portfolio-card-story {
+  display: grid;
+  grid-template-rows: auto auto;
+  margin: 0;
+}
+.portfolio-card-image,
+.portfolio-card-standfirst {
+  grid-area: 1 / 1;
+}
+a.portfolio-card-image:link,
+a.portfolio-card-image:visited,
+a.portfolio-card-image:active {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.portfolio-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+// The title, as on the homepage's cards (title-3, medium).
+.portfolio-card-story h2.portfolio-card-title {
+  grid-row: 2;
+  margin: 0;
+  padding: 18px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--type-title-3);
+  font-weight: var(--weight-medium);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.portfolio-card-story p.portfolio-card-link {
+  grid-row: 3;
+  margin: 8px 0 0;
+}
+.portfolio-card-title a:link,
+.portfolio-card-title a:visited,
+.portfolio-card-title a:active {
+  border: 0;
+  padding: 0;
+}
+
+// The standfirst over the photograph: a veil of the site's paper, with its
+// texture, laid on the whole photograph at 95 % (14 December 2026, Lucas's
+// request; it was a plain 90 % ivory, through which the darker parts of the
+// photograph read as shadows on the edges), the sentence centred
+// in roman, as the standfirsts of the cards. Hidden until the card is
+// hovered, focused or opened by a first tap; it lets the clicks through to
+// the photograph's link.
+.portfolio-card-standfirst {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  position: relative;
+  padding: 12%;
+  color: var(--color-heading);
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+  pointer-events: none;
+}
+.portfolio-card-standfirst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background);
+  background-image: var(--paper-texture);
+  background-size: var(--paper-texture-size);
+  opacity: 0;
+}
+.portfolio-card-standfirst span {
+  position: relative;
+  max-width: 24ch;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .portfolio-card-story:hover .portfolio-card-standfirst::before {
+    opacity: 0.95;
+  }
+  .portfolio-card-story:hover .portfolio-card-standfirst span {
+    opacity: 1;
+  }
+}
+.portfolio-card-story:focus-within .portfolio-card-standfirst::before,
+.portfolio-card-story.is-open .portfolio-card-standfirst::before {
+  opacity: 0.95;
+}
+.portfolio-card-story:focus-within .portfolio-card-standfirst span,
+.portfolio-card-story.is-open .portfolio-card-standfirst span {
+  opacity: 1;
+}
+// The movement, in two overlapping steps (14 December 2026, Lucas's
+// requests): on hover the veil comes in quickly and plainly, then the sentence
+// fades in slowly once it has settled, without moving; on the way out, the sentence
+// starts to fade first and the veil follows close behind, so that the two
+// read as one gesture. Only for visitors who accept motion; the others see
+// it appear at once.
+// Hidden state: these transitions play when the card is left.
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-card-standfirst::before {
+    transition: opacity 300ms cubic-bezier(.4, 0, .2, 1) 90ms;
+  }
+  .portfolio-card-standfirst span {
+    transition: opacity 220ms ease-in;
+  }
+  // Shown state: these play when the card is entered.
+  .portfolio-card-story:focus-within .portfolio-card-standfirst::before,
+  .portfolio-card-story.is-open .portfolio-card-standfirst::before {
+    transition: opacity 200ms cubic-bezier(0, 0, .2, 1);
+  }
+  .portfolio-card-story:focus-within .portfolio-card-standfirst span,
+  .portfolio-card-story.is-open .portfolio-card-standfirst span {
+    transition: opacity 650ms cubic-bezier(.4, 0, .2, 1) 220ms;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-card-story:hover .portfolio-card-standfirst::before {
+    transition: opacity 200ms cubic-bezier(0, 0, .2, 1);
+  }
+  .portfolio-card-story:hover .portfolio-card-standfirst span {
+    transition: opacity 650ms cubic-bezier(.4, 0, .2, 1) 220ms;
+  }
+}
+
+@include bp.above-mobile {
+  .portfolio-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-block) var(--grid-gutter);
+    padding: 40px 0 0;
+    border-top: var(--border-default);
+  }
+  .portfolio-card-story h2.portfolio-card-title {
+    padding-top: 22px;
+  }
+  .portfolio-card-standfirst {
+    padding: 10%;
+  }
+}
+// Tablets: the three cards are narrower, the sentence a step smaller.
+@include bp.tablet-only {
+  .portfolio-card-standfirst {
+    font-size: var(--text-size);
+    padding: 8%;
+  }
+}
+// Large phones and tablets held upright (560 to 800px): two cards per row,
+// so that a single card is not taller than the screen.
+@media screen and (min-width: 560px) and (max-width: bp.$mobile-max) {
+  .portfolio-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+}

@@ -1,0 +1,112 @@
+@use "breakpoints" as bp;
+
+// Portfolio as a newspaper front page (`presentation: journal` in
+// _data/portfolio.yml, 14 December 2026, trial asked by Lucas to give the
+// stories an editorial hierarchy), after the homepage's front page until
+// 3 December 2026: a wide column (eight of the twelve columns) for the
+// leading stories, a narrow one (four columns) for the others, a fine rule
+// in the middle of the gutter between them. Each story: the horizontal
+// cover, the title, the standfirst in roman and a link. Between the stories
+// of a column, space only (no rule).
+// Mobile first: on phones one column, the leading stories first.
+.portfolio-journal {
+  display: grid;
+  gap: var(--space-block);
+}
+.journal-main,
+.journal-side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-block);
+  min-width: 0;
+}
+.journal-story {
+  margin: 0;
+}
+a.journal-image-link:link,
+a.journal-image-link:visited,
+a.journal-image-link:active {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.journal-image-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.journal-copy {
+  padding: 22px var(--gutter-mobile) 0;
+}
+// Titles: title-3 in the narrow column, title-2 in the wide one, medium as
+// every card title. The element names outweigh _type-mobile.scss.
+.journal-story h2.journal-title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-title-3);
+  font-weight: var(--weight-medium);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.journal-title a:link,
+.journal-title a:visited,
+.journal-title a:active {
+  border: 0;
+  padding: 0;
+}
+.journal-story p.journal-standfirst {
+  max-width: 60ch;
+  margin: 12px 0 0;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+// The link close under its standfirst (14 December 2026, Lucas: at 18px it
+// seemed to float between two stories), which keeps the story together.
+.journal-story p.journal-action {
+  margin: 8px 0 0;
+}
+
+@include bp.above-mobile {
+  .portfolio-journal {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    padding-top: 40px;
+    border-top: var(--border-default);
+  }
+  .journal-main {
+    grid-column: 1 / span 8;
+  }
+  // The rule between the columns, in the middle of the gutter.
+  .journal-side {
+    position: relative;
+    grid-column: 9 / span 4;
+  }
+  .journal-side::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--grid-gutter) / -2);
+    border-left: var(--border-default);
+  }
+  .journal-copy {
+    padding: 22px 0 0;
+  }
+  .journal-story-main h2.journal-title {
+    font-size: var(--type-title-2);
+  }
+  .journal-story-main p.journal-standfirst {
+    font-size: var(--type-lead);
+    line-height: 1.5;
+  }
+  // The narrow column: the standfirst at the size of the text.
+  .journal-side .journal-story p.journal-standfirst {
+    font-size: var(--text-size);
+  }
+}
