@@ -88,7 +88,7 @@ git push -u origin article/mon-reportage
 | `assets/js/` | `script.js` (header, menu, homepage cover, FAQ…), `photo-viewer.js` |
 | `index.html`, `en/index.html` | Homepage (see « Homepage ») |
 | `articles/`, `en/articles/` | Stories (see « Articles ») |
-| `portfolio.html` | Portfolio, generated from every `layout: article` page |
+| `portfolio.html` | Portfolio: the stories chosen in `_data/portfolio.yml`, in one of three presentations (see « Portfolio ») |
 | `prestations.html`, `a-propos.html`, `contact.html`, `mentions-legales.html` | Hand-written pages; English versions in `en/` |
 | `articles.html`, `archives.html` | Redirects kept for old links |
 | `templates/article.html` | Starting point for a new story |
@@ -117,46 +117,35 @@ Internal links have no arrow; external ones (Instagram, Pinterest) end with ↗ 
 
 `index.html` (and `en/index.html`, with the same structure) has `home_cover: true` in its front matter: the header stays thin and draws its rule only once the cover has scrolled away. The page is, in order: the cover, the « Portfolio » row of three stories, the About excerpt, the services row and the contact invitation.
 
-**The cover** is set by the `home-cover.html` include at the top of the file:
+**The stories of the homepage** are chosen in `_data/accueil.yml` (14 December 2026), by their `ref` (shared by the French and English versions); `index.html` and `en/index.html` read it, nothing else to change there:
 
-```liquid
-{% include home-cover.html
-  image="/images/mariage-laure-et-nicolas/laure-nicolas-13.jpg"
-  image_alt="…" image_width=2400 image_height=1350
-  image_mobile="/images/mariage-laure-et-nicolas/laure-nicolas-15.jpg"
-  caption="Laure et Nicolas, le jour de leur mariage, à Strasbourg"
-  lede="Des histoires d'amour photographiées avec une approche discrète & bienveillante."
-  cta="Écrire à Lucas"
-  more="Lire leur histoire"
-  more_url="/articles/mariage-laure-et-nicolas.html"
-%}
+```yaml
+couverture: mariage-notre-dame-schauenberg   # the cover's story
+cartes:                                      # the three cards, in this order
+  - mariage-laure-et-nicolas
+  - fiancailles-orangerie
+  - mariage-cathedrale-strasbourg
 ```
 
-- `image`: a landscape photograph, at least 2400 px wide, shown on tablets and computers. Its framing adapts to the screen (the whole cover fits the first screen on landscape screens), so keep the faces away from the edges.
-- `image_mobile`: an upright photograph for phones. Its `-400.webp` and `-800.webp` versions must exist (run `scripts/vignettes.sh`).
-- `caption`: the small italic caption at the bottom right of the photograph, plain text (hidden on phones). An optional `caption_url` would turn it into a link.
-- `lede`, `cta`, `more`, `more_url`: the introduction and the two links. `more` (« Lire leur histoire ») leads to the story the cover photograph comes from: change `more_url` whenever you change the cover photograph. The H1 is not set here: it is `subtitle` in `_data/translations.yml`. The « Écrire à Lucas » button leads to the Contact page.
+**The cover** (`home-cover.html`) takes from the chosen story's front matter:
 
-**Portfolio** (the row below the cover) shows, by hand, the three stories that follow the cover's, most recent first: the cover shows the latest story, so it is never repeated in a card. Each card is one `article-card.html` include in `<div class="une-cards">`:
+- `home_cover_image`, `home_cover_alt`, `home_cover_width`, `home_cover_height`: a landscape photograph, at least 2400 px wide, shown on tablets and computers. Its framing adapts to the screen (the whole cover fits the first screen on landscape screens), so keep the faces away from the edges. Failing that, `cover_image` (1600 × 1067).
+- `home_cover_image_mobile`: an upright photograph for phones. Its `-400.webp` and `-800.webp` versions must exist (run `scripts/vignettes.sh`). Failing that, `card_image`.
+- `home_cover_caption`: the small italic caption at the bottom right of the photograph, plain text (hidden on phones). Empty: no caption.
+- `home_cover_link`: the text of the second link, to the story (« Lire l'histoire de Julie et Adrien »). Failing that, « Lire leur histoire » (`home_cover_more` in `_data/translations.yml`).
 
-```liquid
-{% assign article = site.pages | where: 'url', '/articles/mariage-laure-et-nicolas.html' | first %}
-{% include article-card.html compact=true
-  image="/images/mariage-laure-et-nicolas/laure-nicolas-14.jpg"
-  alt="Laure et Nicolas, accoudés à une balustrade en pierre, se regardent."
-  width=800 height=1200
-  category=article.category location=article.location
-  title=article.heading
-  url="/articles/mariage-laure-et-nicolas.html"
-%}
-```
+The introduction (`lede`) and the button (`cta`) stay in `index.html`: they do not depend on the story. The H1 is `subtitle` in `_data/translations.yml`; the « Écrire à Lucas » button leads to the Contact page. `text_side="right"` in the include puts the text card on the right of the photograph.
 
-- The `assign` line reads the story's category, place and title from its own front matter: only the URL changes from one card to the next.
-- `image` is an upright photograph, cropped to 4:5 on the card; it can differ from the story's cover.
-- `compact=true` shows only the photograph and the title (the title is the link). Without it, the card can also show `standfirst` (or `body`) and a link labelled `label`; the homepage cards no longer pass them.
-- On computers and tablets, three equal cards in a row. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Découvrir le portfolio » link (`<p class="une-more">`).
+**The cards** (the row below the cover) are `article-card.html compact=true` includes, made from each story's vertical card (`card_image`, `card_alt`, `card_link`, see « Articles »): the photograph cropped to 4:5, the title (the link), and a link under it only if `card_link` is filled in. On computers and tablets, three equal cards in a row. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Parcourir le portfolio » link (`<p class="une-more">`).
 
-To feature a new story: it goes in the cover (photograph, caption, `more_url`), the story that was in the cover becomes the first card, and the last card drops off. Each card's URL, photograph and `alt` change together. Do the same in `en/index.html` with the English URL and `alt`. The Portfolio needs nothing: it lists every story on its own.
+To feature a new story: put its `ref` in `couverture` (and fill in its `home_cover_…` fields), move the former cover's story to the top of `cartes` and drop the last one.
+
+### Portfolio
+
+`_data/portfolio.yml` (14 December 2026) sets the Portfolio, in French and English:
+
+- `presentation`: `journal` (a newspaper front page: a wide column of eight grid columns on the left, a narrow one of four on the right, a rule between them; landscape photograph, title, standfirst and link), `cartes` (rows of three vertical cards, the standfirst appearing over the photograph on hover, keyboard focus or a first tap on touch screens) or `magazine` (one full-width story, then two side by side).
+- `journal_une`: the stories of the wide column; `journal_side`: those of the narrow column, by their `ref`. The order of the lists is the order on the page (`journal_une` then `journal_side` in the other presentations) and of the « previous / next story » links at the end of the stories (`_includes/portfolio-selection.html`). A story in neither list is no longer shown in the Portfolio nor in those links, but stays online at its address (its search ranking is kept). Both lists empty: every story, most recent first.
 
 **The About excerpt and the services row** are plain HTML further down in `index.html`. The services row shows a wedding photograph and the price menu (`{% include price-menu.html home=true %}`): the wedding collections, then the sessions. Prices and the italic lines under each collection come from `_data/offres.yml`.
 
@@ -185,12 +174,15 @@ It writes `-400`, `-800`, `-1600` and `-2400.webp` next to each JPEG (only the w
 
 | Field | Use |
 | --- | --- |
-| `publication_order` | A unique number, higher than every other story: the Portfolio and the end-of-story links follow it |
+| `publication_order` | A unique number, higher than every other story: used when the lists of `_data/portfolio.yml` are empty |
 | `date` | `YYYY-MM-DD`, the day it goes online. Used for the structured data and the sitemap (no longer shown on the page since 12 December 2026). Add `last_modified_at:` after a substantial change |
 | `ref` | A short identifier shared with the English version |
 | `title`, `heading`, `description`, `permalink` | Search title (`… \| Lucas Mathis Art`), visible title, meta description, URL (`/articles/mon-reportage.html`) |
 | `category`, `location` | Kicker: « Mariage », « Strasbourg · Cathédrale Notre-Dame » (each part separated by « · » stays on one line) |
-| `cover_image`, `cover_alt` | Portfolio photograph and default sharing image |
+| `cover_image`, `cover_alt` | Default sharing image, end-of-story links, Portfolio `magazine` |
+| `card_image`, `card_alt`, `card_link` | Vertical card (homepage, Portfolio `cartes`): an upright photograph (cropped to 4:5, `-400` and `-800.webp` needed), its `alt`, and the text of a link under the title (empty: no link) |
+| `wide_image`, `wide_alt`, `wide_link` | Horizontal card (Portfolio `journal`): a 3:2 photograph, its `alt`, and the text of the link (empty: « Lire le reportage ») |
+| `home_cover_…` | Only for a story chosen as the homepage cover (see « Homepage ») |
 | `chapeau` | The standfirst: under the title at the top of the story, and under the story's title in the Portfolio |
 | `opening_image`, `opening_alt`, `opening_width`, `opening_height` | The opening photograph. Landscape by default: across the whole column, the title and standfirst below it, side by side |
 | `opening_portrait: true` | For an upright opening photograph: photograph on the left, text on the right, as on À propos |
@@ -226,7 +218,7 @@ Every photograph of the story opens in the viewer, in reading order, with nothin
 
 **5. English version and homepage**
 
-Translate the story into `en/articles/` (English file name, same `ref`, `date`, `publication_order` and opening fields). The story appears on the Portfolio on its own; to feature it on the homepage, see « Homepage ». Build, check at the three widths, then commit.
+Translate the story into `en/articles/` (English file name, same `ref`, `date`, `publication_order` and opening fields). To show it on the Portfolio, add its `ref` to one of the lists of `_data/portfolio.yml`; to feature it on the homepage, see « Homepage ». Build, check at the three widths, then commit.
 
 ### Standard page
 
@@ -268,7 +260,9 @@ Write its body in HTML below the closing `---`, add its English twin in `en/` wi
 | `_sass/_editorial.scss` | Story cards, article text and photo rows |
 | `_sass/_album.scss` | Album pages: openings, chapters, photo plates (À propos and articles) |
 | `_sass/_article-navigation.scss` | Previous and next stories |
-| `_sass/_portfolio.scss` | Portfolio |
+| `_sass/_portfolio.scss` | Portfolio, `magazine` presentation |
+| `_sass/_portfolio-journal.scss` | Portfolio, `journal` presentation |
+| `_sass/_portfolio-cards.scss` | Portfolio, `cartes` presentation (standfirst over the photograph on hover) |
 | `_sass/_services.scss` | Prestations (chapter title pages, chapters, price menu, steps, FAQ) |
 | `_sass/_profile.scss` | Contact |
 | `_sass/_page-top.scss` | Page tops on phones, italic introductions |

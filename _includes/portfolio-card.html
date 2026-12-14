@@ -1,0 +1,25 @@
+{% comment %}
+  One story of the Portfolio as a card (14 December 2026, trial asked by
+  Lucas): a vertical photograph (4:5) and the title alone underneath, as the
+  homepage's cards (article-card.html, compact=true). The standfirst
+  (`chapeau`) appears over the photograph, centred on it: on hover, when the
+  title link has the keyboard focus, and on touch screens after a first tap on
+  the photograph (a second tap opens the story; assets/js/script.js). For
+  screen readers it simply follows the title.
+  The vertical photograph is `card_image` (and `card_alt`) in the story's
+  front matter; failing that, the horizontal `cover_image`. `card_link`, if
+  filled in, adds a link under the title.
+{% endcomment %}
+{% assign entry = include.article %}
+{% assign card_image = entry.card_image | default: entry.cover_image %}
+{% assign card_alt = entry.card_alt | default: entry.cover_alt | default: '' %}
+<li class="portfolio-card">
+  <article class="portfolio-card-story">
+    <a class="portfolio-card-image" href="{{ entry.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ card_image | relative_url }}" sizes="(max-width: 800px) 100vw, (max-width: 1200px) 33vw, 400px" alt="{{ card_alt | escape }}" width="800" height="1200" loading="{% if include.eager %}eager{% else %}lazy{% endif %}"{% if include.eager %} fetchpriority="high"{% endif %}>
+    </a>
+    <h2 class="portfolio-card-title"><a href="{{ entry.url | relative_url }}">{{ entry.heading | default: entry.title | escape }}</a></h2>
+    {% if entry.card_link and entry.card_link != '' %}<p class="portfolio-card-link"><a class="text-link" href="{{ entry.url | relative_url }}">{{ entry.card_link | escape }}</a></p>{% endif %}
+    {% if entry.chapeau %}<p class="portfolio-card-standfirst"><span>{{ entry.chapeau | escape }}</span></p>{% endif %}
+  </article>
+</li>

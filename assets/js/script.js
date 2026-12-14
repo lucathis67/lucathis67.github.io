@@ -333,6 +333,31 @@ function initializeFaq() {
   });
 }
 
+// Portfolio cards (14 December 2026, trial): on a touch screen, which has no
+// hover, a first tap on a card's photograph shows its standfirst over it
+// (.is-open, _portfolio.scss) and a second tap opens the story. A tap
+// elsewhere closes the open card. Mouse and keyboard keep the plain link.
+function initializePortfolioCards() {
+  const cards = document.querySelectorAll(".portfolio-card-story");
+  if (!cards.length) return;
+  let lastPointer = "mouse";
+  document.addEventListener("pointerdown", event => {
+    lastPointer = event.pointerType;
+    if (!event.target.closest(".portfolio-card-story")) {
+      cards.forEach(card => card.classList.remove("is-open"));
+    }
+  }, true);
+  cards.forEach(card => {
+    const link = card.querySelector(".portfolio-card-image");
+    if (!link || !card.querySelector(".portfolio-card-standfirst")) return;
+    link.addEventListener("click", event => {
+      if (lastPointer !== "touch" || card.classList.contains("is-open")) return;
+      event.preventDefault();
+      cards.forEach(other => other.classList.toggle("is-open", other === card));
+    });
+  });
+}
+
 function initialize() {
   initializeFocusRings();
   initializeFaq();
@@ -340,6 +365,7 @@ function initialize() {
   initializeMasthead();
   initializeHeaderRule();
   initializeOverscroll();
+  initializePortfolioCards();
 }
 
 if (document.readyState === "loading") {
