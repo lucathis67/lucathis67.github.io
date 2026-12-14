@@ -120,7 +120,7 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
 
 // The roman numeral above the title, alone: written on À propos, generated
 // in the articles. Since 12 December 2026 (audit of the « generated » look),
-// one way of numbering on the whole site: roman numerals in Cormorant, in the
+// one way of numbering on the whole site: roman numerals (weight 400), in the
 // secondary colour, as for the chapters of Prestations and the steps.
 .album-chapter-number,
 #{$article-chapter}::before {
@@ -128,7 +128,7 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
   margin: 0 0 var(--space-label);
   font-family: var(--font-brand);
   font-size: 1.6rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--color-linen-ink);
   text-align: center;

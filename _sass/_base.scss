@@ -112,18 +112,16 @@ address {
   margin: 48px auto 32px;
   padding-inline: var(--gutter-mobile);
   text-align: center;
-  // Slightly larger than with EB Garamond, to make up for the display face's
-  // smaller letters (as for every heading below).
   font-size: var(--type-page-title);
-  font-weight: 500;
+  font-weight: var(--weight-regular);
   line-height: 1.08;
   text-wrap: balance;
 }
 .section-title {
   margin: var(--space-heading) 0 0.6em;
-  font-size: clamp(1.7rem, 2.35vw, 2.1rem);
+  font-size: var(--type-title-2);
   line-height: 1.15;
-  font-weight: 500;
+  font-weight: var(--weight-regular);
   text-wrap: balance;
 }
 .eyebrow {
@@ -146,9 +144,9 @@ address {
 }
 .standfirst {
   font-family: var(--font-body);
-  font-size: 1.25rem;
+  font-size: var(--type-lead);
   font-style: italic;
-  font-weight: 450;
+  font-weight: var(--weight-regular);
   line-height: 1.45;
   color: var(--color-text);
   text-wrap: pretty;
