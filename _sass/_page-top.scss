@@ -2,7 +2,7 @@
 
 // Page tops on phones (28 November 2026, Lucas's decision, first drawn on the
 // homepage): a Source Sans label (not on the homepage, whose title is the
-// header's subtitle), the H1 centred in Cormorant Garamond, the italic
+// header's subtitle), the H1 centred, the italic
 // lede (the two editorial rules that followed it were removed on
 // 12 December 2026). Portfolio, Prestations, À propos and
 // Contact; tablets and wide screens keep their own layouts. Loaded after
@@ -16,9 +16,9 @@
 .contact-head .standfirst,
 .album-opening:not(.reportage-opening) .standfirst {
   font-family: var(--font-body);
-  font-size: 1.25rem;
+  font-size: var(--type-lead);
   font-style: italic;
-  font-weight: 450;
+  font-weight: var(--weight-regular);
   line-height: 1.45;
   letter-spacing: 0.025em;
   color: var(--color-heading);

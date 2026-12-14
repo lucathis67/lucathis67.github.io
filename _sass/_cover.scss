@@ -4,7 +4,7 @@
 // Homepage cover (direction A, 3 December 2026, _includes/home-cover.html):
 // the first screen is the cover of an album. One photograph printed on the
 // site's paper, bound in linen (the shared linen.page mixin), with its
-// caption; under it, the page's H1 in Cormorant Garamond and, beside it on
+// caption; under it, the page's H1 (in the brand's face, --font-brand) and, beside it on
 // wider screens, the italic lede and the invitation to write. The page runs
 // the full width of the window, past the central column, and sits right
 // under the header: its linen edge is the header's bottom line (the header
@@ -85,14 +85,13 @@ html:has(.home-cover) {
 }
 // Same face, weight and size as the other H1s (13 December 2026, Lucas's
 // request, once the title was shortened to « Photographe de mariage »):
-// --type-page-title, about 49px at 1440px and 36px on phones, and
-// Cormorant's exception to the titles' size adjustment (_title-fonts.scss).
+// --type-page-title, about 49px at 1440px and 36px on phones.
 // Until then it had its own sizes (about 37px seen at 1440px).
 .home-cover .home-cover-title {
   margin: 0;
   font-family: var(--font-brand);
   font-size: var(--type-page-title);
-  font-weight: 500;
+  font-weight: var(--weight-regular);
   line-height: 1.08;
   letter-spacing: -0.005em;
   text-align: left;
@@ -252,11 +251,10 @@ html:has(.home-cover) {
   .home-une .une-cards .story-copy {
     padding-top: 22px;
   }
-  // The size of the small cards of the Portfolio (13 December 2026; it was
-  // 1.7rem, 1.45rem on tablets).
+  // The size of the small cards of the Portfolio, --type-title-3
+  // (13 December 2026; it was 1.7rem, 1.45rem on tablets).
   .home-une .une-cards .article-title {
     margin: 0;
-    font-size: clamp(1.6rem, 2.2vw, 2rem);
   }
 }
 // On phones, the three cards form a strip that scrolls sideways under the

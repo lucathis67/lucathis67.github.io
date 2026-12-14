@@ -25,7 +25,7 @@
   margin: 0;
   font-family: var(--font-brand);
   font-size: 2.3rem;
-  font-weight: 500;
+  font-weight: var(--weight-regular);
   line-height: 1;
   color: var(--color-heading);
 }
@@ -35,9 +35,9 @@
 .home-une-title {
   margin: 6px 0 0;
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: var(--type-title-1);
   font-style: italic;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 1.15;
   color: var(--color-heading);
 }
@@ -55,15 +55,6 @@
 @include bp.above-mobile {
   .service-opener-number {
     font-size: 2.7rem;
-  }
-  .service-opener-title,
-  .home-une-title {
-    font-size: 2.5rem;
-  }
-}
-@include bp.mobile {
-  .service-part .section-title {
-    font-size: var(--type-title-3);
   }
 }
 
@@ -95,7 +86,8 @@
 // « Choisissez jusqu'où je vous accompagne », « Après le mariage »: one size,
 // clearly below the H2), H4 (the two kinds of session).
 .service-part .section-title {
-  font-size: clamp(1.45rem, 1.9vw, 1.7rem);
+  font-size: var(--type-title-3);
+  font-weight: var(--weight-medium);
   line-height: 1.2;
 }
 .service-chapter .section-title {
@@ -125,7 +117,8 @@
   font-family: var(--font-display);
   color: var(--color-heading);
   margin: 0 0 6px;
-  font-size: var(--type-title-4, 1.35rem);
+  font-size: var(--type-title-4);
+  font-weight: var(--weight-medium);
   line-height: 1.25;
 }
 .service-uses p {
@@ -247,9 +240,9 @@
 .price-menu-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--type-title-4);
   font-style: italic;
-  font-weight: 400;
+  font-weight: var(--weight-medium);
   line-height: 1.2;
   color: var(--color-heading);
 }
@@ -294,7 +287,7 @@
 .price-menu-price {
   font-family: var(--font-brand);
   font-size: 1.35rem;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1;
   white-space: nowrap;
 }
@@ -356,7 +349,7 @@
   margin-bottom: 8px;
 }
 // The four steps (_includes/steps.html), shared by Prestations and Contact
-// (audit, 3 Dec 2026). Numbered in roman numerals in Cormorant since
+// (audit, 3 Dec 2026). Numbered in roman numerals since
 // 12 December 2026 (audit of the « generated » look: « 01 02 03 04 » read as
 // a template), the site's one way of numbering, as for the chapters.
 .steps {
@@ -374,13 +367,14 @@
   margin-bottom: var(--space-label);
   font-family: var(--font-brand);
   font-size: 1.6rem;
-  font-weight: 500;
+  font-weight: var(--weight-regular);
   line-height: 1;
   color: var(--color-linen-ink);
 }
 .steps h3 {
   margin: 0 0 6px;
-  font-size: var(--type-title-4, 1.35rem);
+  font-size: var(--type-title-4);
+  font-weight: var(--weight-medium);
   line-height: 1.25;
 }
 .steps p {
@@ -419,8 +413,8 @@
   position: relative;
   padding: 18px 36px 18px 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: var(--type-title-4);
+  font-weight: var(--weight-medium);
   line-height: 1.35;
   color: var(--color-heading);
   list-style: none;
