@@ -46,8 +46,8 @@ a.story-navigation-link:active {
 }
 .story-navigation-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2vw, 1.8rem);
-  font-weight: 500;
+  font-size: var(--type-title-3);
+  font-weight: var(--weight-medium);
   line-height: 1.15;
   text-wrap: balance;
 }

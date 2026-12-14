@@ -1,31 +1,27 @@
-// Title faces (28 November 2026). Every title is in EB Garamond
-// (--font-display), except the brand name, wherever it appears, and the page
-// titles (H1), which keep Cormorant Garamond (--font-brand): more assured and
-// approachable than Cormorant throughout, while the brand keeps its own
-// voice. Compared the same day with EB Garamond alone and Cormorant alone.
-// Loaded last, so that it overrides the components' weights.
+// Title faces and weights (14 December 2026: EB Garamond alone, Lucas's
+// trial). Loaded last. Until then the brand name and the page titles were in
+// Cormorant Garamond and the other titles in EB Garamond made about 10%
+// smaller with font-size-adjust (0.36), to match Cormorant's smaller letters:
+// with one face, that adjustment only blurred the scale, and is gone.
+// Sizes: the --type-* tokens (_tokens.scss). Weights: --weight-* (same file).
+$titles: "h1, h2:not(.eyebrow), h3:not(.service-included-title), h4, summary, .brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .service-overview-name, .story-navigation-title, .photo-viewer-title, .photo-viewer-brand";
 
-// EB Garamond is wider and darker than Cormorant at the same size: titles are
-// set about 10% smaller (font-size-adjust brings its x-height, 0.40 of the
-// size, down to 0.36) and one step lighter.
-$titles: "h1, h2:not(.eyebrow), h3:not(.service-included-title), .service-uses h4, summary, .brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .service-overview-name, .story-navigation-title, .photo-viewer-title, .photo-viewer-brand";
-
-html :is(#{$titles}) {
-  font-size-adjust: 0.36;
-  font-weight: 400;
+// Every title regular by default, without specificity (:where), so that the
+// components' own weights (medium for the small titles) win.
+:where(#{$titles}) {
+  font-weight: var(--weight-regular);
 }
 
-// The brand name and the page titles in Cormorant, at weight 500, the
-// homepage's cover title included (13 December 2026: the adjustment above
-// made it about 8% smaller than the other H1s).
+// The brand name and the page titles in the brand's face (--font-brand).
 html :is(.brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .photo-viewer-brand, h1.page-title, h1.home-cover-title) {
   font-family: var(--font-brand);
-  font-size-adjust: none;
-  font-weight: 500;
 }
 // The footer's brand too (its link states outweigh the rule above).
 .footer-brand:link, .footer-brand:visited, .footer-brand:active {
   font-family: var(--font-brand);
-  font-size-adjust: none;
-  font-weight: 500;
+}
+
+// Bold inside the text: semibold, closer to the regular than the bold (700).
+:where(b, strong) {
+  font-weight: var(--weight-semibold);
 }

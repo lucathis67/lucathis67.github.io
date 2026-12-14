@@ -64,7 +64,7 @@
   text-align: center;
   font-size: 1.1rem;
   font-style: italic;
-  font-weight: 450;
+  font-weight: 400;
   color: var(--color-heading);
 }
 // The stories' row follows the cover without a rule (12 December 2026,
@@ -74,7 +74,7 @@
 // by the header's subtitle, so it stays for screen readers only; on phones
 // and tablets (menu button, up to 1200 px), where the header has no
 // subtitle, it is an ordinary page title above the lede, centred in
-// Cormorant Garamond, scrolling with the page.
+// the brand's face, scrolling with the page.
 .home-title {
   position: absolute;
   width: 1px;

@@ -6,8 +6,10 @@
    Source Sans 3: supporting text and controls, weights 200–900; its italic
    (Latin subset, from Google Fonts) marks the current page in the mobile
    menu (27 November 2026).
-   Cormorant Garamond: the brand name and the page titles (H1), weights
-   300–700, Latin subset in WOFF2 (from Fontsource).
+   Cormorant Garamond: weights 300–700, Latin subset in WOFF2 (from
+   Fontsource). The brand name and the page titles (H1) until 14 December
+   2026; kept, declared but no longer shown (nor preloaded), so that the
+   hybrid version can come back (docs/histoire.md).
    Each family includes its SIL Open Font License. */
 
 @font-face {

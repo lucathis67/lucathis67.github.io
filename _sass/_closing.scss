@@ -13,9 +13,9 @@
 .contact-invitation h2 {
   max-width: 24ch;
   margin: 0 auto var(--space-heading-after);
-  font-size: clamp(2.25rem, 3.35vw, 3.1rem);
+  font-size: var(--type-title-1);
   line-height: 1.1;
-  font-weight: 500;
+  font-weight: var(--weight-regular);
   text-wrap: balance;
 }
 .contact-invitation > p {
