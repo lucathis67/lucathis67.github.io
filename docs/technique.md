@@ -47,6 +47,12 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 - Chaque article porte `date:` (AAAA-MM-JJ, date de son premier commit ; plus affichée sur la page depuis le 12 décembre 2026, voir [`charte-graphique.md`](charte-graphique.md), « Étiquettes ») et peut recevoir `last_modified_at:` : repris dans le JSON-LD et en `<lastmod>` dans `sitemap.xml`. À renseigner pour tout nouvel article.
 - Page `404.html` en français (`noindex`).
 
+## Avis (14 décembre 2026)
+
+- Les avis de couples sont dans `_data/avis.yml` (texte entier mot pour mot, passage cité, nom affiché, description, année, date de l'accord) et s'affichent sur l'accueil par `_includes/home-review.html` (mise en page : [`charte-graphique.md`](charte-graphique.md), « Accueil »). Un avis ne s'affiche en ligne qu'avec `accord` rempli ; en local (`jekyll serve`), tous s'affichent.
+- **Pas de balisage `Review` ni `AggregateRating`** : Google refuse les étoiles aux avis qu'une entreprise affiche sur elle-même (`LocalBusiness`, `Organization`) et interdit de reprendre des avis publiés ailleurs ([règles des extraits d'avis](https://developers.google.com/search/docs/advanced/structured-data/review-snippet)). Seul le lien de la fiche Google (`fiche_google`) est ajouté au `sameAs` de l'entreprise. Les étoiles restent celles de la fiche, dans Google et Maps.
+- Ne jamais offrir de contrepartie contre un avis (règles des contenus de Google Maps, voir [`offre.md`](offre.md)).
+
 ## Favicon (27 novembre 2026)
 
 « L » ivoire sur charbon en Cormorant Garamond (`favicon.ico`, `apple-touch-icon.png`, `site.webmanifest` à la racine, autres tailles dans `assets/icons/`, liens dans `head.html`).

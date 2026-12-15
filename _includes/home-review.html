@@ -1,0 +1,54 @@
+{%- comment -%}
+  Avis de couples sur l’accueil (piste A, choisie par Lucas le 14 décembre
+  2026). Données : _data/avis.yml ; styles : _sass/_reviews.scss.
+  Un ou deux avis : une citation centrée, avec un grand guillemet. Trois ou
+  plus : un titre et les trois premiers en rangée (4 + 4 + 4 colonnes).
+  Version simple (Lucas, 14 décembre 2026) : sous la citation, seulement le
+  nom du couple, puis le lien « Lire les avis sur Google ».
+  En ligne, seuls les avis dont `accord` est rempli s’affichent ; en local
+  (jekyll serve), tous.
+  Pas de balisage Review ni AggregateRating : Google ne l’accepte pas pour
+  les avis qu’une entreprise affiche sur elle-même, ni pour des avis repris
+  d’un autre site (voir docs/technique.md, « Avis »).
+{%- endcomment -%}
+{%- assign t = site.data.translations[page.lang] | default: site.data.translations[site.lang] -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign data = site.data.avis -%}
+{%- assign shown = "" | split: "" -%}
+{%- for review in data.avis -%}
+  {%- if review.accord != blank or jekyll.environment == "development" -%}
+    {%- assign shown = shown | push: review -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if shown.size > 0 -%}
+{%- if shown.size >= 3 -%}
+  {%- assign row = shown | slice: 0, 3 -%}
+{%- else -%}
+  {%- assign row = shown | where: "accueil", true | slice: 0, 1 -%}
+  {%- if row.size == 0 -%}{%- assign row = shown | slice: 0, 1 -%}{%- endif -%}
+{%- endif -%}
+<section class="home-review{% if row.size > 1 %} home-review-row{% endif %}" {% if row.size > 1 %}aria-labelledby="home-review-title"{% else %}aria-label="{{ t.reviews_label | escape }}"{% endif %}>
+  {%- if row.size > 1 %}
+  <h2 class="section-title" id="home-review-title">{{ t.reviews_title }}</h2>
+  {%- else %}
+  <span class="home-review-mark" aria-hidden="true">“</span>
+  {%- endif %}
+  <div class="home-review-list">
+    {%- for review in row %}
+    {%- assign quote = review.extrait[lang] | default: review.texte[lang] -%}
+    {%- assign translated = false -%}
+    {%- if lang != site.lang and quote.size > 0 -%}{%- assign translated = true -%}{%- endif -%}
+    {%- if quote.size == 0 or quote == nil -%}{%- assign quote = review.extrait[site.lang] | default: review.texte[site.lang] -%}{%- endif -%}
+    <figure class="home-review-item">
+      <blockquote class="home-review-quote" cite="{{ data.fiche_google | escape }}"{% unless translated %} lang="{{ site.lang }}"{% endunless %}>
+        <p>{{ quote | escape }}</p>
+      </blockquote>
+      <figcaption class="home-review-cite">{{ review.couple[lang] | default: review.couple[site.lang] | escape }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- if data.fiche_google %}
+  <p class="home-review-source"><a class="text-link" href="{{ data.fiche_google | escape }}" target="_blank" rel="noopener noreferrer">{{ t.reviews_read }} <span aria-hidden="true">↗</span><span class="visually-hidden"> {{ t.new_tab | escape }}</span></a></p>
+  {%- endif %}
+</section>
+{%- endif -%}

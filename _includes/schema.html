@@ -52,7 +52,8 @@
         {%- endfor %}
       ],
       "knowsLanguage": "fr",
-      "sameAs": [{{ site.instagram_url | jsonify }}],
+      {%- comment -%} La fiche Google (14 décembre 2026), pour relier le site à la fiche ; pas de balisage des avis eux-mêmes (docs/technique.md, « Avis »). {%- endcomment %}
+      "sameAs": [{{ site.instagram_url | jsonify }}{% if site.data.avis.fiche_google %}, {{ site.data.avis.fiche_google | jsonify }}{% endif %}],
       "makesOffer": [
         {%- for offer in b.offers %}
         {
