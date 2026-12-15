@@ -1,6 +1,6 @@
 # Technique et publication
 
-Comment le site est construit et publié, et les automatismes à connaître. Index : [`CLAUDE.md`](../CLAUDE.md) (le lancement et les vérifications y sont, §2). Le `README.md` fait foi pour les commandes, la structure, les conventions CSS, l'ajout d'un article, le visualiseur de photos et le référencement.
+Comment le site est construit et publié, et les automatismes à connaître, en résumé. Index : [`CLAUDE.md`](../CLAUDE.md) (le lancement et les vérifications y sont, §2). La description détaillée (architecture, gabarits, données, scripts, intégration continue, procédures, dépannage) est dans [`specifications-techniques.md`](specifications-techniques.md). Le `README.md` fait foi pour les commandes, la structure, les conventions CSS, l'ajout d'un article, le visualiseur de photos et le référencement.
 
 ## Jekyll
 
@@ -12,9 +12,8 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 ## Publication
 
 - Dépôt : `lucathis67/lucathis67.github.io`.
-- Déploiement : `.github/workflows/pages.yml` construit les pushes sur `main` (et sur `migration/jekyll`, branche disparue) et les pull requests **vers `main`**, et ne déploie que les pushes sur `main`. Une PR vers `dev` ne déclenche donc pas de build : construire en local pour vérifier.
+- Déploiement : `.github/workflows/pages.yml` construit les pushes sur `main` et les pull requests vers `main` **et vers `dev`** (construction, html-proofer, refus de `127.0.0.1`), et ne déploie que les pushes sur `main` (vérifié le 15 décembre 2026).
 - Flux de branches (depuis le 3 décembre 2026) : travail sur une branche `features/…` créée par Lucas, puis PR `features/…` → `dev`, puis `dev` → `main` (règles détaillées dans [`CLAUDE.md`](../CLAUDE.md), §1).
-- Le workflow cite encore l'ancienne branche `migration/jekyll`, qui n'existe plus (sans effet). Les outils à distance ne peuvent pas modifier ce fichier : Lucas doit remplacer lui-même `branches: [main, migration/jekyll]` par `branches: [main]` (ligne 5).
 
 ## Version anglaise
 
@@ -38,7 +37,7 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 - La visionneuse ouvre le JPEG d'origine en pleine taille (pas de seconde compression pour le grand tirage) et précharge les photos voisines pour que le passage de l'une à l'autre soit immédiat.
 - **Qualité de compression WebP : jamais en dessous de 80** (règle de Lucas, 27 novembre 2026 ; voir l'essai écarté dans [`histoire.md`](histoire.md)).
 - Première photo de chaque page en `fetchpriority="high"`.
-- `images/` pèse environ 29 Mo : 51 JPEG, versions WebP et `srcset` sur toutes les pages depuis le 27 novembre 2026 (environ 75 % de poids d'images en moins).
+- Versions WebP et `srcset` sur toutes les pages depuis le 27 novembre 2026 (environ 75 % de poids d'images en moins). Au 15 décembre 2026, `images/` pèse environ 100 Mo pour 75 JPEG (dont 54 Mo pour le Schauenberg).
 
 ## Données structurées (27 novembre 2026)
 
@@ -59,7 +58,7 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 
 ## Polices
 
-Polices auto-hébergées en TTF variables (environ 2,6 Mo) : un passage en WOFF2 allégerait nettement (priorité 9 de [`CLAUDE.md`](../CLAUDE.md)).
+Polices auto-hébergées en WOFF2 variables, réduites aux caractères latins (`assets/css/fonts.css`, depuis le 27 novembre 2026) ; les TTF d'origine restent à côté, non chargés. EB Garamond et Source Sans 3 sont préchargées dans `head.html` ; Cormorant Garamond est déclarée mais plus affichée depuis le 14 décembre 2026.
 
 ## Points de synchronisation CSS / JavaScript
 

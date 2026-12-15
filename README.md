@@ -2,14 +2,14 @@
 
 Source of www.lucathis.art. The design is a local Jekyll theme: layouts, includes, Sass and JavaScript live in this repository. There is no theme gem, CMS or server in production. Page and article bodies are hand-written HTML.
 
-This README covers how to run, edit and publish the site. The design decisions, their history and the editorial voice are recorded in `CLAUDE.md`.
+This README covers how to run, edit and publish the site. The design decisions, their history and the editorial voice are recorded in `docs/` (index: `CLAUDE.md`); the full technical specification, in French, is `docs/specifications-techniques.md`.
 
 ## Setup
 
 Install a recent Ruby (verified locally with Ruby 4.0; GitHub Actions builds with Ruby 3.3) and Bundler, then:
 
 ```sh
-cd /Users/lucasmathis/lucathis67.github.io
+cd /Users/lucasmathis/lucasmathisart/lucathis67.github.io
 git switch dev
 bundle config set --local path vendor/bundle
 bundle install
@@ -58,20 +58,20 @@ To inspect the page on an iPhone from the Mac: on the iPhone, Settings › Apps 
 
 ## Publishing
 
-GitHub Actions publishes the site (`.github/workflows/pages.yml`, Pages source: GitHub Actions). The workflow builds pushes to `main` and pull requests to `main`, and deploys only pushes to `main`: **whatever reaches `main` is online.** A pull request to `dev` triggers no build, so build locally to check it. (The workflow still lists the old `migration/jekyll` branch; it no longer exists, so the entry has no effect.) `CNAME` keeps the domain `www.lucathis.art`.
+GitHub Actions publishes the site (`.github/workflows/pages.yml`, Pages source: GitHub Actions). The workflow builds pushes to `main` and pull requests to `main` and `dev` (build, html-proofer, no `127.0.0.1` links), and deploys only pushes to `main`: **whatever reaches `main` is online.** `CNAME` keeps the domain `www.lucathis.art`.
 
 Usual flow (since 3 December 2026): each development task gets its own branch, `features/<feature-name>`, created from `main` on Lucas's Mac. Work and commits happen there, then a pull request from `features/…` to `dev`, then from `dev` to `main`.
 
 ```sh
-git switch dev
-git switch -c article/mon-reportage
+git switch main
+git switch -c features/mon-reportage
 bundle exec jekyll serve --livereload
 # After editing and checking:
 bundle exec jekyll build
 git status
 git add articles/mon-reportage.html en/articles/my-story.html images/mon-reportage index.html en/index.html
 git commit -m "Nouveau reportage"
-git push -u origin article/mon-reportage
+git push -u origin features/mon-reportage
 ```
 
 ## Where things are
