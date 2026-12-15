@@ -13,6 +13,7 @@ Ce fichier est l'**index** de la mémoire de Claude sur le projet : les règles 
 | [`docs/audience.md`](docs/audience.md) | À qui s'adresse le site, positionnement, objectif, référencement local et SEO | écrire un titre, une description, une page nouvelle |
 | [`docs/offre.md`](docs/offre.md) | Formules, tarifs, faits confirmés par Lucas sur ses prestations | tout texte qui parle des prestations, des prix ou des délais |
 | [`docs/technique.md`](docs/technique.md) | Jekyll, publication, version anglaise, plugins, images, données structurées | modifier la structure, publier, ajouter un article |
+| [`docs/specifications-techniques.md`](docs/specifications-techniques.md) | Spécifications techniques détaillées : architecture, gabarits, données, bilingue, CSS/JS, CI, Git, procédures, dépannage, écarts relevés | toute intervention technique non triviale, déboguer |
 | [`docs/histoire.md`](docs/histoire.md) | Historique : pistes essayées et écartées, code supprimé, anciennes valeurs, audit initial, coquilles corrigées | revenir sur un choix, reprendre une piste écartée |
 
 Tenir cette mémoire à jour :
