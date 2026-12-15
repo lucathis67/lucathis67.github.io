@@ -1,32 +1,5 @@
 @use "breakpoints" as bp;
 
-.home-introduction {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding-block: 18px;
-}
-.home-introduction p, .home-introduction h1 {
-  margin: 0;
-}
-
-.main-container-row {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 0;
-}
-.feature, .main-container-row .une-secondary {
-  min-width: 0;
-}
-// Shared column gutters below the slim introduction row.
-.feature {
-  padding: 0 32px 0 0;
-}
-.main-container-row .une-secondary {
-  padding: 0 0 0 32px;
-  border-left: var(--border-default);
-}
 .story-card {
   margin: 0 0 40px;
   padding-bottom: 40px;
@@ -60,39 +33,18 @@
   padding: 0;
   border: 0;
 }
-.main-container-row .une-secondary .article-title {
-  font-size: var(--type-title-3);
-}
 .story-copy > p {
   margin: 0 0 16px;
-}
-.main-container-row .une-secondary .standfirst {
-  font-size: 1.15rem;
 }
 .story-copy .story-action {
   margin-top: 24px;
   margin-bottom: 0;
 }
-// Easier to read (28 November 2026, as in the Portfolio): the standfirst in
-// roman rather than italics (four or five lines of italic tire the eye,
-// above all on a phone), without letter-spacing and with a little more
-// leading; the title medium, as every title-3 (14 December 2026). The
-// element names outweigh _type-mobile.scss, loaded later.
+// The title medium, as every title-3 (14 December 2026). The element names
+// outweigh _type-mobile.scss, loaded later.
 .home-une .story-card h2.article-title {
   font-weight: var(--weight-medium);
   line-height: 1.12;
-}
-.home-une .story-card p.standfirst {
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: normal;
-  line-height: 1.55;
-  color: var(--color-text);
-}
-@include bp.mobile {
-  .home-une .story-card p.standfirst {
-    line-height: 1.5;
-  }
 }
 
 // Openings and narrative chapters have distinct spacing; photographs stay uncropped.
@@ -198,33 +150,16 @@
 }
 
 @include bp.mobile {
-  .home-introduction {
-    padding: 16px var(--gutter-mobile);
-    gap: 12px;
-  }
-  .main-container-row {
-    display: block;
-  }
-  .feature {
-    padding: 0;
-  }
-  .main-container-row .une-secondary {
-    border: 0;
-    padding: 0;
-  }
   .story-card, .story-card:last-child {
     border: 0;
     margin: 0;
     padding: 0 0 40px;
   }
-  .story-card.article-warm {
-    background: var(--color-background-warm);
-  }
   .story-copy {
     padding: 28px var(--gutter-mobile) 0;
   }
   // As the titles of the Portfolio on phones (28 November 2026).
-  .article-title, .main-container-row .une-secondary .article-title {
+  .article-title {
     font-size: var(--type-title-3);
     line-height: 1.06;
   }

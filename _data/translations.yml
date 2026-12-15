@@ -14,9 +14,9 @@ fr:
   description: "Photographe de mariage à Strasbourg et partout en Alsace."
   og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Orangerie."
   # H1 de l’accueil (marque principale « Photographe de mariage », 13 décembre
-  # 2026), repris en sous-titre de l’en-tête sur une page d’accueil sans
-  # couverture. Le texte d’introduction de la couverture (index.html) le
-  # prolonge : « à Strasbourg et partout en Alsace ».
+  # 2026), écrit dans la couverture (_includes/home-cover.html). Le texte
+  # d’introduction de la couverture (index.html) le prolonge : « à Strasbourg
+  # et partout en Alsace ».
   subtitle: Photographe de mariage
   nav_label: Navigation principale
   # Premier lien de chaque page, visible seulement au clavier.
@@ -34,6 +34,10 @@ fr:
   invitation_title: Faisons connaissance
   invitation_text: "Un mariage qui se prépare, ou simplement l'envie de photos à deux, pour <span class=\"nowrap\">vous-mêmes</span> ou pour offrir ? Écrivez-moi un petit mot sur ce que vous imaginez, je lis tout et je vous réponds sous 48&nbsp;h !"
   invitation_button: Écrire à Lucas
+  # Avis de couples sur l’accueil (_includes/home-review.html, 14 décembre 2026).
+  reviews_label: Avis de couples
+  reviews_title: Ce qu’en disent les couples
+  reviews_read: Lire les avis sur Google
   viewer_label: Photographies du reportage
   viewer_close: Fermer les photographies
   viewer_overview: Voir toutes les photographies du reportage
@@ -80,6 +84,9 @@ en:
   invitation_title: Let's get to know each other
   invitation_text: "A wedding in the making, or simply a wish for photos of the two of you, for yourselves or as a gift? Drop me a line about what you have in mind: I read everything and reply within 48 hours!"
   invitation_button: Write to Lucas
+  reviews_label: Reviews from couples
+  reviews_title: In their words
+  reviews_read: Read the reviews on Google
   viewer_label: Photographs from the story
   viewer_close: Close the photographs
   viewer_overview: See all the photographs from the story

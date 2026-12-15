@@ -13,6 +13,7 @@ Ce fichier est l'**index** de la mémoire de Claude sur le projet : les règles 
 | [`docs/audience.md`](docs/audience.md) | À qui s'adresse le site, positionnement, objectif, référencement local et SEO | écrire un titre, une description, une page nouvelle |
 | [`docs/offre.md`](docs/offre.md) | Formules, tarifs, faits confirmés par Lucas sur ses prestations | tout texte qui parle des prestations, des prix ou des délais |
 | [`docs/technique.md`](docs/technique.md) | Jekyll, publication, version anglaise, plugins, images, données structurées | modifier la structure, publier, ajouter un article |
+| [`docs/specifications-techniques.md`](docs/specifications-techniques.md) | Spécifications techniques détaillées : architecture, gabarits, données, bilingue, CSS/JS, CI, Git, procédures, dépannage, écarts relevés | toute intervention technique non triviale, déboguer |
 | [`docs/histoire.md`](docs/histoire.md) | Historique : pistes essayées et écartées, code supprimé, anciennes valeurs, audit initial, coquilles corrigées | revenir sur un choix, reprendre une piste écartée |
 
 Tenir cette mémoire à jour :
@@ -63,7 +64,7 @@ Tenir cette mémoire à jour :
 - Pour tester sur un vrai téléphone : `bundle exec jekyll serve --livereload --host 0.0.0.0`, puis l'adresse du Mac (`ipconfig getifaddr en0`) suivie de `:4000` sur le téléphone (même Wi-Fi ; détails dans le README).
 - Contrôler le rendu à trois largeurs, **mobile d'abord** (les futurs mariés consultent surtout sur téléphone) : 375 px, 800 px (limite mobile) et 1440 px.
 - Vérifier les URL de production avec `JEKYLL_ENV=production bundle exec jekyll build`. Aucun lien ne doit pointer vers `http://127.0.0.1:4000/…` (un brouillon de Prestations en contenait ; le dépôt n'en contient aucun au 25 novembre 2026). Les liens internes passent par `relative_url`.
-- Une PR vers `dev` ne déclenche pas de build : construire en local pour vérifier.
+- Une PR vers `dev` ou `main` est construite et contrôlée par GitHub Actions (html-proofer, liens locaux) ; construire aussi en local pour vérifier le rendu.
 
 ## 3. Rôle de Claude
 

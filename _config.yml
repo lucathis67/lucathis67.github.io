@@ -19,10 +19,14 @@ business:
   job_title: Photographe de mariage
   portrait: /images/infos/infos-1-261.jpg
   price_range: À partir de 200 €
+  # Langues que Lucas parle avec ses clients (codes ISO 639-1), pour
+  # `knowsLanguage` des données structurées (15 décembre 2026, Lucas).
+  languages: [fr, en]
   area_served:
     - { type: City, name: Strasbourg }
     - { type: City, name: Saverne }
     - { type: AdministrativeArea, name: Bas-Rhin }
+    - { type: AdministrativeArea, name: Haut-Rhin }
     - { type: AdministrativeArea, name: Alsace }
   # Tarifs confirmés par Lucas (voir docs/offre.md) ; les mêmes que _data/offres.yml.
   offers:

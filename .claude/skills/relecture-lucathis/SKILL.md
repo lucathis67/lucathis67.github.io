@@ -131,7 +131,7 @@ Lire un article existant comme modèle (ex. `articles/mariage-notre-dame-schauen
 - `description` : 120 à 155 caractères, des faits (qui, où, quand, quoi), sans « Découvrez ».
 - `chapeau` : une phrase d'image concrète, sans formule.
 - `cover_alt` et textes alternatifs : précis et descriptifs, comme le reste du site.
-- `ref`, `publication_order`, `date` (et `last_modified_at` après une grosse modification), `category`, `location` ; mêmes valeurs dans la version anglaise.
+- `ref`, `publication_order`, `date` (et `last_modified_at` après une grosse modification), `category` ; mêmes valeurs dans la version anglaise.
 - Un seul H1, puis H2 > H3 dans l'ordre ; liens internes avec `relative_url`, dont un vers Prestations ou un autre reportage ; texte de lien explicite (« Lire l'histoire de… », pas « cliquez ici »).
 - Les noms propres, lieux et faits vérifiables aident aussi les moteurs de réponse (ChatGPT, Perplexity).
 

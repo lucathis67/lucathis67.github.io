@@ -13,24 +13,12 @@
   border: 0;
   padding: 0;
 }
-// Subtitle under the brand title (the homepage's H1).
-.brand-subtitle {
-  margin: 8px 0 0;
-  font-family: var(--font-sans);
-  font-size: var(--brand-subtitle-size);
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  line-height: 1.7;
-  text-transform: uppercase;
-  color: var(--color-text);
-}
 
 // One header on every page and at every width: brand title centred, links on
 // the right (the menu button on smaller screens). The left column stays empty
 // (it held the language switcher until 27 November 2026); the two outer
 // columns share the remaining width equally, so the title stays in the middle
-// of the window. See _masthead.scss for the fixed,
-// shrinking behaviour.
+// of the window. See _masthead.scss for the fixed header.
 .site-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

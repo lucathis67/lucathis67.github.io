@@ -1,6 +1,6 @@
 # Technique et publication
 
-Comment le site est construit et publié, et les automatismes à connaître. Index : [`CLAUDE.md`](../CLAUDE.md) (le lancement et les vérifications y sont, §2). Le `README.md` fait foi pour les commandes, la structure, les conventions CSS, l'ajout d'un article, le visualiseur de photos et le référencement.
+Comment le site est construit et publié, et les automatismes à connaître, en résumé. Index : [`CLAUDE.md`](../CLAUDE.md) (le lancement et les vérifications y sont, §2). La description détaillée (architecture, gabarits, données, scripts, intégration continue, procédures, dépannage) est dans [`specifications-techniques.md`](specifications-techniques.md). Le `README.md` fait foi pour les commandes, la structure, les conventions CSS, l'ajout d'un article, le visualiseur de photos et le référencement.
 
 ## Jekyll
 
@@ -12,9 +12,8 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 ## Publication
 
 - Dépôt : `lucathis67/lucathis67.github.io`.
-- Déploiement : `.github/workflows/pages.yml` construit les pushes sur `main` (et sur `migration/jekyll`, branche disparue) et les pull requests **vers `main`**, et ne déploie que les pushes sur `main`. Une PR vers `dev` ne déclenche donc pas de build : construire en local pour vérifier.
+- Déploiement : `.github/workflows/pages.yml` construit les pushes sur `main` et les pull requests vers `main` **et vers `dev`** (construction, html-proofer, refus de `127.0.0.1`), et ne déploie que les pushes sur `main` (vérifié le 15 décembre 2026).
 - Flux de branches (depuis le 3 décembre 2026) : travail sur une branche `features/…` créée par Lucas, puis PR `features/…` → `dev`, puis `dev` → `main` (règles détaillées dans [`CLAUDE.md`](../CLAUDE.md), §1).
-- Le workflow cite encore l'ancienne branche `migration/jekyll`, qui n'existe plus (sans effet). Les outils à distance ne peuvent pas modifier ce fichier : Lucas doit remplacer lui-même `branches: [main, migration/jekyll]` par `branches: [main]` (ligne 5).
 
 ## Version anglaise
 
@@ -38,14 +37,22 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 - La visionneuse ouvre le JPEG d'origine en pleine taille (pas de seconde compression pour le grand tirage) et précharge les photos voisines pour que le passage de l'une à l'autre soit immédiat.
 - **Qualité de compression WebP : jamais en dessous de 80** (règle de Lucas, 27 novembre 2026 ; voir l'essai écarté dans [`histoire.md`](histoire.md)).
 - Première photo de chaque page en `fetchpriority="high"`.
-- `images/` pèse environ 29 Mo : 51 JPEG, versions WebP et `srcset` sur toutes les pages depuis le 27 novembre 2026 (environ 75 % de poids d'images en moins).
+- Versions WebP et `srcset` sur toutes les pages depuis le 27 novembre 2026 (environ 75 % de poids d'images en moins). Au 15 décembre 2026, `images/` pèse environ 100 Mo pour 75 JPEG (dont 54 Mo pour le Schauenberg).
 
 ## Données structurées (27 novembre 2026)
 
 - `_includes/schema.html` (appelé par `head.html`) produit le JSON-LD de chaque page : site, entreprise (`ProfessionalService` à zone desservie, sans adresse publiée), Lucas (`Person`), reportage (`BlogPosting`) sur les articles, fil d'Ariane hors accueil et pages `noindex`.
-- Les informations de l'entreprise (nom, zones, tarifs) sont sous `business` dans `_config.yml` : les garder identiques à la future fiche Google Business Profile. Le Haut-Rhin a été ajouté aux zones le 10 décembre 2026 (reportages à Pfaffenheim et Illzach).
+- Les informations de l'entreprise (nom, zones, tarifs) sont sous `business` dans `_config.yml` : les garder identiques à la future fiche Google Business Profile. Le Haut-Rhin a été ajouté aux zones le 10 décembre 2026 (reportages à Pfaffenheim et Illzach), retiré par mégarde le même jour (commit `d5e11d7`) et rétabli le 15 décembre 2026 (Lucas : un reportage à venir citera Mulhouse).
+- Langues : Lucas parle français et anglais avec ses clients (décidé le 15 décembre 2026) : `business.languages` (`[fr, en]`) donne `knowsLanguage` de l'entreprise et de Lucas ; `WebSite.inLanguage` liste les langues du site (`fr-FR`, `en-GB`, d'après `_data/translations.yml`).
+- Profils (`sameAs`) : Instagram et Pinterest pour l'entreprise et Lucas (Pinterest ajouté le 15 décembre 2026), plus la fiche Google pour l'entreprise.
 - Chaque article porte `date:` (AAAA-MM-JJ, date de son premier commit ; plus affichée sur la page depuis le 12 décembre 2026, voir [`charte-graphique.md`](charte-graphique.md), « Étiquettes ») et peut recevoir `last_modified_at:` : repris dans le JSON-LD et en `<lastmod>` dans `sitemap.xml`. À renseigner pour tout nouvel article.
 - Page `404.html` en français (`noindex`).
+
+## Avis (14 décembre 2026)
+
+- Les avis de couples sont dans `_data/avis.yml` (texte entier mot pour mot, passage cité, nom affiché, description, année, date de l'accord) et s'affichent sur l'accueil par `_includes/home-review.html` (mise en page : [`charte-graphique.md`](charte-graphique.md), « Accueil »). Un avis ne s'affiche en ligne qu'avec `accord` rempli ; en local (`jekyll serve`), tous s'affichent.
+- **Pas de balisage `Review` ni `AggregateRating`** : Google refuse les étoiles aux avis qu'une entreprise affiche sur elle-même (`LocalBusiness`, `Organization`) et interdit de reprendre des avis publiés ailleurs ([règles des extraits d'avis](https://developers.google.com/search/docs/advanced/structured-data/review-snippet)). Seul le lien de la fiche Google (`fiche_google`) est ajouté au `sameAs` de l'entreprise. Les étoiles restent celles de la fiche, dans Google et Maps.
+- Ne jamais offrir de contrepartie contre un avis (règles des contenus de Google Maps, voir [`offre.md`](offre.md)).
 
 ## Favicon (27 novembre 2026)
 
@@ -53,7 +60,7 @@ Comment le site est construit et publié, et les automatismes à connaître. Ind
 
 ## Polices
 
-Polices auto-hébergées en TTF variables (environ 2,6 Mo) : un passage en WOFF2 allégerait nettement (priorité 9 de [`CLAUDE.md`](../CLAUDE.md)).
+Polices auto-hébergées en WOFF2 variables, réduites aux caractères latins (`assets/css/fonts.css`, depuis le 27 novembre 2026) ; les TTF d'origine restent à côté, non chargés. EB Garamond et Source Sans 3 sont préchargées dans `head.html` ; Cormorant Garamond est déclarée mais plus affichée depuis le 14 décembre 2026.
 
 ## Points de synchronisation CSS / JavaScript
 

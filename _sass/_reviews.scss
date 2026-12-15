@@ -1,0 +1,103 @@
+@use "breakpoints" as bp;
+
+// Reviews from couples on the homepage (direction A, chosen by Lucas on
+// 14 December 2026; study https://claude.ai/artifact/SFk8Wcjuqx9vo8fdexAVrf).
+// One or two reviews: a single quotation, centred, in the italic of the
+// titles, under a large quotation mark in the secondary colour; no frame,
+// no stars, no score; under it only the couple's name, then the link to
+// the Google profile (simpler version, Lucas, 14 December 2026). Three or more: a title and three quotations side by
+// side on the shared grid (4 + 4 + 4 columns). Markup:
+// _includes/home-review.html; data: _data/avis.yml.
+.home-review {
+  margin: var(--space-section) auto 0;
+  padding: 0 var(--gutter-mobile);
+  text-align: center;
+}
+.home-review-mark {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 0.6;
+  color: var(--color-linen-ink);
+}
+.home-review-list {
+  display: grid;
+  gap: 40px;
+}
+.home-review-item {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+}
+.home-review-quote {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--color-heading);
+  text-wrap: pretty;
+}
+// The paragraph inside takes the quotation's size, not the body text's.
+.home-review-quote p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+}
+.home-review-cite {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+}
+.home-review-source {
+  margin: var(--space-heading-after) 0 0;
+}
+
+// Three reviews or more: French or English quotation marks around each.
+.home-review-row .section-title {
+  margin: 0 0 var(--space-heading-after);
+}
+.home-review-row .home-review-list {
+  text-align: left;
+}
+.home-review-row .home-review-item {
+  max-width: none;
+  margin: 0;
+  padding-top: 20px;
+  border-top: var(--border-default);
+}
+.home-review-row .home-review-quote {
+  font-size: 1.2rem;
+}
+.home-review-row .home-review-quote p::before { content: "« "; }
+.home-review-row .home-review-quote p::after { content: " »"; }
+.home-review-row .home-review-quote:not([lang|="fr"]) p::before { content: "“"; }
+.home-review-row .home-review-quote:not([lang|="fr"]) p::after { content: "”"; }
+
+// Phones: the same change of section as the other rows of the homepage
+// (_landing.scss).
+@include bp.mobile {
+  .landing-page .home-review {
+    margin-top: calc(var(--space-section) * 1.5);
+  }
+}
+@include bp.above-mobile {
+  .home-review {
+    max-width: var(--layout-max-width);
+    padding: 0;
+  }
+  .home-review-quote {
+    font-size: 1.85rem;
+  }
+  .home-review-row .home-review-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+  .home-review-row .home-review-quote {
+    font-size: 1.25rem;
+  }
+}

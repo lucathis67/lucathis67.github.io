@@ -24,6 +24,13 @@
 {%- comment -%} Langue de la page (fr-FR, en-GB) et premier maillon du fil d’Ariane (accueil de la langue), d’après le menu. {%- endcomment -%}
 {%- assign page_language = t.locale | replace: '_', '-' -%}
 {%- assign crumb_home = menu.first -%}
+{%- comment -%} Langues du site (fr-FR, en-GB), d’après les langues de _data/translations.yml (15 décembre 2026). {%- endcomment -%}
+{%- assign site_languages = '' | split: '' -%}
+{%- for language in site.data.translations -%}{%- assign language_code = language[1].locale | replace: '_', '-' -%}{%- assign site_languages = site_languages | push: language_code -%}{%- endfor -%}
+{%- comment -%} Profils de Lucas : Instagram et Pinterest (15 décembre 2026) ; l’entreprise y ajoute sa fiche Google. {%- endcomment -%}
+{%- assign profiles = '' | split: '' | push: site.instagram_url | push: site.pinterest_url -%}
+{%- assign business_profiles = profiles -%}
+{%- if site.data.avis.fiche_google -%}{%- assign business_profiles = profiles | push: site.data.avis.fiche_google -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,7 +40,7 @@
       "@id": {{ website_id | jsonify }},
       "url": {{ home | jsonify }},
       "name": {{ site.title | jsonify }},
-      "inLanguage": "fr-FR",
+      "inLanguage": {{ site_languages | jsonify }},
       "publisher": { "@id": {{ business_id | jsonify }} }
     },
     {
@@ -51,8 +58,9 @@
         { "@type": {{ area.type | jsonify }}, "name": {{ area.name | jsonify }} }{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ],
-      "knowsLanguage": "fr",
-      "sameAs": [{{ site.instagram_url | jsonify }}],
+      "knowsLanguage": {{ b.languages | jsonify }},
+      {%- comment -%} Instagram, Pinterest et la fiche Google (14 décembre 2026), pour relier le site à la fiche ; pas de balisage des avis eux-mêmes (docs/technique.md, « Avis »). {%- endcomment %}
+      "sameAs": {{ business_profiles | jsonify }},
       "makesOffer": [
         {%- for offer in b.offers %}
         {
@@ -76,7 +84,8 @@
       "image": {{ b.portrait | absolute_url | jsonify }},
       "url": {{ '/a-propos.html' | absolute_url | jsonify }},
       "worksFor": { "@id": {{ business_id | jsonify }} },
-      "sameAs": [{{ site.instagram_url | jsonify }}]
+      "knowsLanguage": {{ b.languages | jsonify }},
+      "sameAs": {{ profiles | jsonify }}
     }
     {%- if page.layout == 'article' %},
     {

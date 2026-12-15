@@ -2,14 +2,14 @@
 
 Source of www.lucathis.art. The design is a local Jekyll theme: layouts, includes, Sass and JavaScript live in this repository. There is no theme gem, CMS or server in production. Page and article bodies are hand-written HTML.
 
-This README covers how to run, edit and publish the site. The design decisions, their history and the editorial voice are recorded in `CLAUDE.md`.
+This README covers how to run, edit and publish the site. The design decisions, their history and the editorial voice are recorded in `docs/` (index: `CLAUDE.md`); the full technical specification, in French, is `docs/specifications-techniques.md`.
 
 ## Setup
 
 Install a recent Ruby (verified locally with Ruby 4.0; GitHub Actions builds with Ruby 3.3) and Bundler, then:
 
 ```sh
-cd /Users/lucasmathis/lucathis67.github.io
+cd /Users/lucasmathis/lucasmathisart/lucathis67.github.io
 git switch dev
 bundle config set --local path vendor/bundle
 bundle install
@@ -58,20 +58,20 @@ To inspect the page on an iPhone from the Mac: on the iPhone, Settings › Apps 
 
 ## Publishing
 
-GitHub Actions publishes the site (`.github/workflows/pages.yml`, Pages source: GitHub Actions). The workflow builds pushes to `main` and pull requests to `main`, and deploys only pushes to `main`: **whatever reaches `main` is online.** A pull request to `dev` triggers no build, so build locally to check it. (The workflow still lists the old `migration/jekyll` branch; it no longer exists, so the entry has no effect.) `CNAME` keeps the domain `www.lucathis.art`.
+GitHub Actions publishes the site (`.github/workflows/pages.yml`, Pages source: GitHub Actions). The workflow builds pushes to `main` and pull requests to `main` and `dev` (build, html-proofer, no `127.0.0.1` links), and deploys only pushes to `main`: **whatever reaches `main` is online.** `CNAME` keeps the domain `www.lucathis.art`.
 
 Usual flow (since 3 December 2026): each development task gets its own branch, `features/<feature-name>`, created from `main` on Lucas's Mac. Work and commits happen there, then a pull request from `features/…` to `dev`, then from `dev` to `main`.
 
 ```sh
-git switch dev
-git switch -c article/mon-reportage
+git switch main
+git switch -c features/mon-reportage
 bundle exec jekyll serve --livereload
 # After editing and checking:
 bundle exec jekyll build
 git status
 git add articles/mon-reportage.html en/articles/my-story.html images/mon-reportage index.html en/index.html
 git commit -m "Nouveau reportage"
-git push -u origin article/mon-reportage
+git push -u origin features/mon-reportage
 ```
 
 ## Where things are
@@ -115,7 +115,7 @@ Internal links have no arrow; external ones (Instagram, Pinterest) end with ↗ 
 
 ### Homepage
 
-`index.html` (and `en/index.html`, with the same structure) has `home_cover: true` in its front matter: the header stays thin and draws its rule only once the cover has scrolled away. The page is, in order: the cover, the « Portfolio » row of three stories, the About excerpt, the services row and the contact invitation.
+`index.html` (and `en/index.html`, with the same structure) has `home_cover: true` in its front matter: the header (thin, the same on every page) draws its rule only once the cover has scrolled away. The page is, in order: the cover, the « Portfolio » row of three stories, the About excerpt, the services row and the contact invitation.
 
 **The stories of the homepage** are chosen in `_data/accueil.yml` (14 December 2026), by their `ref` (shared by the French and English versions); `index.html` and `en/index.html` read it, nothing else to change there:
 
@@ -136,9 +136,11 @@ cartes:                                      # the three cards, in this order
 
 The introduction (`lede`) and the button (`cta`) stay in `index.html`: they do not depend on the story. The H1 is `subtitle` in `_data/translations.yml`; the « Écrire à Lucas » button leads to the Contact page. `text_side="right"` in the include puts the text card on the right of the photograph.
 
-**The cards** (the row below the cover) are `article-card.html compact=true` includes, made from each story's vertical card (`card_image`, `card_alt`, `card_link`, see « Articles »): the photograph cropped to 4:5, the title (the link), and a link under it only if `card_link` is filled in. On computers and tablets, three equal cards in a row. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Parcourir le portfolio » link (`<p class="une-more">`).
+**The cards** (the row below the cover) are `article-card.html` includes, made from each story's vertical card (`card_image`, `card_alt`, `card_link`, see « Articles »): the photograph cropped to 4:5, the title (the link), and a link under it only if `card_link` is filled in. On computers and tablets, three equal cards in a row. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Parcourir le portfolio » link (`<p class="une-more">`).
 
 To feature a new story: put its `ref` in `couverture` (and fill in its `home_cover_…` fields), move the former cover's story to the top of `cartes` and drop the last one.
+
+**Reviews from couples** (14 December 2026) live in `_data/avis.yml` and show between the About excerpt and the services row (`_includes/home-review.html`). To add one, copy a block of the file: the full review word for word (`texte`, without emojis), the passage quoted on the site (`extrait`, word for word, optional), the name the couple agreed to (`couple`, the only thing shown under the quotation) and `accord`, the date of their agreement: a review without it is shown locally (`jekyll serve`) but not online. One or two reviews: one quotation (the one with `accueil: true`). Three or more: the first three of the list in a row, under a title. The English text is a translation. The reviews are not marked up for Google (see `docs/technique.md`, « Avis »).
 
 ### Portfolio
 
@@ -178,7 +180,7 @@ It writes `-400`, `-800`, `-1600` and `-2400.webp` next to each JPEG (only the w
 | `date` | `YYYY-MM-DD`, the day it goes online. Used for the structured data and the sitemap (no longer shown on the page since 12 December 2026). Add `last_modified_at:` after a substantial change |
 | `ref` | A short identifier shared with the English version |
 | `title`, `heading`, `description`, `permalink` | Search title (`… \| Lucas Mathis Art`), visible title, meta description, URL (`/articles/mon-reportage.html`) |
-| `category`, `location` | Kicker: « Mariage », « Strasbourg · Cathédrale Notre-Dame » (each part separated by « · » stays on one line) |
+| `category` | « Mariage », « Fiançailles » or « Séance de couple »: the section of the story in the structured data (not shown on the page) |
 | `cover_image`, `cover_alt` | Default sharing image, end-of-story links, Portfolio `magazine` |
 | `card_image`, `card_alt`, `card_link` | Vertical card (homepage, Portfolio `cartes`): an upright photograph (cropped to 4:5, `-400` and `-800.webp` needed), its `alt`, and the text of a link under the title (empty: no link) |
 | `wide_image`, `wide_alt`, `wide_link` | Horizontal card (Portfolio `journal`): a 3:2 photograph, its `alt`, and the text of the link (empty: « Lire le reportage ») |
@@ -282,4 +284,4 @@ Conventions:
 
 ## Search and sharing
 
-`_includes/head.html` writes the canonical URL, description, Open Graph and Twitter cards from the front matter (sharing image: `og_image`, then `cover_image`, then the site default), and `_includes/schema.html` the structured data (business, person, `BlogPosting` for stories, breadcrumbs). `sitemap.xml` lists every page with a layout, except those marked `noindex`; `robots.txt` points to it. Keep one H1 per page and a unique `description`.
+`_includes/head.html` writes the canonical URL, description, Open Graph and Twitter cards from the front matter (sharing image: `og_image`, then `cover_image`, then the site default), and `_includes/schema.html` the structured data (business, person, `BlogPosting` for stories, breadcrumbs). The areas served, the languages Lucas speaks with his clients (`languages`) and the prices are under `business` in `_config.yml`; the profiles (`sameAs`) are Instagram, Pinterest and the Google listing (`_data/avis.yml`). `sitemap.xml` lists every page with a layout, except those marked `noindex`; `robots.txt` points to it. Keep one H1 per page and a unique `description`.

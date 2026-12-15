@@ -1,45 +1,90 @@
 ---
+# Modèle de reportage (aligné sur les reportages en ligne le 15 décembre 2026).
+# Copier dans articles/<slug>.html, remplacer chaque valeur, puis faire la
+# version anglaise dans en/articles/ (même ref, date, publication_order et
+# mêmes photos). Ajouter ensuite le ref dans _data/portfolio.yml (sinon le
+# reportage n’apparaît pas dans le Portfolio) et, si voulu, dans
+# _data/accueil.yml. Détail des champs : docs/specifications-techniques.md, § 7.1.
 layout: article
-# Use the next number: higher numbers are more recent.
-publication_order: 5
-# Date de mise en ligne (AAAA-MM-JJ) : le mois et l’année s’affichent dans
-# l’étiquette ; la date sert aussi aux données structurées et au sitemap.
+# Identifiant court partagé avec la version anglaise (sélecteur FR / EN,
+# hreflang, _data/portfolio.yml, _data/accueil.yml).
+ref: mon-reportage
+# Le plus grand numéro existant + 1 (plus grand = plus récent).
+publication_order: 6
+# Date de publication (premier commit de l’article) : reprise dans les données structurées et le sitemap, pas affichée sur le site.
 # Après une modification importante, ajouter last_modified_at: AAAA-MM-JJ.
 date: 2026-12-01  # exemple, à remplacer
 title: "Titre du reportage | Lucas Mathis Art"
 heading: "Titre du reportage"
-cover_image: "/images/mon-reportage/photo-01.jpg"
-cover_alt: "Décrivez la photographie de couverture"
+# Mariage, Fiançailles ou Séance de couple (données structurées, articleSection).
 category: "Séance de couple"
-location: "Strasbourg"
 description: "Une courte description du reportage."
 permalink: /articles/mon-reportage.html
-# Ouverture « page d’album » (comme À propos), utilisée par tous les
-# articles : une photo de tête, puis l’étiquette, le titre et le chapeau.
-# Photo horizontale au-dessus du texte par défaut ; décommenter
-# opening_portrait: true pour une photo verticale à côté du texte.
-# Supprimer les lignes opening_* pour un article qui s’ouvre sur son seul titre.
-# Le chapeau s’affiche sous le titre de l’article et sous celui du reportage dans le Portfolio.
+# Photo horizontale de référence : image de partage par défaut, liens
+# « reportage précédent / suivant », Portfolio « magazine ».
+cover_image: "/images/mon-reportage/photo-01.jpg"
+cover_alt: "Décrivez la photographie de couverture"
+# Carte verticale (accueil, Portfolio « cartes ») : photo verticale (recadrée en 4:5), son texte
+# alternatif et le texte d’un lien sous le titre (vide : pas de lien).
+card_image: "/images/mon-reportage/photo-02.jpg"
+card_alt: "Décrivez la photographie verticale"
+card_link: ""
+# Carte horizontale (Portfolio « journal ») : photo horizontale (3:2), son texte
+# alternatif et le texte du lien (vide : « Lire le reportage »).
+wide_image: "/images/mon-reportage/photo-01.jpg"
+wide_alt: "Décrivez la photographie horizontale"
+wide_link: ""
+# Couverture de l’accueil, seulement si ce reportage y est choisi
+# (_data/accueil.yml) : photo horizontale d’au moins 2400 px, photo verticale
+# pour les téléphones (avec ses versions -400.webp et -800.webp), légende et
+# texte du lien. Décommenter et remplir au besoin.
+# home_cover_image: "/images/mon-reportage/photo-03.jpg"
+# home_cover_alt: "Décrivez la photographie"
+# home_cover_width: 2400
+# home_cover_height: 1600
+# home_cover_image_mobile: "/images/mon-reportage/photo-02.jpg"
+# home_cover_caption: "Courte légende"
+# home_cover_link: "Lire l’histoire de …"
+# Chapeau en italique sous le titre, sur l’accueil et dans le portfolio.
 chapeau: "Le chapeau, sous le titre de l’article."
+# Planche d’ouverture « page d’album » (28 novembre 2026) : photo de tête, titre et chapeau. opening_portrait: true pour une photo verticale.
+# Supprimer les lignes opening_* pour un article qui s’ouvre sur son seul titre.
 opening_image: "/images/mon-reportage/photo-01.jpg"
 opening_alt: "Décrivez la photographie d’ouverture"
 opening_width: 2400
 opening_height: 1600
 # opening_portrait: true
+# Partage facultatif (sinon title, description et cover_image) :
+# og_title: "…"
+# og_description: "…"
+# og_image: "/images/mon-reportage/photo-04.jpg"
 ---
 
-<div class="photo-row">
-  <img src="{{ '/images/mon-reportage/photo-01.jpg' | relative_url }}"
-       alt="Décrivez la photographie"
-       width="2400" height="1600">
-</div>
-
+{%- comment -%}
+  Corps du reportage : des blocs de texte et des rangées de photos, en
+  alternance. Chaque article-text-bloc qui commence par un h2.section-title
+  ouvre un chapitre, numéroté automatiquement (I, II, III…) ; un bloc sans
+  titre prolonge le chapitre précédent. Rangées : photo-row (une à trois
+  photos de même orientation), photo-row-hv (horizontale puis verticale),
+  photo-row-vh (verticale puis horizontale). La photo d’ouverture est déjà
+  affichée par le layout : ne pas la répéter ici.
+{%- endcomment %}
 <div class="article-text-bloc">
   <h2 class="section-title">Un premier chapitre</h2>
   <p>Votre texte, écrit directement en HTML.</p>
 </div>
 
 <div class="photo-row">
-  {% include image.html src="/images/mon-reportage/photo-02.jpg"
-     alt="Décrivez la photographie" width=1600 height=1067 %}
+  <img src="{{ '/images/mon-reportage/photo-05.jpg' | relative_url }}" alt="Décrivez la photographie" width="1600" height="1067">
+  <img src="{{ '/images/mon-reportage/photo-06.jpg' | relative_url }}" alt="Décrivez la photographie" width="1600" height="1067">
+</div>
+
+<div class="article-text-bloc">
+  <h2 class="section-title">Un deuxième chapitre</h2>
+  <p>La suite du récit.</p>
+</div>
+
+<div class="photo-row-hv">
+  <img src="{{ '/images/mon-reportage/photo-07.jpg' | relative_url }}" alt="Décrivez la photographie horizontale" width="1600" height="1067">
+  <img src="{{ '/images/mon-reportage/photo-08.jpg' | relative_url }}" alt="Décrivez la photographie verticale" width="1067" height="1600">
 </div>
