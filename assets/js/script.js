@@ -109,19 +109,15 @@ function initializeSite() {
   toggle.addEventListener("click", event => {
     // Keep focus inside the dialog, but omit the initial ring for taps/clicks.
     dialog.classList.toggle("pointer-open", event.detail > 0);
-    // The menu heading takes the header's current height and title size (full
-    // or thin), so the brand and the close button sit where they were.
-    // Unrounded, so that the menu's rule falls exactly on the header's.
+    // The menu heading takes the header's height and title size, so the brand
+    // and the close button sit where they were. Unrounded, so that the menu's
+    // rule falls exactly on the header's.
     dialog.style.setProperty("--menu-heading-height", `${header.getBoundingClientRect().height}px`);
-    dialog.classList.toggle("is-full", !header.classList.contains("is-condensed"));
     // On the homepage cover, the header has no rule yet (`is-at-cover`): the
     // menu's own rule waits for its page to arrive (_mobile-menu.scss).
     dialog.classList.toggle("is-at-cover", header.classList.contains("is-at-cover"));
     const brandTitle = header.querySelector(".brand-title");
-    if (brandTitle) {
-      dialog.style.setProperty("--menu-brand-size", getComputedStyle(brandTitle).fontSize);
-      dialog.style.setProperty("--menu-brand-offset", `${brandTitle.getBoundingClientRect().top - header.getBoundingClientRect().top}px`);
-    }
+    if (brandTitle) dialog.style.setProperty("--menu-brand-size", getComputedStyle(brandTitle).fontSize);
     dialog.showModal();
     toggle.setAttribute("aria-expanded", "true");
     document.documentElement.classList.add("menu-open");
@@ -166,71 +162,18 @@ function initializeSite() {
   });
 }
 
-// Site header: fixed at the top of the window. On the homepage, the brand
-// title first hangs across its bottom line and, as soon as the page scrolls,
-// the header shrinks to a thinner version (wide screens only, see
-// _masthead.scss); other pages keep the thin version.
-// The page keeps a space the height of the full header, hanging title
-// included (--masthead-height), so nothing moves when it shrinks.
+// Site header: fixed at the top of the window, in one thin version on every
+// page (_masthead.scss). The page keeps a space its height (--masthead-height),
+// measured again once the fonts have loaded and when the window changes size.
 function initializeMasthead() {
   const header = document.querySelector(".site-header[data-masthead]");
   if (!header) return;
-  const brandTitle = header.querySelector(".brand-title");
-  // Outside the homepage, the header stays in its thin version.
-  const isStatic = header.hasAttribute("data-masthead-static");
-
   const root = document.documentElement;
-  // Two thresholds, so that small scroll movements near the top of the page
-  // do not make the header switch back and forth.
-  const condenseAfter = 8;
-  const expandBefore = 2;
-
-  const update = () => {
-    if (isStatic) return;
-    const condensed = header.classList.contains("is-condensed");
-    if (!condensed && window.scrollY > condenseAfter) header.classList.add("is-condensed");
-    else if (condensed && window.scrollY < expandBefore) header.classList.remove("is-condensed");
-  };
-  const subtitle = header.querySelector(".brand-subtitle");
-  // Full height: the header, plus the hanging title and the subtitle below it.
-  const fullExtent = () => {
-    const top = header.getBoundingClientRect().top;
-    const bottoms = [brandTitle, subtitle].filter(Boolean).map(element => element.getBoundingClientRect().bottom - top);
-    return Math.ceil(Math.max(header.offsetHeight, ...bottoms));
-  };
   const measure = () => {
-    const condensed = header.classList.contains("is-condensed");
-    header.classList.add("is-measuring");
-    header.classList.add("is-condensed");
-    const thinHeight = header.offsetHeight;
-    header.classList.remove("is-condensed");
-    root.style.setProperty("--masthead-height", `${fullExtent()}px`);
-    if (brandTitle) {
-      const titleWidth = brandTitle.getBoundingClientRect().width;
-      const fontSize = parseFloat(getComputedStyle(brandTitle).fontSize);
-      header.style.setProperty("--masthead-title-gap-full", `${Math.ceil(titleWidth / 2 + fontSize * 0.35)}px`);
-    }
-    root.style.setProperty("--masthead-thin-height", `${thinHeight}px`);
-    header.classList.toggle("is-condensed", condensed);
-    void header.offsetHeight;
-    header.classList.remove("is-measuring");
-    update();
+    root.style.setProperty("--masthead-height", `${header.offsetHeight}px`);
   };
   header.classList.add("is-fixed");
-  if (isStatic) {
-    const measureStatic = () => {
-      const height = `${header.offsetHeight}px`;
-      root.style.setProperty("--masthead-height", height);
-      root.style.setProperty("--masthead-thin-height", height);
-    };
-    measureStatic();
-    window.addEventListener("resize", measureStatic);
-    window.addEventListener("load", measureStatic);
-    document.fonts?.ready.then(measureStatic);
-    return;
-  }
   measure();
-  onScrollFrame(update);
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure);
   document.fonts?.ready.then(measure);

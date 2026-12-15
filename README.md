@@ -115,7 +115,7 @@ Internal links have no arrow; external ones (Instagram, Pinterest) end with ↗ 
 
 ### Homepage
 
-`index.html` (and `en/index.html`, with the same structure) has `home_cover: true` in its front matter: the header stays thin and draws its rule only once the cover has scrolled away. The page is, in order: the cover, the « Portfolio » row of three stories, the About excerpt, the services row and the contact invitation.
+`index.html` (and `en/index.html`, with the same structure) has `home_cover: true` in its front matter: the header (thin, the same on every page) draws its rule only once the cover has scrolled away. The page is, in order: the cover, the « Portfolio » row of three stories, the About excerpt, the services row and the contact invitation.
 
 **The stories of the homepage** are chosen in `_data/accueil.yml` (14 December 2026), by their `ref` (shared by the French and English versions); `index.html` and `en/index.html` read it, nothing else to change there:
 

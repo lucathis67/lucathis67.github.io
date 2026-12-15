@@ -176,7 +176,7 @@ Les includes lisent la langue par `{% assign t = site.data.translations[page.lan
 |---|---|---|
 | `head.html` | — | Méta, canonique, hreflang, icônes, préchargement des polices, CSS, Open Graph, Twitter, puis `schema.html` |
 | `schema.html` | — | JSON-LD (§ 12.3) |
-| `header.html` | — | En-tête fixe ; transmet au JS les libellés du menu par `data-menu-*` ; petit script en ligne qui mesure et fixe l'en-tête avant le premier affichage |
+| `header.html` | — | En-tête fixe, fin sur toutes les pages ; transmet au JS les libellés du menu par `data-menu-*` ; petit script en ligne qui mesure et fixe l'en-tête avant le premier affichage |
 | `navigation.html` | — | Deux listes (`nav-start`, `nav-end` selon `side: end`), lien courant (`aria-current`), « Portfolio » actif sur les articles, sélecteur de langue en fin de liste |
 | `language-switch.html` | — | Lien vers la page de même `ref` dans l'autre langue, sinon vers l'accueil de cette langue |
 | `footer.html` | — | Marque, `t.footer_text`, e-mail, Instagram, Pinterest, mentions légales (année remplie par JS) |
@@ -213,7 +213,7 @@ Piège Liquid : les variables assignées dans un include **restent définies** a
 | `404.html` | — | — | page (`noindex`) | — |
 | `articles.html`, `archives.html` | — | — | `null` (redirections `meta refresh`, `noindex`) | — |
 
-Le H1 de l'accueil est `t.subtitle` (« Photographe de mariage »), écrit par `home-cover.html`. Une page d'accueil **sans** `home_cover: true` retrouverait l'en-tête en grand format avec sous-titre (ancien comportement, encore géré par `header.html` et `script.js`).
+Le H1 de l'accueil est `t.subtitle` (« Photographe de mariage »), écrit par `home-cover.html`. L'en-tête est le même, fin, sur toutes les pages ; `home_cover: true` ne fait que retarder son filet tant que la couverture est visible.
 
 ## 7. Modèle de données
 
@@ -231,7 +231,7 @@ Commun à toutes les pages :
 | `main_class` | Classe du `<main>` |
 | `robots` | Ex. `noindex` : remplace `max-image-preview:large` et retire la page du sitemap et du fil d'Ariane |
 | `og_title`, `og_description`, `og_image`, `og_image_alt`, `og_type` | Surcharges du partage |
-| `home_cover` | `true` sur l'accueil : en-tête fin, classes `has-cover is-at-cover` |
+| `home_cover` | `true` sur l'accueil : classes `has-cover is-at-cover` (pas de filet sous l'en-tête tant que la couverture est visible) |
 
 Reportages (`layout: article`) — le tableau détaillé est dans le README, « Articles ». Chaînes de repli :
 
@@ -338,7 +338,7 @@ Les seuils sont dupliqués (les media queries ne peuvent pas lire une variable S
 | 800 px (téléphone) | `$mobile-max` | `photo-viewer.js` : `matchMedia('(max-width: 800px)')` ; `images-webp.rb` : `SIZES` ; `home-cover.html` : `<source media>` |
 | 1200 px (menu à bouton) | `$nav-hamburger-max` | `script.js` : `NAV_HAMBURGER_QUERY` |
 
-Classes d'état posées par le JS (à ne pas renommer d'un seul côté) : en-tête `is-measuring`, `is-fixed`, `is-condensed`, `is-full`, `has-cover`, `is-at-cover`, `has-mobile-menu` ; menu `menu-open`, `is-closing`, `is-leaving`, `pointer-open` ; `<html>` `is-pointer` (anneaux de focus), `is-near-end` (rebond Safari) ; cartes du Portfolio `is-open` ; visionneuse `photo-viewer-open`, `photo-viewer-transition`, `photo-viewer-trigger`, `is-opening`, `is-closing`, `is-quiet`, `is-room`, `is-incoming`. Propriétés écrites par le JS : `--masthead-height`, `--masthead-thin-height`, `--masthead-title-gap-full`, `--menu-brand-offset`, `--menu-brand-size`, `--menu-heading-height`.
+Classes d'état posées par le JS (à ne pas renommer d'un seul côté) : en-tête `is-fixed`, `has-cover`, `is-at-cover`, `has-mobile-menu` ; menu `menu-open`, `is-closing`, `is-leaving`, `pointer-open` ; `<html>` `is-pointer` (anneaux de focus), `is-near-end` (rebond Safari) ; cartes du Portfolio `is-open` ; visionneuse `photo-viewer-open`, `photo-viewer-transition`, `photo-viewer-trigger`, `is-opening`, `is-closing`, `is-quiet`, `is-room`, `is-incoming`. Propriétés écrites par le JS : `--masthead-height`, `--menu-brand-size`, `--menu-heading-height`.
 
 ## 10. JavaScript
 
@@ -353,7 +353,7 @@ Lancé au `DOMContentLoaded` (`initialize()`), dans cet ordre :
 | `initializeFocusRings` | `is-pointer` sur `<html>` au toucher / clic, retiré à la première touche du clavier |
 | `initializeFaq` | Ouverture et fermeture animées des `<details>` de la FAQ (natif si mouvement réduit) |
 | `initializeSite` | Année du copyright ; construit le **menu mobile** (`<dialog>` créé en JS, libellés lus dans les `data-menu-*` de l'en-tête), déplace le sélecteur de langue dans la bande de lin, animation de sortie avant de suivre un lien, piège du focus |
-| `initializeMasthead` | En-tête fixe ; mesure des hauteurs, version pleine ou fine selon le défilement (deux seuils pour éviter le battement) |
+| `initializeMasthead` | En-tête fixe ; mesure sa hauteur (`--masthead-height`) au chargement, une fois les polices prêtes et au redimensionnement |
 | `initializeHeaderRule` | Sur l'accueil à couverture : `is-at-cover` tant que la couverture n'a pas défilé, l'en-tête n'a pas de filet |
 | `initializeOverscroll` | `is-near-end` passé la moitié de la page, pour que le rebond de Safari montre du lin |
 | `initializePortfolioCards` | Présentation `cartes` : au toucher, un premier tap montre le chapô, le second ouvre |
@@ -508,12 +508,11 @@ En rédigeant ce document, le code a été comparé à la documentation. Lucas a
 - le Haut-Rhin, retiré par mégarde des zones desservies le 10 décembre 2026 (commit `d5e11d7`), est rétabli ;
 - le JSON-LD déclare Pinterest dans `sameAs`, le français et l'anglais dans `knowsLanguage`, et les deux langues du site dans `WebSite.inLanguage` ;
 - `templates/article.html` est aligné sur les reportages en ligne (`ref`, cartes, couverture d'accueil, prochain `publication_order`) ;
-- le champ `location` et le code mort sont supprimés (liste dans [`histoire.md`](histoire.md), « Code et éléments supprimés ou remplacés ») ;
+- le champ `location`, le code mort et l'en-tête grand format de l'accueil sans couverture sont supprimés (liste dans [`histoire.md`](histoire.md), « Code et éléments supprimés ou remplacés ») ;
 - `README.md`, `technique.md`, `charte-graphique.md` et `CLAUDE.md` décrivent le fonctionnement actuel (workflow, polices, structure du site).
 
 Restent, volontairement :
 
-- l'en-tête grand format avec sous-titre (`header.html`, `_masthead.scss`, `script.js`), qui ne sert que pour un accueil sans `home_cover: true` ;
 - les présentations `cartes` et `magazine` du Portfolio, options gardées par Lucas ;
 - Cormorant Garamond, déclarée mais non affichée, pour pouvoir rétablir la version hybride ;
 - `.a-completer`, qui signale une information manquante ;

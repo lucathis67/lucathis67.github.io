@@ -46,9 +46,6 @@
   .landing-about > img { max-width: 320px; margin-inline: auto; }
 }
 
-// Homepage opening, written mobile first: the fixed header, whose subtitle is
-// the page's H1 (see _masthead.scss), an italic lede, then the newspaper-style
-// front page ("À la une").
 .visually-hidden {
   position: absolute;
   width: 1px;
