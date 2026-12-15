@@ -1,0 +1,42 @@
+# Avis de couples, repris de la fiche Google (14 décembre 2026, piste A de
+# l’étude https://claude.ai/artifact/SFk8Wcjuqx9vo8fdexAVrf).
+# Affichés sur l’accueil (FR et EN) par _includes/home-review.html :
+#   - aucun avis : la section n’apparaît pas ;
+#   - un ou deux avis : une seule citation, celle marquée `accueil: true`
+#     (à défaut, la première de la liste) ;
+#   - trois avis ou plus : une rangée des trois premiers de la liste.
+# Un avis ne s’affiche en ligne qu’une fois `accord` rempli (date de l’accord
+# du couple pour le site). En local (jekyll serve), tous les avis s’affichent,
+# pour relire la mise en page avant d’avoir l’accord.
+# Ne jamais retoucher le texte d’un avis : on peut seulement en citer un
+# passage (`extrait`), mot pour mot. Les émojis sont retirés.
+# Jekyll relit ce fichier à chaque modification, sans redémarrage.
+
+# Lien de la fiche Google (« Lire les avis sur Google », et `sameAs` des
+# données structurées, _includes/schema.html).
+fiche_google: "https://share.google/EQf3OuxQL19VNoUnM"
+
+avis:
+  # Premier avis, laissé par Julie le 14 décembre 2026 (5 étoiles) : le
+  # mariage de Julie et Adrien, nom affiché confirmé par Lucas.
+  - couple:
+      fr: "Julie et Adrien"
+      en: "Julie and Adrien"
+    prestation: mariage            # mariage ou seance
+    # Non affichés depuis la version simple (14 décembre 2026, seul le nom
+    # est sous la citation), gardés pour mémoire :
+    reportage: mariage-notre-dame-schauenberg
+    description:
+      fr: "Mariage au Schauenberg"
+      en: "Wedding at the Schauenberg"
+    annee: 2026
+    # L’avis entier, mot pour mot ; en anglais, traduction à valider.
+    texte:
+      fr: "Un grand merci à Lucas pour son travail absolument magnifique. Au-delà de son talent, Lucas est une personne d’une grande gentillesse, douce et bienveillante. Il a su nous mettre à l’aise et capturer avec beaucoup de sensibilité les plus beaux moments de notre mariage. Les photos sont sublimes et reflètent parfaitement les émotions de cette journée si particulière. Nous n’aurions pas pu rêver mieux comme photographe pour notre grand jour !"
+      en: "A huge thank you to Lucas for his absolutely magnificent work! Beyond his talent, Lucas is an incredibly kind, gentle, and caring person. He made us feel completely at ease and captured the most beautiful moments of our wedding with such sensitivity. The photos are stunning and perfectly reflect the emotions of this very special day. We couldn't have dreamed of a better photographer for our big day!"
+    # Le passage cité sur le site (à défaut : le texte entier).
+    extrait:
+      fr: "Il a su nous mettre à l’aise et capturer avec beaucoup de sensibilité les plus beaux moments de notre mariage. Les photos sont sublimes et reflètent parfaitement les émotions de cette journée si particulière."
+      en: "He made us feel completely at ease and captured the most beautiful moments of our wedding with such sensitivity. The photos are stunning and perfectly reflect the emotions of this very special day."
+    accueil: true
+    accord: 2026-12-14             # date de l’accord du couple (confirmé par Lucas)

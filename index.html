@@ -65,6 +65,9 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
   </div>
 </section>
 
+{%- comment -%} Avis de couples (piste A, 14 décembre 2026) : _data/avis.yml, rien ne s’affiche sans avis. {%- endcomment %}
+{% include home-review.html %}
+
 <section class="home-services" aria-labelledby="home-services-title">
   <img class="home-services-photo" src="{{ '/images/infos/mariage-julie-adrien-3.jpg' | relative_url }}" alt="Julie et Adrien s'embrasse devant l'entrée de la villa Modenheim." width="800" height="1200" loading="lazy">
   <div class="home-services-text">

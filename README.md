@@ -140,6 +140,8 @@ The introduction (`lede`) and the button (`cta`) stay in `index.html`: they do n
 
 To feature a new story: put its `ref` in `couverture` (and fill in its `home_cover_…` fields), move the former cover's story to the top of `cartes` and drop the last one.
 
+**Reviews from couples** (14 December 2026) live in `_data/avis.yml` and show between the About excerpt and the services row (`_includes/home-review.html`). To add one, copy a block of the file: the full review word for word (`texte`, without emojis), the passage quoted on the site (`extrait`, word for word, optional), the name the couple agreed to (`couple`, the only thing shown under the quotation) and `accord`, the date of their agreement: a review without it is shown locally (`jekyll serve`) but not online. One or two reviews: one quotation (the one with `accueil: true`). Three or more: the first three of the list in a row, under a title. The English text is a translation. The reviews are not marked up for Google (see `docs/technique.md`, « Avis »).
+
 ### Portfolio
 
 `_data/portfolio.yml` (14 December 2026) sets the Portfolio, in French and English:
