@@ -20,9 +20,6 @@
   // --font-brand: "Cormorant Garamond", "EB Garamond", Georgia, serif;
   // (see docs/histoire.md, « Cormorant Garamond », for the rest).
   --brand-title-size: clamp(2.4rem, 4.2vw, 3.8rem);
-  // At least 0.72rem (about 12px) for every small uppercase label
-  // (accessibility audit, 27 November 2026).
-  --brand-subtitle-size: 0.72rem;
 
   --color-background: #fcfbf8;
   --color-background-warm: #f3f0ea;

@@ -14,9 +14,9 @@ fr:
   description: "Photographe de mariage à Strasbourg et partout en Alsace."
   og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Orangerie."
   # H1 de l’accueil (marque principale « Photographe de mariage », 13 décembre
-  # 2026), repris en sous-titre de l’en-tête sur une page d’accueil sans
-  # couverture. Le texte d’introduction de la couverture (index.html) le
-  # prolonge : « à Strasbourg et partout en Alsace ».
+  # 2026), écrit dans la couverture (_includes/home-cover.html). Le texte
+  # d’introduction de la couverture (index.html) le prolonge : « à Strasbourg
+  # et partout en Alsace ».
   subtitle: Photographe de mariage
   nav_label: Navigation principale
   # Premier lien de chaque page, visible seulement au clavier.

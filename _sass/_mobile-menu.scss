@@ -84,12 +84,6 @@ html.menu-open {
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
 }
-// Opened on the homepage before any scrolling: the title sits as high as in
-// the header, above the subtitle.
-.mobile-menu.is-full .mobile-menu-brand {
-  align-self: start;
-  margin-top: var(--menu-brand-offset, 0px);
-}
 .mobile-menu-heading .menu-close {
   grid-column: 2;
   justify-self: end;

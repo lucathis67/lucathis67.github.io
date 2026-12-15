@@ -1,35 +1,18 @@
 @use "breakpoints" as bp;
 
-// Site header, on every page. `is-fixed` (set by the small script in
-// _includes/header.html, then by script.js) fixes it across the whole width
-// of the window. On the homepage, the brand title is first set large across
-// its bottom line, and as soon as the page scrolls, `is-condensed` shrinks the
-// header to a thinner version of itself (on wide screens only; on smaller
-// ones, the header keeps its height and only the subtitle fades). Other pages
-// carry `is-condensed` from the start. The page keeps a space the height of
-// the full header (`--masthead-height`, measured by script.js), so nothing
-// below moves, and anchors stop below the thin header
-// (`--masthead-thin-height`). Without JavaScript, the header stays at the top
-// of the page.
+// Site header, on every page, in one thin version. `is-fixed` (set by the
+// small script in _includes/header.html, then by script.js) fixes it across
+// the whole width of the window; the page keeps a space its height
+// (`--masthead-height`, measured by script.js), and anchors stop below it.
+// Without JavaScript, the header stays at the top of the page.
+// Until 15 December 2026 a homepage without a cover opened on a larger
+// header, with a subtitle, that shrank as the page scrolled (docs/histoire.md).
 
 html {
-  scroll-padding-top: calc(var(--masthead-thin-height, 0px) + var(--space-5));
-  // Full-size brand title, read at the root so that the shrunk header's own
-  // value does not override it (see the subtitle below).
+  scroll-padding-top: calc(var(--masthead-height, 0px) + var(--space-5));
+  // The brand title's full size, read at the root: the header sets its own,
+  // smaller value on wide screens (below).
   --brand-title-full: var(--brand-title-size);
-}
-
-// One timing for every change between the full and the thin header.
-.site-header[data-masthead] {
-  --masthead-duration: 450ms;
-  --masthead-ease: cubic-bezier(0.33, 1, 0.68, 1);
-}
-
-// Lets the gap in the line be animated.
-@property --masthead-title-gap {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
 }
 
 .site-header[data-masthead].is-fixed {
@@ -40,137 +23,43 @@ html {
   border-bottom: 0;
   background: var(--surface-paper);
   background-size: var(--paper-texture-size);
-  --masthead-title-gap: var(--masthead-title-gap-full, 0px);
-  transition: --masthead-title-gap var(--masthead-duration) var(--masthead-ease);
 }
-// The header's hairline, drawn without taking up height. At full size it
-// stops on each side of the brand title, which interrupts it
-// (`--masthead-title-gap-full`: half the title's width plus a margin, set by
-// script.js); as the header shrinks, the gap closes and the line runs under
-// it from edge to edge.
+// The header's hairline, drawn without taking up height. One fine rule on
+// every page (3 December 2026, Lucas's decision). On the homepage, the
+// cover's linen marks the header's edge until the cover's lower linen edge
+// has scrolled past (_cover.scss, `is-at-cover`, script.js).
 .site-header[data-masthead].is-fixed::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
   height: 1px;
   background: var(--color-border);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(50% - var(--masthead-title-gap, 0px)), transparent 0 calc(50% + var(--masthead-title-gap, 0px)), #000 0);
-  mask-image: linear-gradient(to right, #000 calc(50% - var(--masthead-title-gap, 0px)), transparent 0 calc(50% + var(--masthead-title-gap, 0px)), #000 0);
 }
-.site-header[data-masthead].is-condensed {
-  --masthead-title-gap: 0px;
-}
-// One fine rule on every page (3 December 2026, Lucas's decision): the
-// double rule of 28 November 2026, which closed into one once the page's
-// first rule slid beneath the header, is given up. On the homepage, the
-// cover's linen marks the header's edge until the cover's lower linen edge
-// has scrolled past (_cover.scss, `is-at-cover`, script.js).
 // `~` and not `+`: the small script that fixes the header sits between it and
 // main (_includes/header.html).
 .site-header[data-masthead].is-fixed ~ main {
   margin-top: var(--masthead-height, 0px);
 }
-.site-header[data-masthead] .site-brand {
-  margin: 0;
-  transition: padding var(--masthead-duration) var(--masthead-ease);
-}
-// Full size, before any scrolling: the brand title hangs below the header, so
-// that the header's bottom line meets it halfway up and stops on each side.
-.site-header[data-masthead].is-fixed .site-brand {
-  padding-block: 34px 0;
-}
-.site-header[data-masthead] .brand-title {
-  display: block;
-  transition:
-    font-size var(--masthead-duration) var(--masthead-ease),
-    margin var(--masthead-duration) var(--masthead-ease);
-}
-.site-header[data-masthead].is-fixed .brand-title {
-  position: relative;
-  // Brings the middle of the letters onto the header's bottom line.
-  margin-bottom: -0.52em;
-}
-// The subtitle sits under the hanging title, below the line, and fades away
-// when the header shrinks.
-.site-header[data-masthead].is-fixed .site-brand {
-  position: relative;
-}
-.site-header[data-masthead].is-fixed .brand-subtitle {
-  position: absolute;
-  top: calc(100% + var(--brand-title-full) * 0.52 + 10px);
-  left: 50%;
-  width: max-content;
-  max-width: calc(100vw - 2 * var(--space-5));
-  text-wrap: balance;
-  margin: 0;
-  transform: translateX(-50%);
-  transition:
-    opacity var(--masthead-duration) var(--masthead-ease),
-    transform var(--masthead-duration) var(--masthead-ease),
-    visibility 0s;
-}
-// Faded out, not hidden: it remains the page's H1 for screen readers.
-.site-header[data-masthead].is-condensed .brand-subtitle {
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -8px);
-  transition:
-    opacity 250ms ease-out,
-    transform var(--masthead-duration) var(--masthead-ease),
-    visibility 0s linear 250ms;
-}
-// Thin version, once the page has scrolled: the line runs under the header.
-.site-header[data-masthead].is-condensed {
+.site-header[data-masthead] {
   --brand-title-size: 1.75rem;
-}
-.site-header[data-masthead].is-condensed .brand-title {
-  margin-bottom: 0;
 }
 // Room above and below the links, so that the underline of the current page
 // stays clear of the header's bottom edge.
-.site-header[data-masthead].is-condensed .site-brand {
+.site-header[data-masthead] .site-brand {
+  margin: 0;
   padding-block: 18px;
 }
-// Lets script.js measure the full height without animating.
-.site-header[data-masthead].is-measuring,
-.site-header[data-masthead].is-measuring * {
-  transition: none !important;
+.site-header[data-masthead] .brand-title {
+  display: block;
 }
 
-// Smaller screens (menu button): the brand title, on the left, keeps its size
-// and place, and the header keeps the same height (28 November 2026):
-// shrinking it as the page scrolled flickered on the iPhone. There is no
-// subtitle: on the homepage, the H1 is an ordinary title at the top of the
-// page (index.html, .home-title in _landing.scss), which scrolls with it.
-// Other pages show the thin version.
+// Smaller screens (menu button): the brand title, on the left, keeps its full
+// size (28 November 2026), with a little more room around it.
 @include bp.nav-hamburger {
-  .site-header[data-masthead].is-fixed,
-  .site-header[data-masthead].is-condensed {
-    --masthead-title-gap: 0px;
+  .site-header[data-masthead] {
     --brand-title-size: var(--brand-title-full);
   }
-  // A little more room around the title (28 November 2026).
-  .site-header[data-masthead].is-fixed .site-brand {
-    padding-block: 26px 24px;
-  }
-  .site-header[data-masthead].is-fixed .brand-title {
-    margin-bottom: 0;
-  }
-  .site-header[data-masthead] .brand-subtitle {
-    display: none;
-  }
-  // Thin version, on the other pages only.
-  .site-header[data-masthead][data-masthead-static] .site-brand {
+  .site-header[data-masthead] .site-brand {
     padding-block: 20px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .site-header[data-masthead],
-  .site-header[data-masthead] .site-brand,
-  .site-header[data-masthead] .brand-title,
-  .site-header[data-masthead] .brand-subtitle {
-    transition: none;
-  }
-}
-

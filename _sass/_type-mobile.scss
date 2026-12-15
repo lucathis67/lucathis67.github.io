@@ -17,7 +17,6 @@
   .section-title,
   .landing-about .section-title,
   .home-services .section-title,
-  .service-description .section-title,
   .service-steps .section-title,
   .service-faq .section-title,
   .contact-invitation h2,
@@ -28,7 +27,6 @@
 
   // Card titles: homepage front page and Portfolio.
   .article-title,
-  .main-container-row .une-secondary .article-title,
   .portfolio-title,
   .portfolio-entry-wide .portfolio-title {
     font-size: var(--type-title-3);
@@ -37,7 +35,6 @@
 
   // Small titles: offers, steps, FAQ questions, next story.
   .story-navigation-title,
-  .service-overview-name,
   .steps h3,
   .service-faq summary {
     font-size: var(--type-title-4);
@@ -46,15 +43,9 @@
 
   // Lead: the italic sentence under a title, and the homepage lede.
   .standfirst,
-  .main-container-row .une-secondary .standfirst,
   .portfolio-accroche,
   .home-lede {
     font-size: var(--type-lead);
     line-height: 1.45;
-  }
-
-  // Small print, one step below the body.
-  .service-price-note {
-    font-size: var(--text-size-small);
   }
 }
