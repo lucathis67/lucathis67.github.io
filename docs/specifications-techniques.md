@@ -112,7 +112,7 @@ JEKYLL_ENV=production bundle exec jekyll build   # comme la CI
 | `url`, `baseurl` | `https://www.lucathis.art`, vide | `absolute_url` / `relative_url` partout |
 | `lang` | `fr`, langue par défaut et `x-default` | partout |
 | `email`, `instagram_url`, `instagram_handle`, `pinterest_url` | Coordonnées | en-tête (menu mobile), pied de page, Contact, JSON-LD |
-| `business.*` | Entreprise pour le JSON-LD : `name`, `founder`, `job_title`, `portrait`, `price_range`, `area_served[]` (`type` City / AdministrativeArea, `name`), `offers[]` (`name`, `price`, `url`) | `schema.html` |
+| `business.*` | Entreprise pour le JSON-LD : `name`, `founder`, `job_title`, `portrait`, `price_range`, `languages` (langues parlées avec les clients, `knowsLanguage`), `area_served[]` (`type` City / AdministrativeArea, `name`), `offers[]` (`name`, `price`, `url`) | `schema.html` |
 | `exclude` | Fichiers non publiés : Gemfile*, vendor, README, CLAUDE, PASSATION, docs, work, scripts, templates, .bundle | Jekyll |
 | `defaults` | `lang: fr` partout, `lang: en` sous `en/` | Jekyll |
 
@@ -181,7 +181,7 @@ Les includes lisent la langue par `{% assign t = site.data.translations[page.lan
 | `language-switch.html` | — | Lien vers la page de même `ref` dans l'autre langue, sinon vers l'accueil de cette langue |
 | `footer.html` | — | Marque, `t.footer_text`, e-mail, Instagram, Pinterest, mentions légales (année remplie par JS) |
 | `home-cover.html` | `image`, `image_alt`, `image_width`, `image_height`, `image_mobile`, `caption`, `caption_url`, `lede`, `cta`, `more`, `more_url`, `text_side` | Couverture de l'accueil ; `<picture>` : WebP `-400`/`-800` de `image_mobile` sous 800 px |
-| `article-card.html` | `image`, `alt`, `width`, `height`, `title`, `url`, `link`, `compact`, `standfirst`, `body`, `label`, `loading`, `fetchpriority` | Cartes de l'accueil (`compact=true`) |
+| `article-card.html` | `image`, `alt`, `width`, `height`, `title`, `url`, `link`, `loading`, `fetchpriority` | Cartes de l'accueil : photo verticale, titre, lien facultatif |
 | `portfolio-selection.html` | `lang` | **Logique** : calcule `portfolio_main`, `portfolio_side`, `portfolio_stories` (§ 7.2). Pas de HTML |
 | `portfolio-journal-story.html` | `article`, `main`, `eager` | Portfolio `journal` |
 | `portfolio-card.html` | `article`, `eager` | Portfolio `cartes` |
@@ -248,7 +248,7 @@ Reportages (`layout: article`) — le tableau détaillé est dans le README, « 
 | Lien de la couverture | `home_cover_link` | `t.home_cover_more` |
 | Titre partout | `heading` | `title` |
 
-Autres champs : `publication_order` (entier unique, plus grand = plus récent : tri quand les listes de `portfolio.yml` sont vides), `date` (AAAA-MM-JJ, JSON-LD `datePublished` et `<lastmod>`), `last_modified_at` (prioritaire pour `<lastmod>`, JSON-LD `dateModified`), `category` (JSON-LD `articleSection`), `location` (plus affiché depuis le 12 décembre 2026, conservé), `chapeau`, `opening_*`.
+Autres champs : `publication_order` (entier unique, plus grand = plus récent : tri quand les listes de `portfolio.yml` sont vides), `date` (AAAA-MM-JJ, JSON-LD `datePublished` et `<lastmod>`), `last_modified_at` (prioritaire pour `<lastmod>`, JSON-LD `dateModified`), `category` (JSON-LD `articleSection`), `chapeau`, `opening_*`. Le modèle `templates/article.html` contient tous ces champs, commentés.
 
 Dimensions codées en dur : les includes de cartes écrivent `width="800" height="1200"` (verticale) ou `width="1600" height="1067"` (horizontale) quel que soit le fichier ; le CSS recadre (`object-fit`). Ces attributs servent à réserver la place (pas de décalage de mise en page), pas à dimensionner.
 
@@ -315,11 +315,11 @@ Mécanique :
 5. Textes d'interface et menu : `translations.yml`, `navigation.yml` ; contenus structurés : `offres.yml`, `etapes.yml`, `avis.yml` (sous-clés `fr`/`en`).
 6. Listes de reportages (accueil, Portfolio, navigation d'article) filtrées sur la langue de la page.
 7. Typographie française appliquée seulement aux pages `fr` ; apostrophe typographique partout.
-8. Le JSON-LD `WebSite` déclare `inLanguage: fr-FR` sur toutes les pages ; `BlogPosting` prend la langue de la page.
+8. Le JSON-LD `WebSite` déclare les langues du site (`["fr-FR", "en-GB"]`, d'après les `locale` de `translations.yml`) ; `BlogPosting` prend la langue de la page ; l'entreprise et Lucas déclarent `knowsLanguage` d'après `business.languages`.
 
 Les pages anglaises répètent la structure HTML des françaises (pas de gabarit partagé pour les pages hors articles) : **toute modification de structure d'une page française se reporte à la main dans sa jumelle**. Les URL anglaises sont en anglais (`services.html`, `about.html`, `legal-notice.html`, slugs d'articles traduits). Les mentions légales anglaises renvoient au texte français, qui fait foi.
 
-Ajouter une langue (non prévu à ce jour) : une clé dans `translations.yml`, `navigation.yml`, `offres.yml`, `etapes.yml`, un bloc `defaults` pour le dossier, les pages traduites ; `schema.html` (`inLanguage` du `WebSite`, `knowsLanguage`) est à revoir.
+Ajouter une langue (non prévu à ce jour) : une clé dans `translations.yml`, `navigation.yml`, `offres.yml`, `etapes.yml`, `avis.yml`, un bloc `defaults` pour le dossier, les pages traduites ; `WebSite.inLanguage` suit tout seul, `business.languages` est à compléter si Lucas parle cette langue.
 
 ## 9. Styles
 
@@ -392,7 +392,7 @@ Générés par Liquid. Le sitemap liste toutes les pages qui ont un layout (hors
 
 ### 12.3 JSON-LD (`schema.html`)
 
-Un `@graph` par page : `WebSite` (`#site`), `ProfessionalService` (`#entreprise` : zones desservies, offres avec prix minimum en EUR, Instagram et fiche Google (`avis.yml`) en `sameAs`, sans adresse publiée), `Person` (`#lucas`), `BlogPosting` (`#reportage`) sur les articles, `BreadcrumbList` hors accueil et pages `noindex` (Accueil › Portfolio › reportage, ou Accueil › page avec le nom du menu). Contrôler avec le [test des résultats enrichis](https://search.google.com/test/rich-results) après une modification.
+Un `@graph` par page : `WebSite` (`#site`, langues du site), `ProfessionalService` (`#entreprise` : zones desservies, langues parlées, offres avec prix minimum en EUR, Instagram, Pinterest et fiche Google (`avis.yml`) en `sameAs`, sans adresse publiée), `Person` (`#lucas` : langues parlées, Instagram et Pinterest), `BlogPosting` (`#reportage`) sur les articles, `BreadcrumbList` hors accueil et pages `noindex` (Accueil › Portfolio › reportage, ou Accueil › page avec le nom du menu). Contrôler avec le [test des résultats enrichis](https://search.google.com/test/rich-results) après une modification.
 
 ### 12.4 Redirections et erreurs
 
@@ -440,7 +440,7 @@ grep -rl '127\.0\.0\.1' _site
 1. Branche `features/reportage-<nom>` depuis `main`.
 2. `cp templates/article.html articles/<slug>.html`, `mkdir images/<slug>`, y copier les JPEG (≥ 1200 px de large, 2400 px pour l'ouverture).
 3. `sh scripts/vignettes.sh`.
-4. Front matter (README, « Articles », et § 7.1) : **ajouter `ref`** (absent du modèle), `publication_order` = plus grand existant + 1, `date`, `title`, `heading`, `description`, `permalink`, `category`, `chapeau`, `cover_*`, `opening_*`, `card_image`/`card_alt`/`card_link`, `wide_image`/`wide_alt`/`wide_link`, éventuellement `home_cover_*`.
+4. Front matter (README, « Articles », et § 7.1 ; tous les champs sont dans le modèle) : `ref`, `publication_order` = plus grand existant + 1, `date`, `title`, `heading`, `category`, `description`, `permalink`, `chapeau`, `cover_*`, `opening_*`, `card_image`/`card_alt`/`card_link`, `wide_image`/`wide_alt`/`wide_link`, éventuellement `home_cover_*`.
 5. Corps : blocs `article-text-bloc` (chapitres numérotés par `h2.section-title`), rangées `photo-row` / `photo-row-vh` / `photo-row-hv`, `article-photo-text-bloc`.
 6. Version anglaise dans `en/articles/<english-slug>.html` : même `ref`, `date`, `publication_order`, mêmes images ; textes traduits (anglais britannique).
 7. `_data/portfolio.yml` : ajouter le `ref` à `journal_une` ou `journal_side`, sinon le reportage n'apparaît ni dans le Portfolio ni dans les liens précédent / suivant.
@@ -474,7 +474,7 @@ Remplacer le JPEG (même nom), supprimer ses `*-<largeur>.webp`, relancer `scrip
 
 ### 16.8 Ajouter une zone desservie
 
-`business.area_served` dans `_config.yml` (et la fiche Google), puis [`audience.md`](audience.md) si le positionnement change.
+`business.area_served` dans `_config.yml` (et la fiche Google), puis [`audience.md`](audience.md) si le positionnement change. Une ville se déclare en `{ type: City, name: Mulhouse }`, un département ou une région en `AdministrativeArea`.
 
 ### 16.9 Ajouter une police ou une graisse
 
@@ -501,14 +501,20 @@ WOFF2 dans `assets/fonts/<Famille>/` avec sa licence, `@font-face` dans `assets/
 | `bundle install` échoue après une mise à jour de Ruby | Gems natives compilées pour l'ancien Ruby | `rm -rf vendor/bundle && bundle install` |
 | Site en ligne pas à jour après fusion | Workflow en cours ou en échec | Onglet Actions du dépôt ; cache navigateur |
 
-## 18. Écarts relevés le 15 décembre 2026 (à traiter avec Lucas)
+## 18. Écarts relevés le 15 décembre 2026
 
-Constats faits en comparant la documentation au code ; rien n'a été modifié dans le code.
+En rédigeant ce document, le code a été comparé à la documentation. Lucas a fait corriger le jour même :
 
-1. **Haut-Rhin absent des zones desservies** : ajouté le 10 décembre 2026 (commit `7707561`), il a été retiré par mégarde le même jour par `d5e11d7` (« Contact : page épurée… »). `docs/technique.md` et Prestations le citent ; `business.area_served` ne le contient plus.
-2. **Modèle `templates/article.html` en retard** : pas de `ref`, ni `card_*`, `wide_*`, `home_cover_*` ; `publication_order: 5` déjà pris (prochain : 6) ; commentaire disant que le mois et l'année s'affichent (plus vrai depuis le 12 décembre). Même commentaire dans le front matter du reportage du Schauenberg.
-3. **Champ `location`** : plus lu nulle part depuis la suppression des étiquettes (12 décembre) ; le README le décrit encore comme « Kicker ».
-4. **Code mort** : `.main-container-row`, `.feature`, `.une-secondary` dans `_sass/_editorial.scss`, le basculement `article-warm` dans `initializeSite`, et les entrées correspondantes de `SIZES` ne servent plus à aucune page.
-5. **README et `technique.md`** (corrigés le 15 décembre 2026 avec ce document) : ils disaient qu'une PR vers `dev` ne déclenche pas de build et citaient la branche disparue `migration/jekyll` ; le README donnait l'ancien chemin de la copie locale et un exemple de branche `article/…` tirée de `dev` ; `technique.md` décrivait des polices TTF et un dossier `images/` de 29 Mo.
-6. **`charte-graphique.md`, « Structure du site »** : la liste des articles ne compte pas le Schauenberg, et Prestations y est encore décrite en trois formules et « Le fil de la journée ».
-7. **JSON-LD** : Pinterest n'est pas dans `sameAs` ; `WebSite.inLanguage` vaut `fr-FR` même sur les pages anglaises ; `knowsLanguage` vaut `fr` (Lucas parle-t-il anglais à ses clients ? cf. étude des couples étrangers).
+- le Haut-Rhin, retiré par mégarde des zones desservies le 10 décembre 2026 (commit `d5e11d7`), est rétabli ;
+- le JSON-LD déclare Pinterest dans `sameAs`, le français et l'anglais dans `knowsLanguage`, et les deux langues du site dans `WebSite.inLanguage` ;
+- `templates/article.html` est aligné sur les reportages en ligne (`ref`, cartes, couverture d'accueil, prochain `publication_order`) ;
+- le champ `location` et le code mort sont supprimés (liste dans [`histoire.md`](histoire.md), « Code et éléments supprimés ou remplacés ») ;
+- `README.md`, `technique.md`, `charte-graphique.md` et `CLAUDE.md` décrivent le fonctionnement actuel (workflow, polices, structure du site).
+
+Restent, volontairement :
+
+- l'en-tête grand format avec sous-titre (`header.html`, `_masthead.scss`, `script.js`), qui ne sert que pour un accueil sans `home_cover: true` ;
+- les présentations `cartes` et `magazine` du Portfolio, options gardées par Lucas ;
+- Cormorant Garamond, déclarée mais non affichée, pour pouvoir rétablir la version hybride ;
+- `.a-completer`, qui signale une information manquante ;
+- les champs `prestation`, `reportage`, `description` et `annee` de `avis.yml`, non affichés, gardés pour mémoire.

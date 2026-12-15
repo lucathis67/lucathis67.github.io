@@ -64,7 +64,7 @@ Tenir cette mémoire à jour :
 - Pour tester sur un vrai téléphone : `bundle exec jekyll serve --livereload --host 0.0.0.0`, puis l'adresse du Mac (`ipconfig getifaddr en0`) suivie de `:4000` sur le téléphone (même Wi-Fi ; détails dans le README).
 - Contrôler le rendu à trois largeurs, **mobile d'abord** (les futurs mariés consultent surtout sur téléphone) : 375 px, 800 px (limite mobile) et 1440 px.
 - Vérifier les URL de production avec `JEKYLL_ENV=production bundle exec jekyll build`. Aucun lien ne doit pointer vers `http://127.0.0.1:4000/…` (un brouillon de Prestations en contenait ; le dépôt n'en contient aucun au 25 novembre 2026). Les liens internes passent par `relative_url`.
-- Une PR vers `dev` ne déclenche pas de build : construire en local pour vérifier.
+- Une PR vers `dev` ou `main` est construite et contrôlée par GitHub Actions (html-proofer, liens locaux) ; construire aussi en local pour vérifier le rendu.
 
 ## 3. Rôle de Claude
 

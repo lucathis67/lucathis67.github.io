@@ -42,7 +42,9 @@ Comment le site est construit et publié, et les automatismes à connaître, en 
 ## Données structurées (27 novembre 2026)
 
 - `_includes/schema.html` (appelé par `head.html`) produit le JSON-LD de chaque page : site, entreprise (`ProfessionalService` à zone desservie, sans adresse publiée), Lucas (`Person`), reportage (`BlogPosting`) sur les articles, fil d'Ariane hors accueil et pages `noindex`.
-- Les informations de l'entreprise (nom, zones, tarifs) sont sous `business` dans `_config.yml` : les garder identiques à la future fiche Google Business Profile. Le Haut-Rhin a été ajouté aux zones le 10 décembre 2026 (reportages à Pfaffenheim et Illzach).
+- Les informations de l'entreprise (nom, zones, tarifs) sont sous `business` dans `_config.yml` : les garder identiques à la future fiche Google Business Profile. Le Haut-Rhin a été ajouté aux zones le 10 décembre 2026 (reportages à Pfaffenheim et Illzach), retiré par mégarde le même jour (commit `d5e11d7`) et rétabli le 15 décembre 2026 (Lucas : un reportage à venir citera Mulhouse).
+- Langues : Lucas parle français et anglais avec ses clients (décidé le 15 décembre 2026) : `business.languages` (`[fr, en]`) donne `knowsLanguage` de l'entreprise et de Lucas ; `WebSite.inLanguage` liste les langues du site (`fr-FR`, `en-GB`, d'après `_data/translations.yml`).
+- Profils (`sameAs`) : Instagram et Pinterest pour l'entreprise et Lucas (Pinterest ajouté le 15 décembre 2026), plus la fiche Google pour l'entreprise.
 - Chaque article porte `date:` (AAAA-MM-JJ, date de son premier commit ; plus affichée sur la page depuis le 12 décembre 2026, voir [`charte-graphique.md`](charte-graphique.md), « Étiquettes ») et peut recevoir `last_modified_at:` : repris dans le JSON-LD et en `<lastmod>` dans `sitemap.xml`. À renseigner pour tout nouvel article.
 - Page `404.html` en français (`noindex`).
 

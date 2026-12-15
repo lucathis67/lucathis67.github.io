@@ -136,7 +136,7 @@ cartes:                                      # the three cards, in this order
 
 The introduction (`lede`) and the button (`cta`) stay in `index.html`: they do not depend on the story. The H1 is `subtitle` in `_data/translations.yml`; the « Écrire à Lucas » button leads to the Contact page. `text_side="right"` in the include puts the text card on the right of the photograph.
 
-**The cards** (the row below the cover) are `article-card.html compact=true` includes, made from each story's vertical card (`card_image`, `card_alt`, `card_link`, see « Articles »): the photograph cropped to 4:5, the title (the link), and a link under it only if `card_link` is filled in. On computers and tablets, three equal cards in a row. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Parcourir le portfolio » link (`<p class="une-more">`).
+**The cards** (the row below the cover) are `article-card.html` includes, made from each story's vertical card (`card_image`, `card_alt`, `card_link`, see « Articles »): the photograph cropped to 4:5, the title (the link), and a link under it only if `card_link` is filled in. On computers and tablets, three equal cards in a row. On phones, the three cards become a strip that scrolls sideways. Below them, at every width, a plain « Parcourir le portfolio » link (`<p class="une-more">`).
 
 To feature a new story: put its `ref` in `couverture` (and fill in its `home_cover_…` fields), move the former cover's story to the top of `cartes` and drop the last one.
 
@@ -180,7 +180,7 @@ It writes `-400`, `-800`, `-1600` and `-2400.webp` next to each JPEG (only the w
 | `date` | `YYYY-MM-DD`, the day it goes online. Used for the structured data and the sitemap (no longer shown on the page since 12 December 2026). Add `last_modified_at:` after a substantial change |
 | `ref` | A short identifier shared with the English version |
 | `title`, `heading`, `description`, `permalink` | Search title (`… \| Lucas Mathis Art`), visible title, meta description, URL (`/articles/mon-reportage.html`) |
-| `category`, `location` | Kicker: « Mariage », « Strasbourg · Cathédrale Notre-Dame » (each part separated by « · » stays on one line) |
+| `category` | « Mariage », « Fiançailles » or « Séance de couple »: the section of the story in the structured data (not shown on the page) |
 | `cover_image`, `cover_alt` | Default sharing image, end-of-story links, Portfolio `magazine` |
 | `card_image`, `card_alt`, `card_link` | Vertical card (homepage, Portfolio `cartes`): an upright photograph (cropped to 4:5, `-400` and `-800.webp` needed), its `alt`, and the text of a link under the title (empty: no link) |
 | `wide_image`, `wide_alt`, `wide_link` | Horizontal card (Portfolio `journal`): a 3:2 photograph, its `alt`, and the text of the link (empty: « Lire le reportage ») |
@@ -284,4 +284,4 @@ Conventions:
 
 ## Search and sharing
 
-`_includes/head.html` writes the canonical URL, description, Open Graph and Twitter cards from the front matter (sharing image: `og_image`, then `cover_image`, then the site default), and `_includes/schema.html` the structured data (business, person, `BlogPosting` for stories, breadcrumbs). `sitemap.xml` lists every page with a layout, except those marked `noindex`; `robots.txt` points to it. Keep one H1 per page and a unique `description`.
+`_includes/head.html` writes the canonical URL, description, Open Graph and Twitter cards from the front matter (sharing image: `og_image`, then `cover_image`, then the site default), and `_includes/schema.html` the structured data (business, person, `BlogPosting` for stories, breadcrumbs). The areas served, the languages Lucas speaks with his clients (`languages`) and the prices are under `business` in `_config.yml`; the profiles (`sameAs`) are Instagram, Pinterest and the Google listing (`_data/avis.yml`). `sitemap.xml` lists every page with a layout, except those marked `noindex`; `robots.txt` points to it. Keep one H1 per page and a unique `description`.
