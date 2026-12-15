@@ -2,12 +2,11 @@
 
 // "Page d'album" (28 November 2026): first drawn for À propos, then used by
 // the articles. An opening plate (photograph, label, title, standfirst),
-// the two editorial rules, chapters in the narrow reading column with a
-// roman numeral, photo plates between them. Written mobile first.
+// chapters in the narrow reading column with a roman numeral, photo plates
+// between them. Written mobile first.
 //
 // One set of rules for both (2 December 2026): À propos and the articles
-// share the opening text, the chapter numbers and titles, the rules and the
-// plates. Only what really differs is written apart:
+// share the opening text, the chapter numbers and titles and the plates. Only what really differs is written apart:
 // - the opening: À propos (and an article with opening_portrait: true) has
 //   a portrait beside the text (.album-opening); the other articles a
 //   landscape photograph above it (.reportage-opening-wide);
@@ -73,22 +72,9 @@
   padding: var(--space-5) var(--gutter-mobile) 0;
 }
 
-// The two rules (_includes/ornament.html). Since 12 December 2026 (audit of
-// the « generated » look) they only close the articles (.reportage-end,
-// _editorial.scss); this class is kept for a page that would need them.
-.album-mark {
-  display: flex;
-  justify-content: center;
-  margin: var(--space-section-inner) 0;
-  color: var(--color-text);
-  opacity: 0.55;
-}
-.album-mark .ornament {
-  width: min(120px, 40vw);
-  height: auto;
-}
-// Without the rules, a section's space between the opening and the first
-// chapter.
+// The two rules (_includes/ornament.html) only close the articles
+// (.reportage-end, _editorial.scss) since 12 December 2026: a section's space
+// between the opening and the first chapter.
 .album-opening + .album-chapter,
 .reportage-opening + .reportage-content {
   margin-top: var(--space-section);
@@ -146,8 +132,8 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
 
 // ---------------------------------------------------------------- Plates
 
-// Photo plates between the chapters: a pair (as in the articles), then one
-// wide photograph with its caption.
+// Photo plates between the chapters (À propos): three upright portraits side
+// by side (.album-plate-portraits), then one wide photograph.
 .album-plate,
 .photo-row.album-plate {
   margin: var(--space-block) 0;
@@ -158,23 +144,6 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
 }
 .photo-row.album-plate-portraits img {
   aspect-ratio: 2 / 3;
-}
-.album-plate-wide img {
-  display: block;
-}
-.album-plate-wide figcaption {
-  margin-top: 12px;
-  padding-inline: var(--gutter-mobile);
-  font-family: var(--font-body);
-  font-size: var(--text-size-small);
-  font-style: italic;
-  line-height: 1.6;
-  color: var(--color-text);
-}
-.album-plate-wide figcaption .text-link {
-  margin-left: 0.6em;
-  font-style: normal;
-  white-space: nowrap;
 }
 
 // ---------------------------------------------------------------- Wider screens
@@ -226,9 +195,6 @@ $article-chapter: ".reportage-album .article-text-bloc:not(.article-practical):h
   }
 
   .album-chapter {
-    padding-inline: 0;
-  }
-  .album-plate-wide figcaption {
     padding-inline: 0;
   }
 }

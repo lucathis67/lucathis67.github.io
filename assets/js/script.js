@@ -20,11 +20,6 @@ function initializeSite() {
   const copyright = document.getElementById("copyright");
   if (copyright) copyright.textContent = `© Lucas Mathis Art ${year}`;
 
-  // Alternate the homepage story backgrounds in reading order on mobile.
-  document.querySelectorAll(".main-container-row .story-card").forEach((article, index) => {
-    article.classList.toggle("article-warm", index % 2 === 1);
-  });
-
   const header = document.querySelector("header");
   const navigation = header?.querySelector("nav");
   if (!navigation || typeof HTMLDialogElement === "undefined") return;

@@ -140,9 +140,7 @@ html {
 // Smaller screens (menu button): the brand title, on the left, keeps its size
 // and place, and the header keeps the same height (28 November 2026):
 // shrinking it as the page scrolled flickered on the iPhone. There is no
-// subtitle: on the homepage, the H1 is an ordinary title at the top of the
-// page (index.html, .home-title in _landing.scss), which scrolls with it.
-// Other pages show the thin version.
+// subtitle. Other pages show the thin version.
 @include bp.nav-hamburger {
   .site-header[data-masthead].is-fixed,
   .site-header[data-masthead].is-condensed {

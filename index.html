@@ -40,7 +40,7 @@ og_image_alt: "Julie et Adrien s’embrassent sur un banc au parc de l’Oranger
       {%- for ref in site.data.accueil.cartes %}
       {%- assign article = home_stories | where: 'ref', ref | first %}
       {%- if article %}
-      {% include article-card.html compact=true
+      {% include article-card.html
         image=article.card_image
         alt=article.card_alt
         width=800 height=1200

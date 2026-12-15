@@ -67,36 +67,6 @@
   font-weight: 400;
   color: var(--color-heading);
 }
-// The stories' row follows the cover without a rule (12 December 2026,
-// Lucas); its title (« Portfolio ») is for screen readers only.
-
-// The homepage's H1 (28 November 2026): on wide screens, its words are shown
-// by the header's subtitle, so it stays for screen readers only; on phones
-// and tablets (menu button, up to 1200 px), where the header has no
-// subtitle, it is an ordinary page title above the lede, centred in
-// the brand's face, scrolling with the page.
-.home-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@include bp.nav-hamburger {
-  .home-title {
-    position: static;
-    width: auto;
-    height: auto;
-    max-width: none;
-    margin: 36px auto 0;
-    padding-inline: var(--gutter-mobile);
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-  }}
 // Services row (3 December 2026, direction B of the offer audit): a wedding
 // photograph, then the price menu (_includes/price-menu.html home=true,
 // 10 December 2026).
@@ -163,9 +133,6 @@
   .home-lede {
     padding: 52px 24px 60px;
     font-size: 1.15rem;
-  }
-  .home-une .main-container-row {
-    padding-top: 8px;
   }
   .home-services {
     margin-top: var(--space-section);

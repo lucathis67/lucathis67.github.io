@@ -4,7 +4,7 @@
 // smaller with font-size-adjust (0.36), to match Cormorant's smaller letters:
 // with one face, that adjustment only blurred the scale, and is gone.
 // Sizes: the --type-* tokens (_tokens.scss). Weights: --weight-* (same file).
-$titles: "h1, h2:not(.eyebrow), h3:not(.service-included-title), h4, summary, .brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .service-overview-name, .story-navigation-title, .photo-viewer-title, .photo-viewer-brand";
+$titles: "h1, h2:not(.eyebrow), h3, h4, summary, .brand-title, .footer-brand, .mobile-menu-brand, .mobile-menu-heading, .story-navigation-title, .photo-viewer-title, .photo-viewer-brand";
 
 // Every title regular by default, without specificity (:where), so that the
 // components' own weights (medium for the small titles) win.
