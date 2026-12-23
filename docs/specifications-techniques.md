@@ -189,7 +189,7 @@ Les includes lisent la langue par `{% assign t = site.data.translations[page.lan
 | `article-navigation.html` | — | Reportages précédent / suivant (ordre de la sélection, en boucle dès 3 reportages) + lien Portfolio |
 | `contact-invitation.html` | — | Bloc « Faisons connaissance » (textes `t.invitation_*`) |
 | `price-menu.html` | `home`, `part` (`mariage` / `seances`) | Tarifs « menu » depuis `offres.yml` |
-| `price-launch.html` | — | Encart des tarifs de première saison (formules avec `launch_price`) |
+| `price-launch.html` | — | Encart des tarifs de première saison (formules avec `launch_price`) ; inutilisé depuis le 23 décembre 2026 (tarifs de lancement retirés) |
 | `steps.html` | — | Déroulé depuis `etapes.yml` (Prestations, Contact) |
 | `photo-viewer.html` | — | `<dialog>` de la visionneuse, libellés en `data-label-*` |
 | `gallery-arrow.html` | `direction` | Flèches SVG de la visionneuse |
@@ -290,7 +290,7 @@ Une clé de premier niveau par langue (`fr`, `en`) ; **mêmes clés dans les deu
 
 ### 7.6 `_data/offres.yml`
 
-Par langue : `collections[]` (`name`, `hours`, `price`, `launch_price` facultatif, `moments_text`, `included` facultatif, `covers`), séances (`session_name`, `session_price`, `session_line`, `session_details`), rubriques (`menu_wedding`, `menu_sessions`) et première saison (`launch_home`, `launch_at`, `launch_extra`, `launch_instead`). Les prix sont des **chaînes déjà formatées** (`"1 100 €"`, `"€1,100"`) : pas de calcul. Faits et décisions : [`offre.md`](offre.md).
+Par langue : `collections[]` (`name`, `hours`, `price`, `launch_price` facultatif (plus aucun depuis le 23 décembre 2026), `moments_text`, `included` facultatif, `covers`), séances (`session_name`, `session_price`, `session_line`, `session_details`), rubriques (`menu_wedding`, `menu_sessions`) et la ligne de l'accueil sur la séance de fiançailles offerte en 2027 (`launch_home`). Les prix sont des **chaînes déjà formatées** (`"1 100 €"`, `"€1,100"`) : pas de calcul. Faits et décisions : [`offre.md`](offre.md).
 
 ### 7.7 `_data/etapes.yml`
 
@@ -466,7 +466,7 @@ Nouvelle clé dans `fr` **et** `en` de `translations.yml`, lue par `{{ t.ma_cle 
 
 ### 16.6 Changer un prix
 
-Quatre endroits : `_data/offres.yml` (FR et EN), `business.offers` et éventuellement `business.price_range` dans `_config.yml`, méta-descriptions de `prestations.html`, `en/services.html`, `index.html`, `en/index.html` (prix cités). Puis [`offre.md`](offre.md). Fin des tarifs de lancement 2027 : retirer les `launch_price` et l'encart de Prestations.
+Quatre endroits : `_data/offres.yml` (FR et EN), `business.offers` et éventuellement `business.price_range` dans `_config.yml`, méta-descriptions de `prestations.html`, `en/services.html`, `index.html`, `en/index.html` (prix cités). Puis [`offre.md`](offre.md). Fin de 2027 : retirer `launch_home` et l'encart de la séance offerte sur Prestations.
 
 ### 16.7 Remplacer une photo
 
