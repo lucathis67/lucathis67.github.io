@@ -162,10 +162,10 @@
 // rather than a list of facts (Lucas, 3 Dec 2026). Since 10 Dec 2026
 // (Lucas): set beside the photograph of the couple leaving the chapel, with
 // the contact button. Phones: the photograph edge to edge, then the text.
-// « Ma première saison » (12 December 2026, proposal for Lucas to review):
-// launch prices for the 2027 weddings, under the usual menu, which stays
-// visible. A quiet insert in the 600px reading column, between two thin
-// rules, the launch prices set like the menu (_includes/price-launch.html).
+// The 2027 insert (12 December 2026, « Ma première saison » with launch
+// prices; since 23 December 2026, Lucas, only the engagement session offered
+// with 2027 weddings): a quiet insert in the 600px reading column, between
+// two thin rules.
 .service-launch {
   max-width: calc(var(--reading-width) + 2 * var(--gutter-mobile));
   margin: var(--space-block) auto 0;
@@ -182,8 +182,6 @@
 }
 .service-launch > p:last-child {
   margin-bottom: 0;
-  font-style: italic;
-  color: var(--color-heading);
 }
 .service-launch .price-menu {
   max-width: 480px;

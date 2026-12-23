@@ -13,21 +13,12 @@
 # séances (cette ligne n'est affichée que sur l'accueil) ; `session_details` :
 # la ligne des séances sur Prestations (chapitre II).
 #
-# Première saison (12 décembre 2026, proposition à valider par Lucas) :
-# `launch_price` donne le tarif de lancement d'une formule pour les mariages de
-# mai à septembre 2027 (huit au plus) ; la carte normale reste affichée. Les
-# formules qui en ont un apparaissent dans l'encart « Ma première saison » de
-# Prestations (_includes/price-launch.html) et dans la ligne `launch_home` de
-# l'accueil. `launch_instead` précède le tarif habituel (« au lieu de »), et
-# `launch_at` relie le nom et le prix sur l'accueil, `launch_extra` (séance de
-# fiançailles offerte aux huit mariages de 2027, quelle que soit la formule,
-# demande de Lucas du 12 décembre 2026) clôt la ligne de l'accueil. Retirer `launch_price`
-# (et l'encart) à la fin de la saison 2027 : en 2028, retour à la carte.
+# Séance de fiançailles offerte en 2027 (23 décembre 2026, décision de
+# Lucas) : les tarifs de lancement de la première saison (`launch_price`,
+# 950 € et 1 300 €) sont retirés ; `launch_home` est la ligne en italique sous
+# les formules de mariage de l'accueil. À retirer à la fin de 2027.
 fr:
-  launch_home: "Première saison, pour huit mariages de mai à septembre 2027 :"
-  launch_at: à
-  launch_extra: séance de fiançailles offerte
-  launch_instead: au lieu de
+  launch_home: "Pour un mariage célébré en 2027, la séance de fiançailles est offerte."
   session_price: "200 €"
   menu_wedding: Le mariage
   menu_sessions: Les séances
@@ -38,20 +29,15 @@ fr:
     - name: La nouvelle
       hours: environ 6 à 8 h
       price: "1 100 €"
-      launch_price: "950 €"
       moments_text: de la cérémonie au vin d’honneur
       covers: "Pour un mariage intimiste en petit comité ou un elopement."
     - name: Le roman
       hours: environ 10 à 12 h
       price: "1 600 €"
-      launch_price: "1 300 €"
       moments_text: des préparatifs à la soirée dansante
       covers: "Pour un grand mariage, quand chaque moment de la journée compte autant que la cérémonie."
 en:
-  launch_home: "First season, for up to eight weddings from May to September 2027:"
-  launch_at: at
-  launch_extra: free engagement session
-  launch_instead: instead of
+  launch_home: "For a wedding held in 2027, the engagement session is on me."
   session_price: "€200"
   menu_wedding: The wedding
   menu_sessions: The sessions
@@ -62,12 +48,10 @@ en:
     - name: The story
       hours: about 6 to 8 h
       price: "€1,100"
-      launch_price: "€950"
       moments_text: from the ceremony to the drinks reception
       covers: "For an intimate wedding with just a few guests, or an elopement."
     - name: The novel
       hours: about 10 to 12 h
       price: "€1,600"
-      launch_price: "€1,300"
       moments_text: from getting ready to the evening dancing
       covers: "For a big wedding, when every moment of the day matters as much as the ceremony."
