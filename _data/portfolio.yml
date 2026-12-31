@@ -25,9 +25,9 @@ presentation: journal
 # journal_une : la grande colonne de la présentation « journal ».
 journal_une:
   - mariage-notre-dame-schauenberg
-  - mariage-cathedrale-strasbourg
+  - fiancailles-orangerie
 # journal_side : la colonne étroite.
 journal_side:
-  - fiancailles-orangerie
-  - mariage-laure-et-nicolas
   - portraits-en-automne
+  - mariage-laure-et-nicolas
+  - mariage-cathedrale-strasbourg
